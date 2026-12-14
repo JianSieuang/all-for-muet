@@ -1,0 +1,13 @@
+# Built files you can regenerate with: python3 source/build.py
+dist/
+# Local database when running server.js without Docker
+data/
+*.db
+*.db-shm
+*.db-wal
+# Editor and OS clutter
+.DS_Store
+Thumbs.db
+node_modules/
+*.png.tmp
+source/personal.txt

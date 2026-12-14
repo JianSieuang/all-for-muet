@@ -1,0 +1,2244 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#1d49c9">
+<link rel="manifest" href="manifest.webmanifest" crossorigin="use-credentials">
+<link rel="icon" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="MUET Kit">
+
+<title>MUET Writing Kit</title>
+<meta name="claude:search" content="A study page for the MUET writing paper: weak sentences rewritten in red pen with word-by-word Chinese, essay and email templates, a model essay and 17 grammar topics with tap-to-translate words. A 1,000-word bank in 20 sets with Chinese meanings, flashcards and tests, plus a progress tracker with scores, an activity grid and often-missed words. Styled like a ruled school exercise book.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;800&family=Kalam:wght@400;700&family=Noto+Sans+SC:wght@400;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday study, encouraging and clear
+   IDEA a school exercise book marked by a teacher in red pen
+   PICTURE a ruled page where a Band 3.5 sentence is struck out and rewritten in red as Band 4
+   COLOUR exercise-book cover blue, white paper, red pen, pale blue rules
+   TYPE Figtree for text, Kalam for the teacher's pen, Noto Sans SC for Chinese
+   LAYOUT blue cover band with the ruled page under the title; sections run as notebook pages below; one column on phones; one page per section, chosen from the blue menu */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0e1630);--ink:light-dark(#121a33,#e9edf8);--mut:light-dark(#55607d,#a5aec8);--blue:light-dark(#1d49c9,#16307f);--bink:light-dark(#1d49c9,#9ab6ff);--red:light-dark(#d3263a,#ff7a86);--paper:light-dark(#ffffff,#121d3d);--rule:light-dark(#cad9f6,#263763);--soft:light-dark(#eef3ff,#16214a);--line:light-dark(#d6dff2,#2b3a6b);--hl:light-dark(#fff0a0,#4a4112);--ok:light-dark(#137a42,#62d896);--f:"Figtree","Noto Sans SC","PingFang SC","Microsoft YaHei","WenQuanYi Zen Hei",system-ui,sans-serif;--pen:"Kalam","Noto Sans SC",cursive}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px;-webkit-text-size-adjust:100%;text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 var(--f);overflow-x:clip}
+.band{padding-block:clamp(28px,4vw,56px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.wrap{max-width:1180px;margin:0 auto}
+h1,h2,h3{line-height:1.08;letter-spacing:-.02em;margin:0;text-wrap:balance}
+h1{font-size:clamp(34px,5vw,52px);font-weight:800}
+h2{font-size:clamp(28px,3.4vw,38px);font-weight:800;margin-bottom:8px}
+h3{font-size:19px;font-weight:800}
+.zh{color:var(--mut);font-weight:400}
+h2 .zh{font-size:.6em;margin-left:8px}
+.lede{font-size:17px;max-width:62ch;margin:12px 0 26px}
+.note{color:var(--mut);font-size:14px;margin:4px 0 20px;max-width:70ch}
+button{font:600 15px var(--f);min-height:44px;padding:0 16px;border-radius:10px;border:1.5px solid var(--line);background:var(--paper);color:var(--ink);cursor:pointer}
+button:hover{border-color:var(--bink)}
+button:focus-visible,input:focus-visible,select:focus-visible,a:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+button.pri{background:var(--bink);border-color:var(--bink);color:var(--bg)}
+input[type=search],select{font:16px var(--f);min-height:44px;padding:0 12px;border-radius:10px;border:1.5px solid var(--line);background:var(--paper);color:var(--ink)}
+.top{background:var(--blue);color:#fff}
+.top .lede{color:#e3eaff}
+.paper{background:var(--paper);color:var(--ink);border-radius:6px;box-shadow:0 2px 0 rgba(0,0,0,.18),6px 8px 0 rgba(0,0,0,.14);padding:16px 22px 16px 86px;position:relative;line-height:32px;background-image:linear-gradient(90deg,transparent 64px,var(--red) 64px,var(--red) 66px,transparent 66px),repeating-linear-gradient(transparent 0 31px,var(--rule) 31px 32px);background-position:0 15px}
+.pnum{position:absolute;left:0;width:64px;text-align:center;top:16px;font:700 22px/32px var(--pen);color:var(--red)}
+.ptag{font-size:13px;font-weight:600;color:var(--mut)}
+.ptag.r{color:var(--red)}
+.weak{font-size:clamp(18px,2.2vw,22px);margin:0;text-decoration:line-through;text-decoration-thickness:2.5px;text-decoration-color:var(--red)}
+.strong{font:700 clamp(22px,2.8vw,30px)/32px var(--pen);color:var(--red);margin:0 0 6px;padding-block:4px}
+.why{margin:0;font-size:15px;color:var(--mut)}
+.pctl{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
+.anim .weak{animation:strike .7s ease-out both}
+.anim .strong{animation:write .8s .5s ease-out both}
+@keyframes strike{from{text-decoration-color:transparent}to{text-decoration-color:var(--red)}}
+@keyframes write{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0 0 0 0)}}
+.gloss{background:var(--paper);border:1px dashed var(--line);border-radius:8px;padding:8px 12px;margin:4px 0 10px;line-height:1.35}
+.gws{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0}
+.gw{display:inline-flex;flex-direction:column;align-items:center;padding:4px 8px;border-radius:6px;background:var(--soft)}
+.ge{font-weight:700;font-size:15px}
+.gz{font-size:14px;color:var(--red)}
+.full{margin:6px 0 2px;font-size:16px}
+.anim .gloss{animation:fade .5s 1.1s both}
+@keyframes fade{from{opacity:0}to{opacity:1}}
+@media(prefers-reduced-motion:reduce){.anim .weak,.anim .strong,.anim .gloss{animation:none}}
+.nav{display:flex;gap:4px;padding:8px max(5vw,16px);background:var(--blue);white-space:nowrap}
+.nav a{flex:none;color:#e3eaff;text-decoration:none;font-weight:600;padding:10px 14px;border-radius:8px}
+.nav a:hover{background:rgba(255,255,255,.14);color:#fff}
+.nav a[aria-current=page]{background:#fff;color:#1d49c9}
+.nav a:focus-visible{outline-color:#fff}
+.nav{position:sticky;top:0;z-index:5}
+@media(max-width:600px){.nav{padding:6px 10px;gap:2px;-webkit-mask-image:linear-gradient(90deg,#000 80%,transparent);mask-image:linear-gradient(90deg,#000 80%,transparent)}.nav.end{-webkit-mask-image:none;mask-image:none}.nav a{padding:10px 11px}.copy{min-height:44px}.vt input{width:26px;height:26px}.band{padding-block:24px}.pager a{flex:1 1 auto;justify-content:center}}
+section.band+section.band{border-top:1px solid var(--line)}
+.alt{background:var(--soft)}
+.tgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:20px}
+.tg{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:18px 18px 8px}
+.tg ol{list-style:none;margin:10px 0 0;padding:0}
+.tg li{display:flex;gap:12px;align-items:flex-start;justify-content:space-between;padding:10px 0;border-top:1px dashed var(--line)}
+.tg p{margin:0}
+.en{font-weight:600}
+.slot{color:var(--red);font:400 1.05em var(--pen);border-bottom:1.5px solid var(--red);padding:0 2px;white-space:nowrap}
+.copy{flex:none;min-height:36px;font-size:13px;padding:0 10px}
+.essay{display:grid;grid-template-columns:110px minmax(0,1fr);gap:0 18px;max-width:900px;background:var(--paper);border:1px solid var(--line);border-radius:8px;padding:22px 22px 8px 0;background-image:linear-gradient(90deg,transparent 118px,var(--red) 118px,var(--red) 120px,transparent 120px)}
+.essay .lab{font:700 18px/1.3 var(--pen);color:var(--red);text-align:right;padding-top:2px}
+.essay p{margin:0 0 18px;line-height:1.7}
+.essay h3{grid-column:2;margin-bottom:14px}
+mark{background:var(--hl);color:inherit;padding:1px 2px;border-radius:3px}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%}
+th,td{text-align:left;vertical-align:top;padding:10px 12px;border-bottom:1px solid var(--line)}
+th{font-size:14px;color:var(--mut);font-weight:600}
+td.w{color:var(--red);text-decoration:line-through;text-decoration-thickness:1.5px}
+td.c{color:var(--ok);font-weight:600}
+.lgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:16px}
+.lg{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:16px}
+.lg ul{list-style:none;padding:0;margin:8px 0 0}
+.lg li{display:flex;justify-content:space-between;gap:10px;padding:5px 0;border-top:1px dashed var(--line)}
+.chk{list-style:none;padding:0;margin:0 0 16px;max-width:760px}
+.chk label{display:flex;gap:12px;align-items:flex-start;padding:10px 0;border-bottom:1px solid var(--line);cursor:pointer}
+.chk input{width:22px;height:22px;margin-top:2px;accent-color:var(--red);flex:none}
+.chk .zh{display:block;font-size:14px}
+.pace{display:flex;flex-wrap:wrap;gap:10px 28px;align-items:baseline;margin:6px 0 18px}
+.big{font-size:clamp(30px,4vw,44px);font-weight:800;color:var(--bink);font-variant-numeric:tabular-nums}
+.sets{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,160px),1fr));gap:10px;margin-bottom:26px}
+.set{display:grid;grid-template-columns:auto minmax(0,1fr);gap:0 10px;text-align:left;padding:10px 12px;height:auto;align-content:start}
+.set .sn{grid-row:span 4;font:700 26px/1 var(--pen);color:var(--red);padding-top:4px;min-width:28px}
+.set .st{font-weight:700;font-size:14.5px;line-height:1.25}
+.set .sz{font-size:13px;color:var(--mut);font-weight:400}
+.set .sm{font-size:13px;color:var(--mut);font-weight:400}
+.meter{height:6px;background:var(--soft);border-radius:3px;margin:6px 0 2px;overflow:hidden;display:block}
+.meter i{display:block;height:100%;background:var(--ok)}
+.set.on{border-color:var(--red);box-shadow:inset 0 0 0 1.5px var(--red)}
+.vhead{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;margin-bottom:14px}
+.tabs{display:flex;flex-wrap:wrap;gap:6px}
+.tabs button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.vt td{padding:8px 10px}
+.vt .vw{font-weight:700}
+.vt .pos{color:var(--mut);font-size:13px;font-weight:400;margin-left:4px}
+.vt .vu{color:var(--mut);font-style:italic}
+.vt input{width:20px;height:20px;accent-color:var(--ok)}
+.card{max-width:640px;margin:0 auto;min-height:280px;display:grid;place-items:center;text-align:center;padding:28px;border:1px solid var(--line);border-radius:6px;cursor:pointer;line-height:32px;background:var(--paper);background-image:repeating-linear-gradient(transparent 0 31px,var(--rule) 31px 32px);box-shadow:5px 6px 0 var(--soft)}
+.card .front{font-size:clamp(30px,5vw,44px);font-weight:800;line-height:1.15}
+.card .back{margin-top:16px;font-size:22px}
+.card .back .u{display:block;font:400 22px/32px var(--pen);color:var(--red);margin-top:8px}
+.crow{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:16px;align-items:center}
+.q{max-width:720px;margin:0 auto}
+.qp{font-size:clamp(24px,3.6vw,34px);font-weight:800;line-height:1.2;margin:8px 0 18px}
+.qp.gap{font-weight:600;font-size:clamp(20px,3vw,26px)}
+.opts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.opts button{min-height:56px;text-align:left;font-weight:600;line-height:1.3;padding:8px 14px}
+.opts button.right{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 14%,var(--paper))}
+.opts button.wrong{border-color:var(--red);background:color-mix(in srgb,var(--red) 12%,var(--paper))}
+.qbar{display:flex;justify-content:space-between;color:var(--mut);font-size:14px;gap:10px;flex-wrap:wrap}
+.res{font-size:clamp(44px,7vw,64px);font-weight:800;color:var(--bink)}
+.wl{columns:2 240px;padding-left:18px}
+.rule{background:var(--soft);border-left:4px solid var(--red);padding:12px 16px;margin-bottom:16px;border-radius:0 8px 8px 0;max-width:900px}
+.rule p{margin:0}
+.opts.one{grid-template-columns:minmax(0,1fr)}
+.gwhy{margin-top:14px;padding:12px 14px;background:var(--soft);border-radius:8px}
+.miss{padding-left:18px}
+.miss li{margin-bottom:10px}
+.miss s{color:var(--red)}
+.gt td.w,.gt td.c{width:30%}
+.tw{border-bottom:1.5px dotted var(--bink);cursor:pointer}
+.tw:hover{background:var(--soft)}
+#pop{position:absolute;z-index:20;max-width:min(300px,calc(100vw - 16px));background:var(--paper);color:var(--ink);border:1.5px solid var(--bink);border-radius:10px;padding:10px 14px;box-shadow:4px 5px 0 var(--soft);line-height:1.4}
+#pop .pz{color:var(--red);font-size:18px;margin:2px 0}
+#pop .pu{font-style:italic;color:var(--mut)}
+#pop .ps{font-size:13px;color:var(--mut);margin-top:4px}
+#pop .pos{color:var(--mut);font-size:13px}
+.pstats{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr));gap:12px;margin:8px 0 20px}
+.pstats>div{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:12px 16px;display:flex;flex-direction:column}
+.pcols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:16px}
+.pcard{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:16px}
+.pcard h3{margin-bottom:10px}
+.pgrid{display:grid;grid-template-rows:repeat(7,1fr);grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:4px;max-width:420px}
+.pgrid i,.legend i{display:block;aspect-ratio:1;border-radius:3px;background:var(--soft);border:1px solid var(--line)}
+.legend{display:flex;align-items:center;gap:6px;font-size:13px;color:var(--mut);margin:8px 0 0}
+.legend i{width:14px;display:inline-block}
+.pgrid i.l1,.legend i.l1{background:color-mix(in srgb,var(--ok) 35%,var(--paper))}
+.pgrid i.l2,.legend i.l2{background:color-mix(in srgb,var(--ok) 65%,var(--paper))}
+.pgrid i.l4,.legend i.l4{background:var(--ok)}
+.pgrid i.f{opacity:.35}
+.plist{list-style:none;padding:0;margin:0 0 12px}
+.plist li{display:flex;gap:10px;align-items:baseline;padding:6px 0;border-top:1px dashed var(--line);flex-wrap:wrap}
+.plist .rd{color:var(--mut);font-size:13px;white-space:nowrap;min-width:52px}
+.plist .rl{flex:1 1 140px}
+.plist .rs{font-weight:800;font-variant-numeric:tabular-nums;white-space:nowrap}
+.plist .rs.ok{color:var(--ok)}
+.plist .rs.lo{color:var(--red)}
+.pcards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:14px}
+.pc{display:block;background:var(--paper);border:1.5px solid var(--line);border-radius:12px;padding:16px 18px;color:var(--ink);text-decoration:none}
+.pc:hover{border-color:var(--bink)}
+.pc h3{margin-bottom:6px}
+.pc p{margin:0;color:var(--mut);font-size:15px}
+.pager{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;border-top:1px solid var(--line);padding-block:20px}
+.pager a{display:inline-flex;align-items:center;min-height:44px;font-weight:700;color:var(--bink);text-decoration:none;padding:0 16px;border:1.5px solid var(--line);border-radius:10px}
+.pager a:hover{border-color:var(--bink)}
+.pager .nx{margin-left:auto}
+footer{color:var(--mut);font-size:14px}
+.print-only{display:none}
+@media(max-width:600px){.paper{padding:12px 14px 12px 50px;background-image:linear-gradient(90deg,transparent 38px,var(--red) 38px,var(--red) 40px,transparent 40px),repeating-linear-gradient(transparent 0 31px,var(--rule) 31px 32px)}.pnum{width:38px;font-size:17px}.essay{grid-template-columns:minmax(0,1fr);padding:18px;background-image:none}.essay .lab{text-align:left}.essay h3{grid-column:1}.opts{grid-template-columns:minmax(0,1fr)}table{font-size:14px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flex;justify-content:space-between;gap:12px;border:0;padding:3px 0;text-align:right}.stack td::before{content:attr(data-l);color:var(--mut);font-size:13px;text-align:left;text-decoration:none;font-weight:400}}
+@media print{[data-page][hidden]{display:block!important}#pages,#pager,#pop,#progress,.nav,.pctl,.copy,#vapp,#gapp,.sets,.pace,#chkreset,.screen-only{display:none!important}.print-only{display:block}body{background:#fff;color:#000;font-size:11pt}.top{background:#fff;color:#000}.top .lede{color:#333}.band{padding:14pt 0}.paper{box-shadow:none;border:1px solid #ccc}.tg,.lg,.essay{break-inside:avoid}tr{break-inside:avoid}#pv{break-before:page}.gp{break-inside:auto;margin-bottom:12pt}.gp h3{break-after:avoid}#gprint td{font-size:9.5pt;padding:3pt 6pt}#pv h3{margin:14pt 0 4pt;break-after:avoid}#pv td{padding:3pt 6pt;font-size:9.5pt}.alt{background:#fff}.anim .weak,.anim .strong{animation:none}}
+</style>
+</head>
+<body>
+<nav class="nav scroll" aria-label="Pages"><a href="#home" data-p="home">Home</a><a href="#templates" data-p="templates">Templates</a><a href="#model" data-p="model">Model essay</a><a href="#grammar" data-p="grammar">Grammar</a><a href="#vocab" data-p="vocab">1,000 words</a><a href="#linkers" data-p="linkers">Linkers</a><a href="#checklist" data-p="checklist">Checklist</a></nav>
+<header class="top band" data-page="home">
+<div class="wrap">
+<h1>MUET Writing Kit</h1>
+<p class="lede">Writing is where most Band 3.5 candidates lose marks. Raise it, and Band 4 is within reach. Start here: every weak sentence can be rewritten.</p>
+<div class="paper anim" id="up" aria-live="polite">
+<div class="pnum" id="upn">1 / 8</div>
+<div class="ptag">Band 3.5 sentence</div>
+<p class="weak" id="upw"></p>
+<div class="ptag r">Band 4 rewrite</div>
+<p class="strong" id="ups"></p>
+<div class="gloss"><div class="ptag">Word by word <span lang="zh">逐词翻译</span></div><div class="gws" id="upg"></div><p class="full"><span class="ptag">Whole sentence <span lang="zh">全句</span>：</span><span id="upf" lang="zh"></span></p></div>
+<p class="why"><span id="upt"></span><br><span id="upz" lang="zh"></span></p>
+<div class="pctl"><button id="upprev" type="button">Previous</button><button id="upnext" class="pri" type="button">Next sentence</button></div>
+</div>
+<ol class="print-only" id="upprint"></ol>
+</div>
+</header>
+
+<main>
+<section class="band alt" id="progress" data-page="home"><div class="wrap">
+<h2>My progress <span class="zh" lang="zh">学习进度</span></h2>
+<p class="note" id="psync">Saved on this device.</p>
+<div class="pstats"><div><span class="big" id="pk">0</span><span>of 1,000 words known</span></div><div><span class="big" id="pv2">0</span><span>of 20 word sets passed</span></div><div><span class="big" id="pg">0</span><span>of 17 grammar topics passed</span></div><div><span class="big" id="pt">0</span><span>tests taken</span></div></div>
+<div class="pcols">
+<div class="pcard"><h3>Last 12 weeks</h3><div class="pgrid" id="pgrid" aria-label="Tests taken per day"></div><p class="sm" id="pstreak"></p><p class="legend"><i class="c"></i>none <i class="c l1"></i>1 <i class="c l2"></i>2–3 <i class="c l4"></i>4+ tests</p></div>
+<div class="pcard"><h3>Recent tests</h3><ul class="plist" id="precent"></ul></div>
+<div class="pcard"><h3>Words you keep missing</h3><ul class="plist" id="pmiss"></ul><button type="button" id="pcopy">Copy my progress for Claude</button></div>
+</div>
+</div></section>
+<section class="band" id="pages" data-page="home"><div class="wrap">
+<h2>Study pages <span class="zh" lang="zh">学习页面</span></h2>
+<div class="pcards">
+<a class="pc" href="#templates"><h3>Templates <span class="zh" lang="zh">万能句型</span></h3><p>About 40 sentences for any essay or email, with Chinese.</p></a>
+<a class="pc" href="#model"><h3>Model essay <span class="zh" lang="zh">范文</span></h3><p>A full Band 4 essay that shows the PEEL structure.</p></a>
+<a class="pc" href="#grammar"><h3>Grammar <span class="zh" lang="zh">语法</span></h3><p>17 topics, 194 examples, a practice test for each topic.</p></a>
+<a class="pc" href="#vocab"><h3>1,000 words <span class="zh" lang="zh">一千词汇</span></h3><p>20 sets with word lists, flashcards and tests.</p></a>
+<a class="pc" href="#linkers"><h3>Linkers <span class="zh" lang="zh">连接词</span></h3><p>Linking words by purpose, so you can vary them.</p></a>
+<a class="pc" href="#checklist"><h3>Checklist <span class="zh" lang="zh">交卷前检查</span></h3><p>Eleven checks to run before you hand in.</p></a>
+</div>
+</div></section>
+<section class="band" id="templates" data-page="templates"><div class="wrap">
+<h2>Sentence templates <span class="zh" lang="zh">万能句型</span></h2>
+<p class="note">Tap any dotted word to see its Chinese meaning. Fill in the red blanks with your topic. These work for almost any MUET essay or email. Learn two or three from each group by heart.</p>
+<div class="tgrid" id="tpl"></div>
+</div></section>
+<section class="band alt" id="model" data-page="model"><div class="wrap">
+<h2>Model essay <span class="zh" lang="zh">范文</span></h2>
+<p class="note">About 330 words. Tap any dotted word to see its Chinese meaning. The <mark>highlighted</mark> parts are templates from above. Notice that each body paragraph goes point, explain, example, link (PEEL).</p>
+<div class="essay" id="essay"></div>
+</div></section>
+<section class="band" id="grammar" data-page="grammar"><div class="wrap">
+<h2>Grammar <span class="zh" lang="zh">语法</span></h2>
+<div class="pace"><span><span class="big" id="gcount">0</span> examples in 17 topics</span><span><span class="big" id="gdone">0</span> of 17 topics passed</span><span class="note" style="margin:0">Pick a topic, read the rule and the examples, then practise. Each question shows two sentences and you choose the correct one.</span></div>
+<div class="sets gsets" id="gsets"></div>
+<div id="gapp">
+<div class="vhead"><h3 id="gtitle"></h3><div class="tabs" role="group" aria-label="Grammar mode"><button type="button" data-gm="learn">Rule and examples</button><button type="button" data-gm="topic">Practise this topic</button><button type="button" data-gm="mixed">Mixed test</button></div></div>
+<div id="gbody"></div>
+</div>
+<div class="print-only" id="gprint"></div>
+</div></section>
+<section class="band alt" id="vocab" data-page="vocab"><div class="wrap">
+<h2>1,000 words <span class="zh" lang="zh">一千词汇</span></h2>
+<div class="pace"><span><span class="big" id="vknown">0</span> of 1,000 known</span><span><span class="big" id="vtested">0</span> of 20 sets tested</span><span class="note" style="margin:0">Pace: about 12 words a day, one set every 4 days. Pass each test with 80% or more before you move on.</span></div>
+<div class="sets" id="sets"></div>
+<div id="vapp">
+<div class="vhead"><h3 id="vtitle"></h3><div class="tabs" role="group" aria-label="Study mode"><button type="button" data-m="list">Word list</button><button type="button" data-m="cards">Flashcards</button><button type="button" data-m="test">Test</button></div></div>
+<div id="vbody"></div>
+</div>
+<div class="print-only" id="pv"></div>
+</div></section>
+<section class="band" id="linkers" data-page="linkers"><div class="wrap">
+<h2>Linking words <span class="zh" lang="zh">连接词</span></h2>
+<p class="note">Rotate them. Using “Besides that” five times in one essay looks like Band 3.</p>
+<div class="lgrid" id="lnk"></div>
+</div></section>
+<section class="band alt" id="checklist" data-page="checklist"><div class="wrap">
+<h2>Before you hand in <span class="zh" lang="zh">交卷前检查</span></h2>
+<ul class="chk" id="chk"></ul>
+<button type="button" id="chkreset">Clear ticks</button>
+</div></section>
+<div class="band pager" id="pager"></div>
+</main>
+<footer class="band"><div class="wrap">Templates, model essay and word list written by Claude as study material. Check the official MUET format on the MPM website before your exam.</div></footer>
+<script>
+/* MUET vocabulary bank: 20 sets x 50 words. Each line: word|part of speech|Chinese|usage */
+window.VOCAB=[
+{t:'Essay verbs I',zh:'写作常用动词（一）',w:`affect|v|影响|affect students' health
+influence|v|影响；左右|influence young people's choices
+contribute|v|促成；贡献|contribute to climate change
+enhance|v|提升；增强|enhance the quality of life
+improve|v|改善；提高|improve public transport
+reduce|v|减少|reduce plastic waste
+increase|v|增加|increase the risk of disease
+require|v|需要；要求|require careful planning
+provide|v|提供|provide free education
+ensure|v|确保|ensure everyone's safety
+encourage|v|鼓励|encourage students to read
+promote|v|推广；促进|promote healthy living
+prevent|v|防止；预防|prevent accidents
+protect|v|保护|protect the environment
+develop|v|发展；培养|develop new skills
+establish|v|建立；设立|establish a new policy
+maintain|v|保持；维持|maintain a healthy weight
+achieve|v|实现；达到|achieve their goals
+obtain|v|获得|obtain information online
+acquire|v|获得；习得|acquire a new language
+consider|v|考虑|consider both sides
+determine|v|决定；确定|determine the outcome
+identify|v|识别；找出|identify the main problem
+indicate|v|表明；显示|indicate a rising trend
+reveal|v|揭示；透露|reveal the truth
+demonstrate|v|证明；展示|demonstrate good leadership
+illustrate|v|说明；阐明|illustrate the point with an example
+emphasise|v|强调|emphasise the importance of sleep
+highlight|v|突出；强调|highlight a serious issue
+address|v|处理；解决（问题）|address the issue of poverty
+tackle|v|应对；处理|tackle unemployment
+handle|v|处理；应付|handle stress well
+overcome|v|克服|overcome difficulties
+cope|v|应对；处理|cope with pressure
+solve|v|解决|solve the problem
+resolve|v|解决；化解|resolve a conflict
+flourish|v|繁荣；茁壮成长|small businesses flourish
+suffer|v|遭受；受苦|suffer from depression
+face|v|面对；面临|face many challenges
+involve|v|涉及；使参与|involve parents in school activities
+participate|v|参加；参与|participate in sports
+engage|v|参与；吸引|engage in volunteer work
+support|v|支持|support local businesses
+oppose|v|反对|oppose the new law
+replace|v|取代；替换|replace teachers with robots
+adapt|v|适应；改编|adapt to a new environment
+adopt|v|采用；收养|adopt a healthier lifestyle
+implement|v|实施；执行|implement new rules
+enforce|v|执行；强制实施|enforce traffic laws
+access|v|获取；使用|access information easily`},
+{t:'Essay verbs II',zh:'写作常用动词（二）',w:`facilitate|v|促进；使便利|facilitate learning
+foster|v|培养；促进|foster creativity
+cultivate|v|培养；耕种|cultivate good habits
+nurture|v|培育；养育|nurture young talent
+enable|v|使能够|enable people to work from home
+empower|v|赋予权力；使有能力|empower women
+hinder|v|阻碍|hinder progress
+impede|v|妨碍；阻止|impede economic growth
+undermine|v|削弱；破坏|undermine public trust
+jeopardise|v|危害；使陷入危险|jeopardise their future
+threaten|v|威胁|threaten wildlife
+deteriorate|v|恶化；变坏|his health deteriorated
+exacerbate|v|加剧；使恶化|exacerbate the problem
+aggravate|v|使加重；使恶化|aggravate traffic congestion
+alleviate|v|减轻；缓解|alleviate poverty
+mitigate|v|减轻；缓和|mitigate the impact of floods
+minimise|v|使减到最少|minimise the risks
+maximise|v|使最大化|maximise profits
+eliminate|v|消除；淘汰|eliminate corruption
+eradicate|v|根除；杜绝|eradicate diseases
+curb|v|抑制；控制|curb drug abuse
+combat|v|打击；对抗|combat crime
+restrict|v|限制|restrict screen time
+regulate|v|规范；管理|regulate social media
+monitor|v|监控；监测|monitor children's online activity
+assess|v|评估|assess students' progress
+evaluate|v|评价；评估|evaluate the results
+analyse|v|分析|analyse the data
+investigate|v|调查；研究|investigate the cause
+examine|v|检查；审查|examine the evidence
+justify|v|证明……合理|justify the high cost
+outweigh|v|超过；比……重要|the benefits outweigh the costs
+exceed|v|超过；超出|exceed the speed limit
+compensate|v|补偿；弥补|compensate for the loss
+allocate|v|分配；拨出|allocate more funds to education
+invest|v|投资|invest in renewable energy
+generate|v|产生；创造|generate income
+sustain|v|维持；支撑|sustain economic growth
+transform|v|彻底改变|transform the way we live
+revolutionise|v|彻底变革|revolutionise education
+enrich|v|使丰富；充实|enrich our lives
+strengthen|v|加强；巩固|strengthen family ties
+widen|v|扩大；加宽|widen the gap between rich and poor
+narrow|v|缩小|narrow the income gap
+exploit|v|剥削；开发利用|exploit workers
+neglect|v|忽视；疏忽|neglect their health
+overlook|v|忽略；没注意到|overlook the risks
+underestimate|v|低估|underestimate the danger
+prioritise|v|优先考虑|prioritise safety
+anticipate|v|预期；预料|anticipate future problems`},
+{t:'Adjectives I: impact and importance',zh:'形容词（一）：影响与重要性',w:`beneficial|adj|有益的|beneficial to health
+advantageous|adj|有利的|an advantageous position
+detrimental|adj|有害的；不利的|a detrimental effect on health
+harmful|adj|有害的|harmful chemicals
+adverse|adj|不利的；负面的|adverse effects
+negative|adj|负面的；消极的|a negative impact
+positive|adj|正面的；积极的|a positive attitude
+crucial|adj|至关重要的|a crucial role
+vital|adj|极其重要的；必不可少的|vital for survival
+essential|adj|必要的；必不可少的|essential skills
+significant|adj|重大的；显著的|a significant increase
+substantial|adj|大量的；可观的|a substantial amount
+considerable|adj|相当大的|considerable effort
+major|adj|主要的；重大的|a major problem
+minor|adj|次要的；较小的|a minor issue
+serious|adj|严重的|a serious threat
+severe|adj|严重的；严厉的|severe punishment
+critical|adj|关键的；危急的；批判的|in critical condition
+urgent|adj|紧急的；急迫的|an urgent need
+pressing|adj|紧迫的|a pressing issue
+effective|adj|有效的|an effective solution
+efficient|adj|高效的|an efficient system
+practical|adj|实际的；实用的|a practical solution
+feasible|adj|可行的|a feasible plan
+reliable|adj|可靠的|a reliable source
+accurate|adj|准确的|accurate information
+relevant|adj|相关的|relevant experience
+appropriate|adj|适当的；合适的|appropriate behaviour
+adequate|adj|足够的；适当的|adequate sleep
+sufficient|adj|充足的|sufficient funds
+excessive|adj|过度的；过多的|excessive use of phones
+inevitable|adj|不可避免的|an inevitable change
+prevalent|adj|普遍的；盛行的|prevalent among teenagers
+widespread|adj|广泛的；普遍的|widespread use of smartphones
+common|adj|常见的；普遍的|a common mistake
+rare|adj|罕见的；稀有的|a rare disease
+obvious|adj|明显的|an obvious reason
+evident|adj|明显的；显然的|it is evident that
+apparent|adj|显而易见的；表面上的|for no apparent reason
+undeniable|adj|不可否认的|an undeniable fact
+controversial|adj|有争议的|a controversial issue
+complex|adj|复杂的|a complex problem
+fundamental|adj|根本的；基础的|a fundamental right
+long-term|adj|长期的|long-term effects
+short-term|adj|短期的|a short-term solution
+sustainable|adj|可持续的|sustainable development
+valuable|adj|宝贵的；有价值的|valuable experience
+worthwhile|adj|值得做的|a worthwhile investment
+alarming|adj|令人担忧的；惊人的|at an alarming rate
+remarkable|adj|显著的；非凡的|remarkable progress`},
+{t:'Adjectives II: people and situations',zh:'形容词（二）：人与情况',w:`affordable|adj|负担得起的|affordable housing
+costly|adj|昂贵的；代价高的|a costly mistake
+accessible|adj|可获得的；易接近的|accessible to everyone
+convenient|adj|方便的；便利的|a convenient way to shop
+flexible|adj|灵活的|flexible working hours
+stable|adj|稳定的|a stable income
+vulnerable|adj|脆弱的；易受伤害的|vulnerable groups
+dependent|adj|依赖的|dependent on technology
+independent|adj|独立的|independent thinkers
+responsible|adj|负责任的；有责任的|responsible for their actions
+reluctant|adj|不情愿的；勉强的|reluctant to change
+willing|adj|愿意的|willing to help
+capable|adj|有能力的|capable of solving problems
+competent|adj|能胜任的|a competent worker
+competitive|adj|竞争激烈的；有竞争力的|a competitive job market
+productive|adj|多产的；有成效的|a productive day
+creative|adj|有创造力的|creative ideas
+innovative|adj|创新的|innovative solutions
+diverse|adj|多元的；多样的|a diverse society
+multiracial|adj|多种族的|a multiracial country
+harmonious|adj|和谐的|a harmonious society
+tolerant|adj|宽容的|tolerant of other views
+ethical|adj|道德的；伦理的|ethical issues
+moral|adj|道德的|moral values
+rational|adj|理性的；合理的|a rational decision
+objective|adj|客观的|an objective view
+subjective|adj|主观的|a subjective opinion
+biased|adj|有偏见的|biased reporting
+genuine|adj|真正的；真诚的|genuine concern
+sceptical|adj|怀疑的|sceptical about the claims
+optimistic|adj|乐观的|optimistic about the future
+pessimistic|adj|悲观的|a pessimistic outlook
+anxious|adj|焦虑的|anxious about exams
+frustrated|adj|沮丧的；受挫的|frustrated with the delay
+overwhelmed|adj|不知所措的；被压垮的|overwhelmed by work
+motivated|adj|有动力的|highly motivated students
+passive|adj|被动的；消极的|passive learners
+active|adj|积极的；活跃的|an active lifestyle
+outdated|adj|过时的|outdated teaching methods
+up-to-date|adj|最新的|up-to-date information
+modern|adj|现代的|modern technology
+traditional|adj|传统的|traditional values
+rural|adj|农村的；乡村的|rural areas
+urban|adj|城市的|urban residents
+domestic|adj|国内的；家庭的|domestic tourism
+global|adj|全球的|a global issue
+local|adj|当地的；本地的|local communities
+annual|adj|每年的；年度的|annual income
+mandatory|adj|强制性的；必须的|mandatory for all students
+optional|adj|可选择的；选修的|an optional subject`},
+{t:'Abstract nouns',zh:'抽象名词',w:`issue|n|问题；议题|a serious issue
+impact|n|影响；冲击|a huge impact on society
+effect|n|影响；效果|the effect of noise on sleep
+consequence|n|后果|serious consequences
+outcome|n|结果|a positive outcome
+factor|n|因素|a key factor
+aspect|n|方面|every aspect of life
+perspective|n|观点；角度|from a different perspective
+approach|n|方法；途径|a new approach to learning
+strategy|n|策略|an effective strategy
+measure|n|措施|take measures
+solution|n|解决办法|a long-term solution
+alternative|n|替代方案；选择|a cheaper alternative
+opportunity|n|机会|job opportunities
+challenge|n|挑战|face challenges
+obstacle|n|障碍|overcome obstacles
+barrier|n|障碍；隔阂|a language barrier
+drawback|n|缺点；弊端|the main drawback
+merit|n|优点；价值|the merits of online learning
+benefit|n|好处；益处|health benefits
+risk|n|风险|reduce the risk
+threat|n|威胁|a threat to security
+crisis|n|危机|an economic crisis
+trend|n|趋势；潮流|a growing trend
+phenomenon|n|现象|a social phenomenon
+concept|n|概念|the concept of freedom
+principle|n|原则|basic principles
+value|n|价值；价值观|family values
+attitude|n|态度|a positive attitude
+behaviour|n|行为|bad behaviour
+awareness|n|意识；认识|public awareness
+knowledge|n|知识|general knowledge
+evidence|n|证据|scientific evidence
+research|n|研究|recent research
+resource|n|资源|natural resources
+facility|n|设施|sports facilities
+infrastructure|n|基础设施|poor infrastructure
+priority|n|优先事项|a top priority
+responsibility|n|责任|a shared responsibility
+role|n|角色；作用|play an important role
+purpose|n|目的|the main purpose
+demand|n|需求；要求|high demand for housing
+supply|n|供应|a steady supply of water
+shortage|n|短缺；不足|a shortage of doctors
+quality|n|质量；品质|quality of life
+quantity|n|数量|quantity over quality
+majority|n|大多数|the majority of people
+minority|n|少数|a small minority
+proportion|n|比例|a large proportion of students
+standard|n|标准；水平|living standards`},
+{t:'Linkers and adverbs',zh:'连接词与副词',w:`however|adv|然而|However, this is not always true.
+moreover|adv|而且；此外|Moreover, it saves time.
+furthermore|adv|此外；再者|Furthermore, it is cheaper.
+nevertheless|adv|然而；尽管如此|Nevertheless, it is worth trying.
+nonetheless|adv|尽管如此|It was hard; nonetheless, we finished.
+consequently|adv|因此；结果|Consequently, prices rose.
+therefore|adv|因此|Therefore, action is needed.
+hence|adv|因此；由此|Hence the need for reform.
+thus|adv|因此；如此|thus reducing costs
+whereas|conj|然而；而|Some agree, whereas others do not.
+although|conj|虽然|Although it is costly, it is useful.
+despite|prep|尽管|despite the rain
+otherwise|adv|否则|Act now; otherwise, it will be too late.
+meanwhile|adv|与此同时|Meanwhile, prices keep rising.
+similarly|adv|同样地|Similarly, adults need sleep too.
+likewise|adv|同样地|Likewise, parents must set an example.
+instead|adv|反而；代替|Instead, they should walk.
+indeed|adv|确实；实际上|This is indeed a problem.
+undoubtedly|adv|毫无疑问地|Undoubtedly, health is wealth.
+undeniably|adv|不可否认地|Undeniably, phones are useful.
+clearly|adv|显然|Clearly, change is needed.
+obviously|adv|显然地|Obviously, this is unfair.
+evidently|adv|明显地|Evidently, the plan failed.
+arguably|adv|可以说|arguably the biggest problem
+generally|adv|一般地；通常|Generally speaking, it works.
+typically|adv|通常；典型地|Students typically sleep late.
+particularly|adv|特别；尤其|particularly in rural areas
+especially|adv|尤其；特别|especially teenagers
+mainly|adv|主要地|mainly because of cost
+primarily|adv|主要地；首先|primarily due to poverty
+largely|adv|很大程度上|largely ignored
+partly|adv|部分地|partly responsible
+increasingly|adv|越来越多地|increasingly popular
+gradually|adv|逐渐地|gradually improve
+rapidly|adv|迅速地|grow rapidly
+significantly|adv|显著地|significantly reduce
+dramatically|adv|急剧地；显著地|rise dramatically
+slightly|adv|稍微；略微|slightly higher
+relatively|adv|相对地|relatively cheap
+approximately|adv|大约|approximately 30 per cent
+virtually|adv|几乎；实际上|virtually impossible
+merely|adv|仅仅；只是|merely a tool
+solely|adv|仅仅；唯一地|solely responsible
+ultimately|adv|最终；根本上|Ultimately, it is our choice.
+eventually|adv|最后；终于|eventually succeed
+initially|adv|起初；最初|initially reluctant
+currently|adv|目前；现在|currently unemployed
+previously|adv|以前；先前|as previously mentioned
+potentially|adv|潜在地；可能地|potentially dangerous
+inevitably|adv|不可避免地|inevitably leads to conflict`},
+{t:'Opinion and argument',zh:'观点与论证',w:`argue|v|主张；争辩|argue that
+claim|v|声称；断言|claim that
+assert|v|断言；坚称|assert that
+contend|v|主张；认为|contend that
+insist|v|坚持；坚决要求|insist on paying
+acknowledge|v|承认|acknowledge the problem
+admit|v|承认|admit mistakes
+concede|v|（勉强）承认；让步|concede that
+deny|v|否认|deny the claim
+dispute|v|对……提出异议|dispute the findings
+criticise|v|批评|criticise the policy
+condemn|v|谴责|condemn violence
+advocate|v|提倡；主张|advocate change
+propose|v|提议；建议|propose a solution
+recommend|v|推荐；建议|recommend that
+suggest|v|建议；暗示|suggest that
+urge|v|敦促；力劝|urge the public to act
+persuade|v|说服|persuade others
+convince|v|使相信；说服|convince the reader
+reject|v|拒绝；否决|reject the idea
+favour|v|赞成；偏爱|favour online shopping
+doubt|v|怀疑|doubt whether it works
+assume|v|假设；认为|assume that
+conclude|v|得出结论；结束|conclude that
+infer|v|推断|infer from the data
+imply|v|暗示；意味着|imply that
+point out|phr|指出|point out that
+viewpoint|n|观点|from my viewpoint
+standpoint|n|立场|from an economic standpoint
+stance|n|立场；态度|take a firm stance
+argument|n|论点；争论|a strong argument
+counterargument|n|反驳论点|address the counterargument
+assumption|n|假设|a false assumption
+debate|n|辩论；争论|a heated debate
+controversy|n|争议|cause controversy
+consensus|n|共识|reach a consensus
+criticism|n|批评|face criticism
+proponent|n|支持者；倡导者|proponents of the policy
+opponent|n|反对者；对手|opponents argue that
+critic|n|批评者|critics claim that
+justification|n|理由；正当理由|no justification for violence
+validity|n|有效性；正确性|question the validity
+logical|adj|合乎逻辑的|a logical argument
+convincing|adj|令人信服的|convincing evidence
+persuasive|adj|有说服力的|a persuasive essay
+valid|adj|有效的；有根据的|a valid point
+debatable|adj|有争议的；可商榷的|a debatable issue
+in favour of|phr|支持；赞成|in favour of the ban
+on the contrary|phr|恰恰相反|On the contrary, it helps.
+to a certain extent|phr|在某种程度上|I agree to a certain extent.`},
+{t:'Cause, effect and trends',zh:'因果与趋势',w:`cause|v|导致；引起|cause problems
+result in|phr|导致；造成|result in job losses
+lead to|phr|导致|lead to obesity
+stem from|phr|源于|stem from poverty
+arise|v|出现；产生|problems arise
+trigger|v|引发；触发|trigger an argument
+attribute to|phr|把……归因于|attribute success to hard work
+due to|prep|由于|due to heavy traffic
+owing to|prep|由于；因为|owing to bad weather
+as a result of|phr|由于……的结果|as a result of the floods
+rise|v|上升；增加|prices rise
+surge|v|激增；猛增|demand surged
+soar|v|猛增；飙升|prices soared
+escalate|v|升级；加剧|the conflict escalated
+decline|v|下降；减少|sales declined
+decrease|v|减少|decrease steadily
+drop|v|下降|drop sharply
+plummet|v|暴跌；骤降|prices plummeted
+fluctuate|v|波动|fluctuate over the year
+remain stable|phr|保持稳定|remain stable at 10 per cent
+peak|v|达到顶峰|peaked in 2020
+double|v|翻倍|the number doubled
+expand|v|扩大；扩张|expand the business
+shrink|v|缩小；减少|the forest is shrinking
+grow|v|增长；成长|grow steadily
+boost|v|促进；提高|boost the economy
+accelerate|v|加速|accelerate growth
+slow down|phr|放慢；减缓|the economy slowed down
+shift|v|转变；转移|shift towards online shopping
+evolve|v|演变；进化|evolve over time
+emerge|v|出现；浮现|new problems emerge
+spread|v|传播；蔓延|spread rapidly
+worsen|v|恶化；变得更糟|the situation worsened
+stabilise|v|稳定下来|prices stabilised
+growth|n|增长|rapid growth
+reduction|n|减少；降低|a reduction in crime
+rate|n|比率；速度|the crime rate
+figure|n|数字；人物|official figures
+statistics|n|统计数据|according to statistics
+percentage|n|百分比|a high percentage of graduates
+steady|adj|稳定的；平稳的|a steady increase
+sharp|adj|急剧的|a sharp drop
+gradual|adj|逐渐的|a gradual change
+sudden|adj|突然的|a sudden rise
+consistent|adj|一致的；持续的|consistent growth
+temporary|adj|暂时的|a temporary solution
+permanent|adj|永久的|permanent damage
+ripple effect|n|连锁反应|create a ripple effect
+root cause|n|根本原因|the root cause of crime
+side effect|n|副作用|harmful side effects`},
+{t:'Technology and media',zh:'科技与媒体',w:`digital|adj|数字的；数码的|the digital age
+digital literacy|n|数字素养|improve digital literacy
+artificial intelligence|n|人工智能|the rise of artificial intelligence
+automation|n|自动化|automation replaces jobs
+device|n|设备；装置|electronic devices
+gadget|n|小工具；电子产品|the latest gadgets
+software|n|软件|install software
+application|n|应用程序；申请|mobile applications
+platform|n|平台|social media platforms
+network|n|网络|a social network
+connectivity|n|连接性；连通|internet connectivity
+broadband|n|宽带|high-speed broadband
+online|adj|在线的；网上的|online shopping
+virtual|adj|虚拟的|virtual classrooms
+user|n|用户|internet users
+content|n|内容|online content
+influencer|n|网红；意见领袖|social media influencers
+viral|adj|（网上）迅速传播的|the video went viral
+misinformation|n|错误信息|spread misinformation
+fake news|n|假新闻|fall for fake news
+cyberbullying|n|网络霸凌|victims of cyberbullying
+cybercrime|n|网络犯罪|fight cybercrime
+online scam|n|网络诈骗|fall victim to an online scam
+hacker|n|黑客|hackers steal data
+privacy|n|隐私|invade privacy
+personal data|n|个人资料|protect personal data
+security|n|安全；保障|online security
+surveillance|n|监视；监控|surveillance cameras
+addiction|n|成瘾；上瘾|internet addiction
+screen time|n|屏幕使用时间|limit screen time
+e-commerce|n|电子商务|the growth of e-commerce
+cashless|adj|无现金的|a cashless society
+e-wallet|n|电子钱包|pay with an e-wallet
+streaming|n|流媒体；串流|video streaming
+download|v|下载|download files
+upload|v|上传|upload photos
+browse|v|浏览|browse the internet
+update|v|更新|update the software
+digitalise|v|数字化|digitalise government services
+obsolete|adj|淘汰的；过时的|obsolete technology
+cutting-edge|adj|尖端的；最先进的|cutting-edge technology
+user-friendly|adj|方便用户的；易用的|a user-friendly app
+tech-savvy|adj|精通科技的|tech-savvy youths
+remote work|n|远程工作|the rise of remote work
+telecommunication|n|电信|telecommunication networks
+mass media|n|大众传媒|the influence of mass media
+broadcast|v|广播；播出|broadcast live
+journalism|n|新闻业|responsible journalism
+censorship|n|审查制度|internet censorship
+algorithm|n|算法|social media algorithms`},
+{t:'Education',zh:'教育',w:`curriculum|n|课程（体系）|revise the curriculum
+syllabus|n|教学大纲|the exam syllabus
+tertiary education|n|高等教育|access to tertiary education
+undergraduate|n|本科生|undergraduate students
+postgraduate|n|研究生|a postgraduate degree
+degree|n|学位|a bachelor's degree
+scholarship|n|奖学金|apply for a scholarship
+tuition fee|n|学费|high tuition fees
+student loan|n|学生贷款|repay a student loan
+academic performance|n|学业表现|improve academic performance
+achievement|n|成就；成绩|academic achievement
+assessment|n|评估；考核|continuous assessment
+examination-oriented|adj|以考试为导向的|an examination-oriented system
+rote learning|n|死记硬背|rely on rote learning
+critical thinking|n|批判性思维|develop critical thinking
+problem-solving|n|解决问题（能力）|problem-solving skills
+creativity|n|创造力|encourage creativity
+soft skills|n|软技能|improve soft skills
+extracurricular activities|n|课外活动|join extracurricular activities
+co-curriculum|n|联课活动|co-curriculum marks
+lifelong learning|n|终身学习|promote lifelong learning
+holistic|adj|全面的；整体的|holistic education
+literacy|n|读写能力|the literacy rate
+numeracy|n|计算能力|basic numeracy
+dropout|n|辍学者|school dropouts
+enrol|v|注册；入学|enrol in a course
+graduate|v|毕业|graduate with honours
+major in|phr|主修|major in engineering
+attend|v|参加；出席|attend classes
+lecture|n|讲座；讲课|attend a lecture
+tutorial|n|辅导课|weekly tutorials
+assignment|n|作业；任务|submit an assignment
+deadline|n|截止日期|meet the deadline
+plagiarism|n|抄袭；剽窃|avoid plagiarism
+peer|n|同龄人；同伴|learn from peers
+mentor|n|导师；指导者|a good mentor
+educator|n|教育工作者|experienced educators
+pedagogy|n|教学法|modern pedagogy
+discipline|n|纪律；学科|school discipline
+motivation|n|动机；积极性|lack of motivation
+competence|n|能力；胜任|language competence
+proficiency|n|熟练程度；精通|English proficiency
+vocational|adj|职业的；职业培训的|vocational training
+technical|adj|技术的|technical skills
+online learning|n|在线学习|the shift to online learning
+blended learning|n|混合式学习|a blended learning approach
+self-discipline|n|自律|requires self-discipline
+knowledge-based|adj|以知识为基础的|a knowledge-based economy
+qualification|n|资格；学历|academic qualifications
+intellectual|adj|智力的；理智的|intellectual development`},
+{t:'Environment',zh:'环境',w:`pollution|n|污染|air pollution
+pollutant|n|污染物|harmful pollutants
+emission|n|排放（物）|carbon emissions
+greenhouse gas|n|温室气体|reduce greenhouse gas emissions
+global warming|n|全球变暖|tackle global warming
+climate change|n|气候变化|the effects of climate change
+carbon footprint|n|碳足迹|reduce your carbon footprint
+fossil fuel|n|化石燃料|burn fossil fuels
+renewable energy|n|可再生能源|switch to renewable energy
+solar energy|n|太阳能|harness solar energy
+deforestation|n|森林砍伐|stop deforestation
+logging|n|伐木|illegal logging
+habitat|n|栖息地|destroy habitats
+biodiversity|n|生物多样性|protect biodiversity
+endangered species|n|濒危物种|save endangered species
+extinction|n|灭绝|face extinction
+wildlife|n|野生动物|protect wildlife
+ecosystem|n|生态系统|damage the ecosystem
+conservation|n|保护；保育|wildlife conservation
+preserve|v|保护；保存|preserve nature
+natural disaster|n|自然灾害|floods and other natural disasters
+flash flood|n|突发洪水|flash floods in the city
+drought|n|干旱|a severe drought
+haze|n|烟霾|the annual haze
+landslide|n|山崩；土崩|landslides after heavy rain
+open burning|n|露天焚烧|ban open burning
+waste|n|废物；浪费|food waste
+landfill|n|垃圾填埋场|landfills are full
+recycle|v|回收；循环利用|recycle plastic bottles
+reuse|v|重复使用|reuse shopping bags
+single-use plastic|n|一次性塑料|ban single-use plastic
+biodegradable|adj|可生物降解的|biodegradable packaging
+eco-friendly|adj|环保的|eco-friendly products
+green|adj|环保的；绿色的|green technology
+toxic|adj|有毒的|toxic waste
+contaminate|v|污染；弄脏|contaminate rivers
+dispose of|phr|处理；丢弃|dispose of rubbish properly
+littering|n|乱丢垃圾|fines for littering
+sewage|n|污水|untreated sewage
+marine life|n|海洋生物|threaten marine life
+ozone layer|n|臭氧层|damage the ozone layer
+sea level|n|海平面|rising sea levels
+energy-efficient|adj|节能的|energy-efficient appliances
+conserve|v|节约；保护|conserve water
+environmentalist|n|环保人士|environmentalists warn that
+carbon tax|n|碳税|introduce a carbon tax
+reforestation|n|重新造林|reforestation projects
+air quality|n|空气质量|poor air quality
+exhaust fumes|n|废气|vehicle exhaust fumes
+carbon neutral|adj|碳中和的|become carbon neutral`},
+{t:'Health and lifestyle',zh:'健康与生活方式',w:`well-being|n|身心健康；福祉|mental well-being
+mental health|n|心理健康|mental health problems
+physical health|n|身体健康|improve physical health
+lifestyle|n|生活方式|a healthy lifestyle
+sedentary|adj|久坐的；不爱活动的|a sedentary lifestyle
+obesity|n|肥胖（症）|childhood obesity
+overweight|adj|超重的|overweight children
+diet|n|饮食|a balanced diet
+nutrition|n|营养|good nutrition
+nutritious|adj|有营养的|nutritious meals
+processed food|n|加工食品|eat less processed food
+junk food|n|垃圾食品|cut down on junk food
+sugar intake|n|糖摄入量|reduce sugar intake
+exercise|n|锻炼；运动|regular exercise
+fitness|n|健康；健身|physical fitness
+stamina|n|耐力；精力|build stamina
+immune system|n|免疫系统|strengthen the immune system
+disease|n|疾病|heart disease
+non-communicable disease|n|非传染性疾病|non-communicable diseases such as diabetes
+diabetes|n|糖尿病|type 2 diabetes
+hypertension|n|高血压|suffer from hypertension
+infectious|adj|传染性的|infectious diseases
+pandemic|n|大流行病|the COVID-19 pandemic
+epidemic|n|流行病；（疾病的）流行|a dengue epidemic
+vaccine|n|疫苗|get the vaccine
+symptom|n|症状|common symptoms
+diagnosis|n|诊断|early diagnosis
+treatment|n|治疗|medical treatment
+recovery|n|康复；恢复|a quick recovery
+healthcare|n|医疗保健|public healthcare
+medical check-up|n|体检|an annual medical check-up
+preventive|adj|预防性的|preventive measures
+stress|n|压力|reduce stress
+anxiety|n|焦虑|suffer from anxiety
+depression|n|抑郁症；沮丧|signs of depression
+burnout|n|过劳；精疲力竭|avoid burnout
+insomnia|n|失眠|suffer from insomnia
+fatigue|n|疲劳|mental fatigue
+counselling|n|辅导；咨询|seek counselling
+therapy|n|治疗；疗法|go for therapy
+substance abuse|n|药物滥用|substance abuse among youths
+drug addiction|n|毒瘾|fight drug addiction
+smoking|n|吸烟|quit smoking
+vaping|n|吸电子烟|the dangers of vaping
+alcohol|n|酒精|alcohol consumption
+life expectancy|n|预期寿命|longer life expectancy
+hygiene|n|卫生|personal hygiene
+outbreak|n|（疾病等的）爆发|an outbreak of dengue
+work-life balance|n|工作与生活的平衡|maintain a work-life balance
+sleep deprivation|n|睡眠不足|the effects of sleep deprivation`},
+{t:'Society, family and youth',zh:'社会、家庭与青年',w:`society|n|社会|modern society
+community|n|社区；团体|the local community
+generation|n|一代人|the younger generation
+generation gap|n|代沟|bridge the generation gap
+youth|n|青年；年轻人|today's youth
+adolescent|n|青少年|adolescents need guidance
+juvenile delinquency|n|青少年犯罪|reduce juvenile delinquency
+peer pressure|n|同伴压力|give in to peer pressure
+role model|n|榜样|a positive role model
+upbringing|n|教养；养育|a strict upbringing
+parenting|n|育儿；养育子女|good parenting
+nuclear family|n|核心家庭|the rise of the nuclear family
+extended family|n|大家庭|live with the extended family
+single parent|n|单亲家长|single-parent families
+elderly|n|老年人|care for the elderly
+ageing population|n|人口老龄化|an ageing population
+senior citizen|n|老年人；长者|discounts for senior citizens
+volunteerism|n|志愿服务精神|promote volunteerism
+charity|n|慈善；慈善机构|donate to charity
+empathy|n|同理心|show empathy
+social cohesion|n|社会凝聚力|strengthen social cohesion
+unity|n|团结|national unity
+racial harmony|n|种族和谐|maintain racial harmony
+discrimination|n|歧视|racial discrimination
+equality|n|平等|gender equality
+inequality|n|不平等|income inequality
+stereotype|n|刻板印象|gender stereotypes
+prejudice|n|偏见|overcome prejudice
+marginalised|adj|被边缘化的|marginalised groups
+underprivileged|adj|贫困的；弱势的|underprivileged children
+welfare|n|福利|social welfare
+poverty|n|贫穷|live in poverty
+homelessness|n|无家可归|tackle homelessness
+urbanisation|n|城市化|rapid urbanisation
+migration|n|迁移；移民|rural-urban migration
+foreign worker|n|外籍劳工|rely on foreign workers
+materialistic|adj|物质主义的；拜金的|a materialistic society
+consumerism|n|消费主义|the culture of consumerism
+individualism|n|个人主义|growing individualism
+etiquette|n|礼仪|table etiquette
+courtesy|n|礼貌|common courtesy
+civic-minded|adj|有公民意识的|civic-minded citizens
+vandalism|n|故意破坏（公物）|acts of vandalism
+bullying|n|欺凌；霸凌|school bullying
+gender|n|性别|gender roles
+marriage|n|婚姻|delay marriage
+divorce|n|离婚|the divorce rate
+domestic violence|n|家庭暴力|victims of domestic violence
+neighbourhood|n|邻里；街区|a safe neighbourhood
+public|n|公众|the general public`},
+{t:'Economy, money and work',zh:'经济、金钱与工作',w:`economy|n|经济|the national economy
+economic growth|n|经济增长|boost economic growth
+recession|n|经济衰退|during a recession
+inflation|n|通货膨胀|high inflation
+cost of living|n|生活成本|the rising cost of living
+income|n|收入|a low income
+salary|n|薪水|a monthly salary
+minimum wage|n|最低工资|raise the minimum wage
+savings|n|储蓄；存款|personal savings
+debt|n|债务|be in debt
+household debt|n|家庭债务|high household debt
+loan|n|贷款|take out a loan
+investment|n|投资|foreign investment
+budget|n|预算|a tight budget
+expenditure|n|开支；支出|government expenditure
+tax|n|税|pay tax
+subsidy|n|津贴；补贴|fuel subsidies
+financial literacy|n|理财知识；金融素养|teach financial literacy
+unemployment|n|失业|youth unemployment
+employment|n|就业；工作|full-time employment
+employer|n|雇主|employers prefer experience
+employee|n|雇员|full-time employees
+workforce|n|劳动力；全体员工|a skilled workforce
+labour|n|劳动；劳工|cheap labour
+career|n|职业；事业|a successful career
+profession|n|职业；专业|the teaching profession
+job market|n|就业市场|a competitive job market
+job security|n|工作保障|lack of job security
+promotion|n|升职；推广|get a promotion
+productivity|n|生产力；生产率|increase productivity
+entrepreneur|n|企业家；创业者|young entrepreneurs
+entrepreneurship|n|创业精神|encourage entrepreneurship
+start-up|n|初创公司|tech start-ups
+small and medium enterprises|n|中小企业|support small and medium enterprises
+gig economy|n|零工经济|work in the gig economy
+freelance|adj|自由职业的|freelance work
+consumer|n|消费者|protect consumers
+purchasing power|n|购买力|lose purchasing power
+profit|n|利润|make a profit
+revenue|n|收入；收益|tax revenue
+trade|n|贸易|international trade
+export|n|出口|palm oil exports
+import|n|进口|food imports
+globalisation|n|全球化|the effects of globalisation
+brain drain|n|人才外流|reduce brain drain
+underemployment|n|就业不足；大材小用|graduate underemployment
+retirement|n|退休|save for retirement
+pension|n|退休金；养老金|a monthly pension
+bankrupt|adj|破产的|go bankrupt
+financial burden|n|经济负担|ease the financial burden`},
+{t:'Government, law and crime',zh:'政府、法律与犯罪',w:`government|n|政府|the federal government
+authority|n|当局；权威|the local authorities
+policy|n|政策|a new policy
+legislation|n|立法；法规|introduce new legislation
+law|n|法律|obey the law
+regulation|n|规定；条例|strict regulations
+ban|v|禁止|ban smoking in public places
+prohibit|v|禁止|prohibit the sale of alcohol
+impose|v|实施；强加|impose a fine
+penalty|n|处罚；惩罚|a heavy penalty
+fine|n|罚款|pay a fine
+punishment|n|惩罚|capital punishment
+sentence|v|判刑|sentenced to prison
+crime|n|犯罪|violent crime
+criminal|n|罪犯|repeat criminals
+offender|n|罪犯；违法者|young offenders
+victim|n|受害者|victims of crime
+corruption|n|腐败；贪污|fight corruption
+bribery|n|贿赂|accused of bribery
+fraud|n|欺诈；诈骗|financial fraud
+theft|n|盗窃|car theft
+drug trafficking|n|贩毒|combat drug trafficking
+rehabilitation|n|康复；改造|rehabilitation of prisoners
+justice|n|正义；司法|social justice
+rights|n|权利|human rights
+citizen|n|公民|responsible citizens
+civic|adj|公民的|civic duty
+election|n|选举|a general election
+vote|v|投票|vote in elections
+democracy|n|民主|a healthy democracy
+transparency|n|透明度|government transparency
+accountability|n|问责；责任|lack of accountability
+enforcement|n|执法；实施|law enforcement
+compulsory|adj|强制的；义务的|compulsory education
+legal|adj|合法的；法律的|take legal action
+illegal|adj|非法的|illegal immigrants
+campaign|n|运动；活动|an awareness campaign
+initiative|n|倡议；举措|a government initiative
+funding|n|资金；拨款|more funding for schools
+public service|n|公共服务|improve public services
+bureaucracy|n|官僚作风；官僚体制|reduce bureaucracy
+national|adj|国家的；全国的|national identity
+safety|n|安全|road safety
+police|n|警察|police patrols
+constitution|n|宪法|the Federal Constitution
+reform|n|改革|education reform
+stakeholder|n|利益相关者|all stakeholders
+non-governmental organisation|n|非政府组织|NGOs help the poor
+community service|n|社区服务|sentenced to community service
+deterrent|n|威慑；阻止因素|an effective deterrent`},
+{t:'Science, research and innovation',zh:'科学、研究与创新',w:`innovation|n|创新|encourage innovation
+invention|n|发明|a useful invention
+discovery|n|发现|a scientific discovery
+experiment|n|实验|conduct an experiment
+hypothesis|n|假设|test a hypothesis
+theory|n|理论|in theory
+data|n|数据|collect data
+survey|n|调查|conduct a survey
+findings|n|研究结果|the findings show
+sample|n|样本|a small sample
+analysis|n|分析|data analysis
+method|n|方法|research method
+procedure|n|程序；步骤|follow the procedure
+variable|n|变量|key variables
+conclusion|n|结论|draw a conclusion
+progress|n|进步；进展|scientific progress
+breakthrough|n|突破|a medical breakthrough
+advancement|n|进步；发展|technological advancement
+development|n|发展|research and development
+expert|n|专家|experts warn that
+scientist|n|科学家|scientists believe
+researcher|n|研究人员|researchers found that
+laboratory|n|实验室|a research laboratory
+engineering|n|工程|civil engineering
+biotechnology|n|生物技术|advances in biotechnology
+genetic|adj|基因的；遗传的|genetic modification
+space exploration|n|太空探索|the cost of space exploration
+robot|n|机器人|robots in factories
+prototype|n|原型；样机|build a prototype
+patent|n|专利|apply for a patent
+efficiency|n|效率|improve efficiency
+accuracy|n|准确性|the accuracy of results
+reliability|n|可靠性|data reliability
+ethics|n|伦理；道德规范|medical ethics
+empirical|adj|以实验为依据的|empirical evidence
+theoretical|adj|理论的|theoretical knowledge
+statistical|adj|统计的|statistical analysis
+correlation|n|相关性；关联|a correlation between sleep and grades
+quantify|v|量化|difficult to quantify
+predict|v|预测|predict the weather
+forecast|n|预报；预测|an economic forecast
+simulate|v|模拟|simulate real conditions
+apply|v|应用；申请|apply knowledge
+utilise|v|利用；使用|utilise resources
+invent|v|发明|invent new tools
+explore|v|探索|explore new ideas
+discover|v|发现|discover a cure
+verify|v|核实；证实|verify the facts
+investigation|n|调查|a full investigation
+evidence-based|adj|循证的；以证据为基础的|evidence-based decisions`},
+{t:'Transport, cities and tourism',zh:'交通、城市与旅游',w:`public transport|n|公共交通|use public transport
+traffic congestion|n|交通堵塞|ease traffic congestion
+commute|v|通勤|commute to work
+commuter|n|通勤者|daily commuters
+rush hour|n|高峰时间|during rush hour
+highway|n|高速公路|a new highway
+pedestrian|n|行人|pedestrian safety
+road accident|n|交通事故|reduce road accidents
+speeding|n|超速|fines for speeding
+vehicle|n|车辆|private vehicles
+electric vehicle|n|电动汽车|switch to electric vehicles
+carpool|v|拼车|carpool to save fuel
+fuel|n|燃料；汽油|fuel prices
+parking|n|停车（位）|a lack of parking
+urban planning|n|城市规划|poor urban planning
+metropolitan|adj|大都市的|metropolitan areas
+suburb|n|郊区|live in the suburbs
+housing|n|住房|affordable housing
+residential|adj|住宅的|residential areas
+overcrowded|adj|过度拥挤的|overcrowded cities
+high-rise|adj|高层的|high-rise buildings
+amenities|n|便利设施|basic amenities
+green space|n|绿地|more green spaces
+cost-effective|adj|划算的；有成本效益的|a cost-effective solution
+tourism|n|旅游业|boost tourism
+tourist attraction|n|旅游景点|a popular tourist attraction
+destination|n|目的地|a holiday destination
+heritage|n|遗产|cultural heritage
+landmark|n|地标|a famous landmark
+hospitality|n|好客；酒店业|the hospitality industry
+accommodation|n|住宿|cheap accommodation
+itinerary|n|行程|plan an itinerary
+ecotourism|n|生态旅游|promote ecotourism
+souvenir|n|纪念品|buy souvenirs
+backpacker|n|背包客|budget backpackers
+sightseeing|n|观光；游览|go sightseeing
+scenic|adj|风景优美的|a scenic route
+local cuisine|n|当地美食|try the local cuisine
+cultural exchange|n|文化交流|promote cultural exchange
+overseas|adj|海外的|overseas students
+abroad|adv|在国外|travel abroad
+accessibility|n|可达性；无障碍|improve accessibility
+convenience|n|便利|for convenience
+journey|n|旅程|a long journey
+route|n|路线|a bus route
+punctual|adj|准时的|punctual trains
+frequency|n|频率；班次|increase bus frequency
+fare|n|车费；票价|bus fares
+toll|n|通行费|highway tolls
+urban sprawl|n|城市扩张|uncontrolled urban sprawl`},
+{t:'Character and values',zh:'品格与价值观',w:`honest|adj|诚实的|an honest person
+integrity|n|正直；诚信|a person of integrity
+diligent|adj|勤奋的|diligent students
+hardworking|adj|努力的；勤劳的|hardworking employees
+perseverance|n|毅力；坚持不懈|success requires perseverance
+determination|n|决心|strong determination
+resilience|n|韧性；适应力|build resilience
+confidence|n|自信；信心|a lack of confidence
+self-esteem|n|自尊心|low self-esteem
+humble|adj|谦虚的|stay humble
+arrogant|adj|傲慢的|an arrogant attitude
+generous|adj|慷慨的|generous donors
+compassionate|adj|有同情心的|a compassionate society
+considerate|adj|体贴的；考虑周到的|considerate drivers
+respectful|adj|尊重人的；有礼貌的|respectful towards elders
+polite|adj|有礼貌的|polite behaviour
+loyal|adj|忠诚的|loyal customers
+trustworthy|adj|值得信赖的|a trustworthy friend
+punctuality|n|守时|value punctuality
+self-control|n|自制力|a lack of self-control
+patience|n|耐心|require patience
+gratitude|n|感激；感恩|show gratitude
+kindness|n|善良；仁慈|small acts of kindness
+selfish|adj|自私的|selfish behaviour
+complacent|adj|自满的|become complacent
+ambitious|adj|有抱负的；有野心的|ambitious goals
+curious|adj|好奇的|curious minds
+open-minded|adj|思想开明的|be open-minded
+self-reliant|adj|自力更生的|self-reliant youths
+mature|adj|成熟的|a mature decision
+immature|adj|不成熟的|immature behaviour
+impulsive|adj|冲动的|impulsive buying
+cautious|adj|谨慎的|cautious investors
+aggressive|adj|好斗的；激进的|aggressive driving
+sincere|adj|真诚的|a sincere apology
+courageous|adj|勇敢的|a courageous decision
+enthusiastic|adj|热情的；热心的|enthusiastic volunteers
+passionate|adj|热衷的；充满激情的|passionate about music
+cooperative|adj|合作的|cooperative team members
+teamwork|n|团队合作|good teamwork
+leadership|n|领导能力|leadership skills
+communication skills|n|沟通能力|improve communication skills
+interpersonal|adj|人际的|interpersonal skills
+time management|n|时间管理|poor time management
+adaptability|n|适应能力|adaptability to change
+commitment|n|承诺；投入|commitment to work
+dedication|n|奉献；专注|dedication to their studies
+self-awareness|n|自我意识|develop self-awareness
+manners|n|礼貌；规矩|good manners
+temper|n|脾气|lose one's temper`},
+{t:'Collocations and power phrases',zh:'固定搭配与高分短语',w:`pose a threat to|phr|对……构成威胁|pose a threat to wildlife
+raise awareness of|phr|提高对……的意识|raise awareness of mental health
+take drastic measures|phr|采取严厉措施|take drastic measures against crime
+play a pivotal role in|phr|在……中起关键作用|play a pivotal role in education
+have an adverse effect on|phr|对……产生不利影响|have an adverse effect on health
+bridge the gap between|phr|缩小……之间的差距|bridge the gap between rich and poor
+strike a balance between|phr|在……之间取得平衡|strike a balance between work and rest
+a double-edged sword|phr|双刃剑|Technology is a double-edged sword.
+in the long run|phr|从长远来看|pay off in the long run
+at the expense of|phr|以……为代价|at the expense of their health
+give rise to|phr|引起；导致|give rise to crime
+go hand in hand|phr|密切相关；相辅相成|Health and happiness go hand in hand.
+keep up with|phr|跟上|keep up with technology
+make full use of|phr|充分利用|make full use of resources
+take into account|phr|考虑到|take costs into account
+take advantage of|phr|利用|take advantage of opportunities
+pay attention to|phr|注意|pay attention to details
+place emphasis on|phr|重视；强调|place emphasis on character
+put an end to|phr|终止；结束|put an end to bullying
+come up with|phr|想出；提出|come up with a solution
+deal with|phr|处理；应对|deal with stress
+cut down on|phr|减少|cut down on sugar
+look into|phr|调查；研究|look into the matter
+carry out|phr|执行；进行|carry out research
+set an example|phr|树立榜样|set an example for children
+make a difference|phr|产生影响；有所作为|make a difference in society
+meet the needs of|phr|满足……的需要|meet the needs of students
+reach a decision|phr|做出决定|reach a decision together
+face the consequences|phr|承担后果|face the consequences of their actions
+gain experience|phr|获得经验|gain work experience
+broaden one's horizons|phr|开阔眼界|Travel broadens one's horizons.
+lend a helping hand|phr|伸出援手|lend a helping hand to the poor
+work hand in hand|phr|携手合作|work hand in hand to solve it
+the tip of the iceberg|phr|冰山一角|only the tip of the iceberg
+a growing concern|phr|日益增长的担忧|a growing concern among parents
+first and foremost|phr|首先；首要的是|First and foremost, safety matters.
+last but not least|phr|最后但同样重要的是|Last but not least, cost matters.
+in this day and age|phr|在当今时代|in this day and age
+on the other hand|phr|另一方面|On the other hand, it is costly.
+in addition to|phr|除……之外|in addition to the cost
+as far as … is concerned|phr|就……而言|as far as health is concerned
+with regard to|phr|关于；至于|with regard to safety
+in terms of|phr|在……方面|in terms of cost
+a wide range of|phr|各种各样的|a wide range of activities
+play a part in|phr|参与；在……中起作用|Everyone can play a part in this.
+be aware of|phr|意识到|be aware of the risks
+be accustomed to|phr|习惯于|be accustomed to city life
+be committed to|phr|致力于|be committed to change
+be prone to|phr|易于；有……倾向|be prone to accidents
+be exposed to|phr|接触到；暴露于|be exposed to violence`},
+{t:'Phrasal verbs and expressions',zh:'短语动词与常用表达',w:`bring about|phr|带来；引起|bring about change
+bring up|phr|养育；提出|bring up children
+carry on|phr|继续|carry on working
+catch up with|phr|赶上|catch up with others
+check out|phr|查看；退房|check out the new app
+count on|phr|依靠；指望|count on your friends
+drop out|phr|辍学；退出|drop out of school
+end up|phr|最终（成为）|end up in debt
+fall behind|phr|落后|fall behind in class
+figure out|phr|弄清楚；想出|figure out the answer
+get rid of|phr|摆脱；去除|get rid of bad habits
+give up|phr|放弃|give up smoking
+go through|phr|经历；仔细检查|go through hard times
+hand in|phr|提交|hand in an assignment
+keep in touch|phr|保持联系|keep in touch with friends
+look forward to|phr|期待|look forward to hearing from you
+look up to|phr|尊敬；仰慕|look up to parents
+make up for|phr|弥补|make up for lost time
+pass away|phr|去世|pass away peacefully
+pick up|phr|学会；接人|pick up a new skill
+put off|phr|推迟；拖延|put off revision
+run out of|phr|用完；耗尽|run out of time
+set up|phr|建立；设立|set up a business
+show off|phr|炫耀|show off on social media
+sort out|phr|解决；整理|sort out the problem
+stand out|phr|突出；显眼|stand out from the crowd
+take over|phr|接管|robots take over jobs
+take up|phr|开始从事（爱好）；占用|take up a hobby
+turn down|phr|拒绝；调低|turn down an offer
+turn to|phr|求助于|turn to friends for help
+work out|phr|锻炼；解决|work out at the gym
+rely on|phr|依赖|rely on technology
+account for|phr|占（比例）；解释|account for 40 per cent
+opt for|phr|选择|opt for online classes
+resort to|phr|诉诸；采取|resort to violence
+refrain from|phr|克制；避免|refrain from smoking
+comply with|phr|遵守|comply with the rules
+consist of|phr|由……组成|consist of three parts
+deprive of|phr|剥夺|deprive children of sleep
+benefit from|phr|从……中受益|benefit from exercise
+in charge of|phr|负责|in charge of the project
+on behalf of|phr|代表|on behalf of the class
+in spite of|phr|尽管|in spite of difficulties
+regardless of|phr|不管；不顾|regardless of age
+in accordance with|phr|依照；按照|in accordance with the law
+apart from|phr|除了……之外|apart from the cost
+for the sake of|phr|为了|for the sake of the children
+by means of|phr|通过；借助|by means of technology
+in the meantime|phr|在此期间；同时|In the meantime, save money.
+sooner or later|phr|迟早|Sooner or later, it will happen.`}
+];
+
+</script>
+<script>
+/* Grammar topics. Each example line: wrong|correct|why|中文说明 */
+window.GRAM=[
+{t:'Top 10 mistakes',zh:'十大常见错误',rule:'Start here. These ten come up again and again in student essays.',rz:'先从这里开始，这十个错误在学生作文中最常见。',ex:`Many student is using phones.|Many students are using phones.|Plural noun, plural verb.|复数名词配复数动词。
+The government have to act.|The government has to act.|Government, society and everyone are singular.|government、society、everyone 是单数。
+Every students must attend.|Every student must attend.|Every and each take a singular noun.|every / each 后接单数名词。
+He gave me many informations.|He gave me a lot of information.|Information, advice and equipment have no plural.|information、advice、equipment 是不可数名词。
+Although it is costly, but it is useful.|Although it is costly, it is useful.|Use although or but, never both.|although 和 but 不能同时用。
+We must discuss about this issue.|We must discuss this issue.|No preposition after discuss.|discuss 后面不加介词。
+Because the price is high.|Demand fell because the price was high.|A because-clause is not a full sentence.|because 从句不能独立成句。
+Phones are useful, they help us learn.|Phones are useful because they help us learn.|Do not join two sentences with only a comma.|两个完整句子不能只用逗号连接。
+Since young, I like reading.|Since childhood, I have liked reading.|Since takes the present perfect.|since 要配现在完成时。
+Lesser people read newspapers now.|Fewer people read newspapers now.|Fewer for things you can count.|可数名词用 fewer。`},
+{t:'Subject–verb agreement',zh:'主谓一致',rule:'Singular subject, singular verb (is, has, goes). Plural subject, plural verb (are, have, go). Find the real subject first and ignore phrases such as “along with” or “of the students”.',rz:'单数主语配单数动词，复数主语配复数动词。先找到真正的主语，忽略 along with、of the students 等插入成分。',ex:`The number of cars are increasing.|The number of cars is increasing.|“The number of” is singular.|the number of 作主语用单数。
+A number of student has complained.|A number of students have complained.|“A number of” means many, so it is plural.|a number of = 许多，用复数。
+One of my friend are a doctor.|One of my friends is a doctor.|One of + plural noun + singular verb.|one of + 复数名词 + 单数动词。
+Everyone have their own opinion.|Everyone has their own opinion.|Everyone, someone and nobody take a singular verb.|everyone、someone、nobody 用单数动词。
+There is many reasons for this.|There are many reasons for this.|After there is / there are, match the noun that follows.|there be 句型看后面的名词。
+Reading books help us relax.|Reading books helps us relax.|An -ing subject is singular.|动名词作主语用单数。
+The teacher, along with her students, are going.|The teacher, along with her students, is going.|Along with and as well as do not change the subject.|along with / as well as 不改变主语的单复数。
+Neither of the answers are correct.|Neither of the answers is correct.|Neither of and either of take a singular verb in formal writing.|正式写作中 neither of / either of 用单数。
+The news are shocking.|The news is shocking.|News, economics and mathematics are singular.|news、economics、mathematics 是单数。
+The police is investigating the case.|The police are investigating the case.|Police and people are always plural.|police、people 永远是复数。
+Ten kilometres are a long way to walk.|Ten kilometres is a long way to walk.|An amount of distance, money or time is singular.|表示距离、金钱、时间的总量用单数。
+People who lives in cities face stress.|People who live in cities face stress.|The verb after who agrees with the noun before it.|who 后的动词与前面的名词一致。`},
+{t:'Countable and uncountable nouns',zh:'可数与不可数名词',rule:'Uncountable nouns have no plural and never take a/an: information, advice, equipment, homework, knowledge, research, evidence, traffic, furniture, feedback. Use many and fewer with countable nouns, much and less with uncountable ones.',rz:'不可数名词没有复数，也不能加 a/an。可数名词用 many / fewer，不可数名词用 much / less。',ex:`My lecturer gave me many advices.|My lecturer gave me some useful advice.|Advice is uncountable.|advice 是不可数名词。
+The lab needs more equipments.|The lab needs more equipment.|Equipment is uncountable.|equipment 是不可数名词。
+I have many homeworks today.|I have a lot of homework today.|Homework is uncountable.|homework 是不可数名词。
+There are too many traffics in KL.|There is too much traffic in KL.|Traffic is uncountable: much, not many.|traffic 不可数，用 much。
+These researches show that sleep matters.|These studies show that sleep matters.|Research is uncountable; say studies for a plural.|research 不可数，复数用 studies。
+Many peoples like durians.|Many people like durians.|People is already plural.|people 本身就是复数。
+The school has two hundred childs.|The school has two hundred children.|Irregular plural: child, children.|不规则复数：children。
+There are less cars on Sunday.|There are fewer cars on Sunday.|Fewer with countable nouns.|可数名词用 fewer。
+We do not have much problems.|We do not have many problems.|Many with countable nouns.|可数名词用 many。
+She bought new furnitures.|She bought new furniture.|Furniture is uncountable.|furniture 是不可数名词。
+The criterias are not clear.|The criteria are not clear.|Criteria is already plural (one criterion).|criteria 是复数，单数是 criterion。`},
+{t:'Articles: a, an, the',zh:'冠词',rule:'a/an: one thing, mentioned for the first time; choose by sound (a university, an hour). the: a specific thing, something already mentioned, or the only one (the sun, the internet, the government). No article for general plural or uncountable nouns.',rz:'a/an 表示“一个”、第一次提到，按发音选择；the 表示特指、前面提过或独一无二；泛指复数或不可数名词不加冠词。',ex:`My brother is engineer.|My brother is an engineer.|Jobs need a or an.|职业前要加 a/an。
+It is an useful tool.|It is a useful tool.|Choose by sound: useful starts with a “y” sound.|按发音选择：useful 以辅音开头。
+She waited for a hour.|She waited for an hour.|The h in hour is silent.|hour 的 h 不发音。
+The technology has changed our lives.|Technology has changed our lives.|No “the” for a general idea.|泛指抽象概念不加 the。
+Internet is very useful.|The internet is very useful.|Fixed: the internet, the government, the environment.|固定用法：the internet 等。
+I go to the school by the bus.|I go to school by bus.|No article in go to school, by bus, at home, at work.|固定说法不加冠词。
+Malaysia is one of most beautiful countries.|Malaysia is one of the most beautiful countries.|Superlatives need the.|最高级前要加 the。
+Sun rises in east.|The sun rises in the east.|Only one: the sun, the east.|独一无二的事物加 the。
+I bought a book. A book is very good.|I bought a book. The book is very good.|Second mention takes the.|第二次提到用 the。
+The money cannot buy happiness.|Money cannot buy happiness.|General uncountable noun: no article.|泛指不可数名词不加冠词。`},
+{t:'Tenses',zh:'时态',rule:'Present simple for facts and habits. Present continuous for now. Present perfect from past to now (since, for, already, yet). Past simple for finished time (yesterday, last year, in 2020). Past perfect for the earlier of two past events. Keep the same tense unless the time changes.',rz:'一般现在时：事实和习惯；现在进行时：正在发生；现在完成时：从过去持续到现在（since、for）；一般过去时：明确的过去时间；过去完成时：过去的过去。时态要保持一致。',ex:`I am living here since 2015.|I have lived here since 2015.|Since and for take the present perfect.|since / for 配现在完成时。
+I have visited Penang last year.|I visited Penang last year.|Finished time takes the past simple.|有明确过去时间用一般过去时。
+She go to work every day.|She goes to work every day.|He, she, it: add -s in the present simple.|第三人称单数加 -s。
+Yesterday I go to the library.|Yesterday I went to the library.|Yesterday takes the past tense.|yesterday 用过去时。
+When I reached, the class already started.|When I arrived, the class had already started.|Past perfect for the earlier past event.|过去的过去用过去完成时。
+Nowadays, people used phones every day.|Nowadays, people use phones every day.|Nowadays and currently take the present tense.|nowadays 用现在时。
+I am knowing the answer.|I know the answer.|State verbs (know, believe, want, own) do not take -ing.|状态动词不用进行时。
+I will call you when he will arrive.|I will call you when he arrives.|After when, if, before or after, use the present for the future.|时间/条件从句用一般现在时表将来。
+Last year, my school organise a campaign.|Last year, my school organised a campaign.|Keep the past tense for a past story.|讲过去的事要用过去时。
+I didn't went to class.|I didn't go to class.|After did / didn't, use the base verb.|did / didn't 后用动词原形。
+He has finish his work.|He has finished his work.|Has / have + past participle.|have / has + 过去分词。
+I am studying here for two years.|I have been studying here for two years.|Continuing action with for: present perfect continuous.|持续进行用现在完成进行时。`},
+{t:'Verb forms',zh:'动词形式',rule:'After modals (can, must, should, will, may) use the base verb. Some verbs take -ing (enjoy, avoid, suggest, consider, finish, look forward to); some take to + verb (decide, plan, hope, want, refuse, afford). let/make + object + base verb.',rz:'情态动词后接动词原形。有些动词后接 -ing（enjoy、avoid、suggest…），有些接 to do（decide、plan、hope…）。let / make + 宾语 + 动词原形。',ex:`She can speaks three languages.|She can speak three languages.|Modal + base verb.|情态动词后用原形。
+Students must to submit on time.|Students must submit on time.|No “to” after must, can or should.|must / can / should 后不加 to。
+I enjoy to read novels.|I enjoy reading novels.|Enjoy + -ing.|enjoy 后接 -ing。
+I suggest you to apply early.|I suggest that you apply early.|Suggest + that clause, or suggest + -ing.|suggest 后接 that 从句或 -ing。
+I look forward to hear from you.|I look forward to hearing from you.|Here “to” is a preposition, so use -ing.|这里的 to 是介词，后接 -ing。
+My parents let me to go.|My parents let me go.|Let / make + object + base verb.|let / make + 宾语 + 原形。
+He decided going overseas.|He decided to go overseas.|Decide, plan, hope, refuse + to + verb.|decide 等后接 to do。
+I am used to wake up early.|I am used to waking up early.|Be used to (accustomed) + -ing.|be used to（习惯于）+ -ing。
+I use to play badminton when I was young.|I used to play badminton when I was young.|Past habit: used to + base verb.|过去的习惯：used to + 原形。
+Avoid to eat junk food.|Avoid eating junk food.|Avoid + -ing.|avoid 后接 -ing。
+It is important for students to be learn English.|It is important for students to learn English.|To + base verb, not “to be learn”.|to 后直接接动词原形。
+He keeps on complain.|He keeps complaining.|Keep + -ing.|keep 后接 -ing。`},
+{t:'Passive voice',zh:'被动语态',rule:'be + past participle (is built, was written, must be solved). Use it when the doer is unknown or unimportant. Verbs such as happen, occur, arise, die and exist are never passive.',rz:'被动语态 = be + 过去分词。不知道或不重要动作执行者时使用。happen、occur、arise、die、exist 等动词没有被动语态。',ex:`The bridge was build in 2010.|The bridge was built in 2010.|Be + past participle.|be + 过去分词。
+This problem must solved quickly.|This problem must be solved quickly.|Modal + be + past participle.|情态动词 + be + 过去分词。
+English is speak in many countries.|English is spoken in many countries.|Speak, spoke, spoken.|speak 的过去分词是 spoken。
+The accident was happened at night.|The accident happened at night.|Happen is never passive.|happen 没有被动语态。
+He was died in 2019.|He died in 2019.|Die is never passive.|die 没有被动语态。
+It believes that exercise reduces stress.|It is believed that exercise reduces stress.|Impersonal passive: It is believed / said that.|无人称被动：It is believed that。
+The students were gave a test.|The students were given a test.|Give, gave, given.|give 的过去分词是 given。
+A new policy will introduce next year.|A new policy will be introduced next year.|Will + be + past participle.|will + be + 过去分词。
+The problem is still exist.|The problem still exists.|Exist is never passive.|exist 没有被动语态。
+Many trees have been cut down by people illegally.|Many trees have been cut down illegally.|Drop “by people” when the doer is obvious.|执行者不重要时省略 by people。`},
+{t:'Sentence structure',zh:'句子结构',rule:'Every sentence needs a subject and a verb and must be complete. Join two sentences with a linking word, a full stop or a semicolon, never only a comma. Chinese pairs such as 虽然…但是 and 因为…所以 use only one word in English.',rz:'每个句子都要有主语和谓语，并且意思完整。两个句子之间用连接词、句号或分号，不能只用逗号。虽然…但是、因为…所以在英语里只用其中一个词。',ex:`Because the cost is high.|Many people avoid it because the cost is high.|Fragment: a because-clause needs a main clause.|because 从句需要主句。
+The haze is bad, schools are closed.|The haze is bad, so schools are closed.|Comma splice: add a linking word.|逗号不能连接两个句子。
+Because it rained, so the match was cancelled.|Because it rained, the match was cancelled.|Because or so, not both.|because 和 so 只用一个。
+Despite it rained, we went out.|Despite the rain, we went out.|Despite + noun or -ing.|despite 后接名词或 -ing。
+Even he is rich, he is not happy.|Even though he is rich, he is not happy.|Even though + clause.|引导句子要用 even though。
+My English not good.|My English is not good.|Every sentence needs a verb.|句子必须有动词。
+Many people they think phones are necessary.|Many people think phones are necessary.|Do not repeat the subject.|不要重复主语。
+There have many people in the hall.|There are many people in the hall.|有很多人 = there are, not there have.|“有很多人”用 there are。
+Can you tell me where is the venue?|Can you tell me where the venue is?|Indirect question: subject before verb.|间接疑问句用陈述语序。
+I wonder what time does the talk start.|I wonder what time the talk starts.|No do / does in indirect questions.|间接疑问句不用 do / does。
+Such as smartphones and laptops.|Devices such as smartphones and laptops are common.|Such as cannot start a full sentence.|such as 不能单独成句。
+Not only it saves time, but also money.|Not only does it save time, but it also saves money.|Not only at the start needs inversion.|not only 放句首要倒装。`},
+{t:'Relative clauses',zh:'关系从句',rule:'who for people, which for things, whose for possession, where for places. “that” can replace who or which, but never after a comma. The verb agrees with the noun before who or which.',rz:'who 指人，which 指物，whose 表所属，where 指地点。that 可代替 who / which，但逗号后不能用 that。从句动词与先行词一致。',ex:`The man which helped me was kind.|The man who helped me was kind.|Who for people.|指人用 who。
+The book who I bought is useful.|The book which I bought is useful.|Which or that for things.|指物用 which / that。
+Malaysia, that is a multiracial country, is peaceful.|Malaysia, which is a multiracial country, is peaceful.|No “that” after a comma.|逗号后不能用 that。
+This is the town where I grew up in.|This is the town where I grew up.|Where already includes “in”.|where 已含 in 的意思。
+The student whose his bag was stolen is upset.|The student whose bag was stolen is upset.|Whose replaces his / her.|whose 代替 his / her。
+Students who has part-time jobs are busy.|Students who have part-time jobs are busy.|The verb agrees with “students”.|动词与 students 一致。
+I have a friend, he lives in Johor.|I have a friend who lives in Johor.|Join with who instead of a comma.|用 who 连接，不用逗号。
+The reason is because he was sick.|The reason is that he was sick.|The reason is that…|the reason is that，不用 because。
+This is the place which I was born.|This is the place where I was born.|Place + where (when nothing else is missing).|表示地点用 where。`},
+{t:'Conditionals',zh:'条件句',rule:'Real future: If + present, will + verb. Imaginary now: If + past (were), would + verb. Imaginary past: If + had + past participle, would have + past participle. Never put will after if.',rz:'真实条件：If + 一般现在时，will + 动词；与现在相反：If + 过去式（were），would + 动词；与过去相反：If + had done，would have done。if 从句里不用 will。',ex:`If it will rain, we will cancel the trip.|If it rains, we will cancel the trip.|No will after if.|if 从句不用 will。
+If I am the minister, I would ban vaping.|If I were the minister, I would ban vaping.|Imaginary: If I were…, I would…|虚拟：If I were…, I would…
+If I studied harder, I would pass last year.|If I had studied harder, I would have passed last year.|Imaginary past: had + past participle.|与过去相反用 had done。
+Unless you don't study, you will fail.|Unless you study, you will fail.|Unless already means “if not”.|unless 本身就是“如果不”。
+If the government will ban plastic bags, waste will drop.|If the government bans plastic bags, waste will drop.|Present tense after if.|if 后用一般现在时。
+If you heat ice, it will melts.|If you heat ice, it melts.|Facts: If + present, present.|客观事实：两边都用一般现在时。
+If I would have money, I would travel.|If I had money, I would travel.|No would in the if-clause.|if 从句不用 would。
+I would of helped you.|I would have helped you.|Would have, never “would of”.|是 would have，不是 would of。`},
+{t:'Prepositions',zh:'介词',rule:'Some verbs take no preposition (discuss, emphasise, mention, enter, approach). Others need a fixed one (depend on, consist of, contribute to, interested in, good at, responsible for). Time: at + clock time and night, on + days and dates, in + months, years and parts of the day.',rz:'有些动词后不加介词（discuss、emphasise…），有些要固定介词（depend on、consist of…）。时间：at 具体时刻，on 日期 / 星期，in 月份 / 年份 / 上午。',ex:`The report emphasises on safety.|The report emphasises safety.|No preposition after emphasise.|emphasise 后不加介词。
+It depends of the weather.|It depends on the weather.|Depend on.|depend on。
+She is married with a doctor.|She is married to a doctor.|Married to.|married to。
+I am interested on science.|I am interested in science.|Interested in.|interested in。
+He is good in English.|He is good at English.|Good at.|good at。
+Who is responsible to this project?|Who is responsible for this project?|Responsible for.|responsible for。
+Factories contribute for pollution.|Factories contribute to pollution.|Contribute to.|contribute to。
+The exam is at Monday.|The exam is on Monday.|On + day or date.|星期 / 日期用 on。
+I was born on 2004.|I was born in 2004.|In + year or month.|年份 / 月份用 in。
+We arrived to Kuala Lumpur at night.|We arrived in Kuala Lumpur at night.|Arrive in a city, arrive at a building.|到达城市用 in，到达地点用 at。
+The test consists from three parts.|The test consists of three parts.|Consist of.|consist of。
+My view is different with yours.|My view is different from yours.|Different from.|different from。
+The reason of the delay is unclear.|The reason for the delay is unclear.|Reason for.|reason for。
+Please return back the form.|Please return the form.|Return already means go back.|return 已含 back 的意思。
+He entered into the room quietly.|He entered the room quietly.|Enter a place, no “into”.|enter 后不加 into。`},
+{t:'Comparatives and superlatives',zh:'比较级与最高级',rule:'Short adjectives: -er and the -est (cheaper, the cheapest). Long adjectives: more and the most (more effective, the most effective). Never use both. Use as … as for equal things, and the more …, the more … for two things that change together.',rz:'短形容词加 -er / -est，长形容词用 more / most，不能同时用。相等用 as…as；“越…越…”用 the more…, the more…。',ex:`Online learning is more better.|Online learning is better.|Better is already comparative.|better 已是比较级。
+This phone is more cheaper.|This phone is cheaper.|Not more + -er.|more 和 -er 不能同时用。
+It is the most fastest way.|It is the fastest way.|Not most + -est.|most 和 -est 不能同时用。
+Walking is more healthy than driving.|Walking is healthier than driving.|Two-syllable -y adjectives: -ier.|以 -y 结尾的双音节词用 -ier。
+It is the more important factor of all.|It is the most important factor of all.|Of all: superlative.|三者以上用最高级。
+Online classes are as effective than physical ones.|Online classes are as effective as physical ones.|As … as.|as … as。
+The more you read, more you learn.|The more you read, the more you learn.|The more …, the more …|the more…, the more…
+He is more taller than me.|He is taller than me.|Not more + -er.|不能 more + -er。
+Life in the city is more expensive compare to the village.|Life in the city is more expensive than in the village.|Comparative + than.|比较级后用 than。
+This is the worse problem.|This is the worst problem.|Bad, worse, the worst.|bad 的最高级是 the worst。`},
+{t:'Pronouns and possessives',zh:'代词与所有格',rule:'its = belonging to it; it’s = it is. their = belonging to them; there = place; they’re = they are. Put yourself last: my friends and I. Use “me” after prepositions: between you and me.',rz:'its 表“它的”，it’s = it is；their 表“他们的”，there 表“那里”，they’re = they are。提到自己放最后：my friends and I；介词后用 me。',ex:`The company lost it's customers.|The company lost its customers.|Its = belonging to it.|its 表“它的”。
+Its a good idea.|It is a good idea.|It is (avoid it’s in essays).|作文中写 It is。
+There house is very big.|Their house is very big.|Their = belonging to them.|their 表“他们的”。
+Students should do they homework.|Students should do their homework.|Their, not they.|“他们的”是 their。
+Me and my friends went to the fair.|My friends and I went to the fair.|Subject: … and I, with yourself last.|作主语用 I，放最后。
+This is between you and I.|This is between you and me.|After a preposition: me.|介词后用 me。
+Myself and Ali will attend the meeting.|Ali and I will attend the meeting.|Do not use myself as a subject.|myself 不能作主语。
+The government should help this people.|The government should help these people.|These + plural noun.|these + 复数名词。
+Each of the students have their own laptop.|Each of the students has their own laptop.|Each of takes a singular verb.|each of 用单数动词。
+Teenagers spend hours on social media and it affects them.|Teenagers spend hours on social media, and this affects them.|Use “this” to point back to a whole idea.|用 this 指代前面整句话。`},
+{t:'Word forms',zh:'词性',rule:'Choose the right part of speech: noun (success, importance, economy), verb (succeed, advise, affect), adjective (successful, important, economic), adverb (successfully, fluently). Feelings take -ed (bored, worried); the cause takes -ing (boring, worrying).',rz:'选对词性：名词、动词、形容词、副词。描述人的感受用 -ed（bored），描述事物令人如何用 -ing（boring）。',ex:`He is very success.|He is very successful.|Adjective after “very”.|very 后用形容词。
+Smoking has a bad affect on health.|Smoking has a bad effect on health.|Effect is the noun; affect is the verb.|effect 是名词，affect 是动词。
+I want to advice you.|I want to advise you.|Advise is the verb; advice is the noun.|advise 是动词，advice 是名词。
+Education is very importance.|Education is very important.|Adjective, not noun.|这里要形容词。
+Tourism is good for the economic.|Tourism is good for the economy.|Economy is the noun; economic is the adjective.|economy 是名词，economic 是形容词。
+We must protect the environmental.|We must protect the environment.|Noun after “the”.|the 后接名词。
+Air pollution is very danger.|Air pollution is very dangerous.|Dangerous is the adjective.|dangerous 是形容词。
+She speaks English fluent.|She speaks English fluently.|Adverb to describe a verb.|修饰动词用副词。
+It is my own choose.|It is my own choice.|Choice is the noun.|choice 是名词。
+I don't want to loose the match.|I don't want to lose the match.|Lose = fail to win; loose = not tight.|lose 是“失去”，loose 是“松的”。
+Parents are worry about their children.|Parents are worried about their children.|Worried describes a feeling.|表示感受用 worried。
+I am boring in the lecture.|I am bored in the lecture.|Bored = how you feel; boring = what causes it.|bored 是人的感受，boring 是事物的性质。
+The lecture was bored.|The lecture was boring.|The cause takes -ing.|令人无聊的事物用 boring。
+We need to analysis the data.|We need to analyse the data.|Analyse is the verb; analysis is the noun.|analyse 是动词，analysis 是名词。`},
+{t:'Malaysian English and translation habits',zh:'马式英语与中式英语',rule:'Phrases that sound normal in daily talk in Malaysia but lose marks in MUET writing. Many come from direct translation of Chinese or Malay.',rz:'这些说法在马来西亚日常交流中很常见，但在 MUET 写作中会被扣分。很多是从中文或马来文直译过来的。',ex:`Can or not?|Is that possible? / Could you do it?|Ask a full question.|用完整的问句。
+Please open the light.|Please switch on the light.|开灯 = switch on, not open.|开灯用 switch on。
+Close the fan before you leave.|Switch off the fan before you leave.|关 = switch off / turn off.|关电器用 switch off。
+Can you borrow me your pen?|Can you lend me your pen?|Lend = give for a while; borrow = take for a while.|借给别人用 lend。
+I very like this programme.|I really like this programme.|Very cannot go before a verb.|very 不能修饰动词。
+Today got many people at the mall.|There are many people at the mall today.|有 = there are, not got.|“有”用 there is / there are。
+He go already.|He has already left.|Use the present perfect, not “already” alone.|用现在完成时表达“已经”。
+Last time I lived in Ipoh.|I used to live in Ipoh.|以前 = used to / previously.|“以前”用 used to。
+My phone is same like yours.|My phone is the same as yours.|The same as / similar to.|the same as / similar to。
+He very clever.|He is very clever.|Do not drop “is”.|不要漏掉 is。
+I will revert to you by Friday.|I will get back to you by Friday.|Revert means go back to a former state.|revert 不是“回复”的意思。
+Please on time for the meeting.|Please be on time for the meeting.|Be on time.|要加 be。
+My father will send me to the airport.|My father will take me to the airport.|送人去某地 = take / drive.|送人用 take / drive。
+I am study at a university in Selangor.|I study at a university in Selangor.|我在读 = I study / I am studying.|不能 am + 动词原形。
+The price very expensive.|The price is very high.|Prices are high or low, not expensive.|价格用 high / low。
+Until now I still don't understand.|I still don't understand.|Drop “until now”.|直接说 still。
+I am staying in Penang.|I live in Penang.|Stay = for a short time; live = home.|长期居住用 live。
+Don't so worried lah.|Don't worry too much.|No particles (lah, meh) in writing.|书面语不用 lah、meh。`},
+{t:'Punctuation and capitals',zh:'标点与大小写',rule:'Put a comma after a linking word at the start of a sentence (However, …). Use a full stop or a semicolon before however in the middle. Apostrophes show possession, not plurals. Capitalise I, countries, languages, nationalities, days and months.',rz:'句首连接词后加逗号；however 在句中前面用句号或分号。撇号表示所属，不表示复数。I、国家、语言、国籍、星期、月份首字母大写。',ex:`However it is costly.|However, it is costly.|Comma after a starting linker.|句首连接词后加逗号。
+It is useful however it is costly.|It is useful; however, it is costly.|Semicolon before however, comma after.|however 前用分号，后用逗号。
+Firstly the government should act.|Firstly, the government should act.|Comma after Firstly.|Firstly 后加逗号。
+The student's are noisy.|The students are noisy.|No apostrophe for plurals.|复数不加撇号。
+The students bags were stolen.|The students’ bags were stolen.|Plural possession: students’.|复数所有格：students’。
+i think malaysians love food.|I think Malaysians love food.|Capital I and nationalities.|I 和国籍首字母大写。
+The exam is on monday in march.|The exam is on Monday in March.|Days and months take capitals.|星期和月份首字母大写。
+He speaks english and mandarin.|He speaks English and Mandarin.|Languages take capitals.|语言首字母大写。
+30 percent of students agree.|Thirty per cent of students agree.|Do not start a sentence with a figure.|句首不用阿拉伯数字。
+Why do people litter.|Why do people litter?|Questions end with a question mark.|问句用问号结尾。`},
+{t:'Formal style',zh:'正式文体',rule:'Essays and formal emails need formal English: no contractions, no “you” for people in general, no slang, and no repeated words that mean the same thing.',rz:'议论文和正式邮件要用正式英语：不用缩写，不用 you 泛指，不用俚语，不重复同义词。',ex:`It's important to exercise.|It is important to exercise.|No contractions in essays.|作文不用缩写。
+You should eat healthy food.|People should eat healthy food.|Avoid “you” for people in general.|不用 you 泛指大众。
+Kids nowadays are addicted to phones.|Children nowadays are addicted to their phones.|Kids is informal.|kids 太口语化。
+There are a lot of things to consider.|There are several factors to consider.|Things is vague.|things 太模糊。
+So, the government must act.|Therefore, the government must act.|So at the start is informal.|句首 So 太口语化。
+In my opinion, I think it is good.|In my opinion, it is beneficial.|In my opinion and I think repeat each other.|in my opinion 和 I think 重复。
+Teenagers are crazy about online games.|Teenagers are obsessed with online games.|Crazy about is informal.|crazy about 太口语化。
+The prices went up a lot.|Prices rose sharply.|Use precise verbs and adverbs.|用更准确的动词和副词。
+Repeat again the instructions.|Repeat the instructions.|Repeat already means do again.|repeat 已含 again 的意思。
+Get more marks by practising.|Obtain higher marks by practising.|Get is informal.|get 太口语化。
+Gonna, wanna, gotta|Going to, want to, have to|Never use spoken short forms in writing.|书面语不用口语缩略。`}
+];
+
+</script>
+<script>
+{
+const $=s=>document.querySelector(s);
+const PAGES=[['home','Home'],['templates','Templates'],['model','Model essay'],['grammar','Grammar'],['vocab','1,000 words'],['linkers','Linkers'],['checklist','Checklist']];
+const route=()=>{const h=location.hash.slice(1);const cur=PAGES.some(p=>p[0]===h)?h:'home';
+ document.querySelectorAll('[data-page]').forEach(el=>{el.hidden=el.dataset.page!==cur});
+ document.querySelectorAll('.nav a[data-p]').forEach(a=>{if(a.dataset.p===cur)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
+ const i=PAGES.findIndex(p=>p[0]===cur),pv=PAGES[i-1],nx=PAGES[i+1];
+ $('#pager').innerHTML=(pv?`<a href="#${pv[0]}">← ${pv[1]}</a>`:'')+(nx?`<a class="nx" href="#${nx[0]}">${nx[1]} →</a>`:'');
+ const pp=document.getElementById('pop');if(pp)pp.hidden=true;
+ window.scrollTo(0,0);const act=document.querySelector('.nav a[aria-current=page]');if(act&&act.scrollIntoView)act.scrollIntoView({block:'nearest',inline:'nearest'})};
+window.addEventListener('hashchange',route);route();
+{const nv=document.querySelector('.nav');const fade=()=>nv.classList.toggle('end',nv.scrollLeft+nv.clientWidth>=nv.scrollWidth-4);nv.addEventListener('scroll',fade,{passive:true});addEventListener('resize',fade);const show=()=>{const a=nv.querySelector('a[aria-current]');if(a)nv.scrollLeft=a.offsetLeft-(nv.clientWidth-a.offsetWidth)/2;fade()};addEventListener('hashchange',()=>setTimeout(show,30));show()}
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let onTouch=null,GL=null;
+const TRACK=new Set(['known','best','gbest','chk','hist']);
+const store={get(k,d){try{const v=localStorage.getItem('muetKit.'+k);return v==null?d:JSON.parse(v)}catch(e){return d}},set(k,v,quiet){try{localStorage.setItem('muetKit.'+k,JSON.stringify(v))}catch(e){}if(!quiet&&TRACK.has(k)&&onTouch)onTouch()}};
+let HIST=store.get('hist',[]);
+const logTest=(k,l,sc,n,w)=>{HIST.push({id:Date.now().toString(36)+Math.random().toString(36).slice(2,6),at:Date.now(),k,l,s:sc,n,w:w.slice(0,20)});HIST=HIST.slice(-200);store.set('hist',HIST)};
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+
+const UP=[
+['Social media is very bad for teenagers.','Social media has a detrimental effect on teenagers’ mental health.','Swap “very bad” for a precise word, and say what it harms.','把 very bad 换成更准确的词，并说明具体伤害了什么。','Social=社交|media=媒体|has=有|a=一个|detrimental=有害的|effect=影响|on=对|teenagers’=青少年的|mental=心理的|health=健康','社交媒体对青少年的心理健康有不良影响。'],
+['Many student is using phone in class.','Many students use their phones in class, which affects their concentration.','Plural noun with plural verb, then add a which-clause.','复数名词配复数动词，再加一个 which 从句。','Many=许多|students=学生|use=使用|their=他们的|phones=手机|in=在……里|class=课堂|which=这（指前面整件事）|affects=影响|their=他们的|concentration=专注力','许多学生在课堂上使用手机，这影响了他们的专注力。'],
+['Because the price is high. People cannot buy house.','Because house prices are high, many young adults cannot afford to buy a home.','A because-clause cannot stand alone; join it to the main clause.','because 从句不能单独成句，要和主句连起来。','Because=因为|house=房屋|prices=价格|are=是|high=高的|many=许多|young=年轻的|adults=成年人|cannot=不能|afford=负担得起|to buy=去买|a=一个|home=住所；家','因为房价很高，许多年轻人买不起房子。'],
+['I think online learning got good and bad.','While online learning offers flexibility, it also poses several challenges.','Use a While… concession instead of “got good and bad”.','用 While… 让步句代替 “got good and bad” 这种口语。','While=虽然|online=在线的|learning=学习|offers=提供|flexibility=灵活性|it=它|also=也|poses=带来；造成|several=几个|challenges=挑战','虽然在线学习提供了灵活性，但它也带来了一些挑战。'],
+['The government must do something about pollution.','The government must take drastic measures to tackle pollution.','“Do something” is vague; use a collocation.','“do something” 太模糊，改用固定搭配。','The=（冠词，特指）|government=政府|must=必须|take=采取|drastic=严厉的|measures=措施|to=来；以便|tackle=应对；处理|pollution=污染','政府必须采取严厉措施来应对污染。'],
+['Exercise is good. It make us healthy and happy.','Not only does regular exercise improve our health, but it also reduces stress.','Fix “it makes”, then combine with Not only does… but it also.','先改正 it makes，再用 Not only does… but it also 合并。','Not only=不仅|does=（倒装用的助动词）|regular=规律的|exercise=运动|improve=改善|our=我们的|health=健康|but=而且|it=它|also=也|reduces=减少|stress=压力','规律运动不仅能改善我们的健康，还能减轻压力。'],
+['Nowadays many people very stress because work.','Nowadays, many employees suffer from stress due to heavy workloads.','Every sentence needs a verb; “due to” is followed by a noun.','每个句子都需要动词；due to 后面接名词。','Nowadays=如今|many=许多|employees=员工|suffer from=遭受|stress=压力|due to=由于|heavy=繁重的|workloads=工作量','如今，许多员工因工作量繁重而承受压力。'],
+['Although technology is useful, but it has many disadvantage.','Although technology is useful, it has several disadvantages.','Use although or but, never both; “disadvantages” is plural.','although 和 but 只能用一个；disadvantages 要用复数。','Although=虽然|technology=科技|is=是|useful=有用的|it=它|has=有|several=几个|disadvantages=缺点；坏处','虽然科技很有用，但它也有一些缺点。']];
+let ui=0;
+const showUp=()=>{const u=UP[ui];$('#upw').textContent=u[0];$('#ups').textContent=u[1];$('#upt').textContent='Why: '+u[2];$('#upz').textContent=u[3];$('#upg').innerHTML=u[4].split('|').map(p=>{const [e,z]=p.split('=');return `<span class="gw"><span class="ge">${esc(e)}</span><span class="gz" lang="zh">${esc(z)}</span></span>`}).join('');$('#upf').textContent=u[5];$('#upn').textContent=(ui+1)+' / '+UP.length;const p=$('#up');p.classList.remove('anim');void p.offsetWidth;p.classList.add('anim')};
+$('#upnext').addEventListener('click',()=>{ui=(ui+1)%UP.length;showUp()});
+$('#upprev').addEventListener('click',()=>{ui=(ui-1+UP.length)%UP.length;showUp()});
+showUp();
+$('#upprint').innerHTML=UP.map(u=>`<li><s>${esc(u[0])}</s><br><b>${esc(u[1])}</b><br><span class="zh">${esc(u[5])} ${esc(u[3])}</span></li>`).join('');
+
+const TPL=[
+{g:'Introduction',zh:'引言',items:[
+['In today’s fast-paced world, {topic} has become an integral part of our lives.','在当今快节奏的世界里，……已成为我们生活中不可或缺的一部分。'],
+['Over the past decade, there has been growing concern about {issue}.','过去十年，人们对……的担忧日益增加。'],
+['{Topic} has sparked heated debate among {group}.','……在……之间引发了激烈的讨论。'],
+['While some believe that {view A}, I firmly believe that {your view}.','虽然有些人认为……，但我坚信……。'],
+['I strongly agree with this statement for two main reasons: {reason 1} and {reason 2}.','我非常同意这个观点，主要有两个原因：……和……。'],
+['This essay will discuss {point 1} and {point 2}.','本文将讨论……和……。']]},
+{g:'Body paragraph (PEEL)',zh:'正文段落',items:[
+['Firstly, one major advantage of {topic} is that {point}.','首先，……的一大好处是……。'],
+['Another reason why {claim} is that {reason}.','……的另一个原因是……。'],
+['This is because {explanation}.','这是因为……。'],
+['As a result, {effect}, which in turn leads to {further effect}.','结果，……，这进而导致……。'],
+['For instance, {specific example}.','例如，……。'],
+['This can be seen in Malaysia, where {local example}.','这一点在马来西亚可以看到，……。'],
+['Therefore, it is clear that {link back to your view}.','因此，很明显……。']]},
+{g:'Counter-argument',zh:'反驳',items:[
+['Admittedly, {opposing view}. However, {your reply}.','诚然，……。然而，……。'],
+['Opponents may argue that {view}. Nevertheless, this argument overlooks the fact that {fact}.','反对者可能会认为……。然而，这种说法忽略了……这一事实。'],
+['Although {drawback}, the benefits far outweigh the drawbacks.','虽然……，但好处远远大于坏处。']]},
+{g:'Conclusion',zh:'结论',items:[
+['In conclusion, although {concession}, I firmly believe that {your view}.','总之，虽然……，但我坚信……。'],
+['All things considered, {summary of main points}.','综上所述，……。'],
+['Therefore, {who} should {action} to ensure that {goal}.','因此，……应该……，以确保……。'],
+['Only then can we {goal}.','只有这样，我们才能……。（注意倒装：can we）']]},
+{g:'Task 1: formal email',zh:'正式回复',items:[
+['I am writing to {purpose}.','我写信是为了……。'],
+['With reference to your email regarding {topic}, I would like to {action}.','关于您有关……的邮件，我想……。'],
+['I would like to suggest that {suggestion}.','我想建议……。'],
+['I would appreciate it if you could {request}.','如果您能……，我将不胜感激。'],
+['I look forward to hearing from you.','期待您的回复。'],
+['Yours faithfully, (name unknown) / Yours sincerely, (name known)','不知道对方名字用 Yours faithfully，知道名字用 Yours sincerely。']]},
+{g:'Task 1: informal message',zh:'非正式回复',items:[
+['Hi {name}, it was great to hear from you!','嗨……，很高兴收到你的消息！'],
+['Thanks for asking about {topic}.','谢谢你问起……。'],
+['Why don’t we {suggestion}?','我们为什么不……呢？'],
+['If I were you, I would {advice}.','如果我是你，我会……。'],
+['Can’t wait to see you soon! Take care.','很期待很快见到你！保重。']]},
+{g:'Fits any topic',zh:'万能句',items:[
+['It is undeniable that {topic} has both advantages and disadvantages.','不可否认，……既有利也有弊。'],
+['This issue affects not only individuals but also society as a whole.','这个问题不仅影响个人，也影响整个社会。'],
+['If no action is taken, {problem} will only get worse.','如果不采取行动，……只会变得更糟。'],
+['Not only does {X} {verb}, but it also {verb}.','……不仅……，而且还……。（注意倒装：does X）'],
+['The more {X}, the more {Y}.','越……，就越……。'],
+['It is high time that {someone} took action to {goal}.','现在是……采取行动……的时候了。（high time 后用过去式）'],
+['The government, parents and schools must work hand in hand to {goal}.','政府、家长和学校必须携手合作……。']]}];
+const slot=s=>esc(s).replace(/\{([^}]+)\}/g,'<span class="slot">$1</span>');
+$('#tpl').innerHTML=TPL.map((g,gi)=>`<section class="tg"><h3>${esc(g.g)} <span class="zh" lang="zh">${esc(g.zh)}</span></h3><ol>${g.items.map((t,ti)=>`<li><div><p class="en">${slot(t[0])}</p><p class="zh" lang="zh">${esc(t[1])}</p></div><button type="button" class="copy" data-t="${gi}-${ti}">Copy</button></li>`).join('')}</ol></section>`).join('');
+$('#tpl').addEventListener('click',e=>{const b=e.target.closest('.copy');if(!b)return;const [gi,ti]=b.dataset.t.split('-');const txt=TPL[gi].items[ti][0].replace(/\{[^}]+\}/g,'___');const done=m=>{b.textContent=m;setTimeout(()=>{b.textContent='Copy'},1400)};try{navigator.clipboard.writeText(txt).then(()=>done('Copied'),()=>done('Select it'))}catch(err){done('Select it')}});
+
+const ESSAY=[
+['Question','<h3>“Social media does more harm than good to young people.” Do you agree?</h3>'],
+['Intro','<p><mark>In today’s digital age,</mark> social media has become <mark>an integral part of</mark> young people’s lives. <mark>While some believe that</mark> platforms such as TikTok and Instagram help youths stay connected and informed, <mark>I firmly believe that</mark> social media does more harm than good, particularly to their mental health and academic performance.</p>'],
+['Body 1','<p><mark>Firstly,</mark> excessive use of social media can <mark>have an adverse effect on</mark> young people’s mental health. These platforms constantly expose users to carefully edited images of other people’s lives. <mark>As a result,</mark> many teenagers begin to compare themselves with others, <mark>which in turn leads to</mark> low self-esteem and anxiety. <mark>For instance,</mark> a student who spends hours scrolling through “perfect” lifestyles may start to feel that their own life is inadequate. <mark>Therefore, it is clear that</mark> social media <mark>poses a serious threat to</mark> the emotional well-being of youths.</p>'],
+['Body 2','<p><mark>Another reason why</mark> social media is harmful <mark>is that</mark> it distracts students from their studies. Many young people check their phones every few minutes, even while doing homework. <mark>Consequently,</mark> they find it difficult to concentrate and often sleep late, which affects their performance in class. <mark>This can be seen in Malaysia, where</mark> many teachers say that students are tired and unfocused during lessons. <mark>Hence,</mark> social media undeniably <mark>hinders</mark> academic success.</p>'],
+['Counter','<p><mark>Admittedly,</mark> social media allows young people to <mark>keep up with</mark> current issues and communicate with friends easily. <mark>However,</mark> these benefits can also be obtained through other means, such as reading online news or making phone calls, without the same risks.</p>'],
+['Conclusion','<p><mark>In conclusion, although</mark> social media offers some convenience, <mark>I firmly believe that</mark> its <mark>detrimental</mark> effects on young people’s mental health and studies far <mark>outweigh</mark> its benefits. <mark>Therefore,</mark> parents and schools <mark>should work hand in hand to</mark> teach youths to use these platforms responsibly. <mark>Only then can</mark> social media become a tool rather than a trap.</p>']];
+$('#essay').innerHTML=ESSAY.map(([l,h])=>l==='Question'?h:`<div class="lab">${l}</div><div>${h}</div>`).join('');
+
+const GT=(window.GRAM||[]).map((g,i)=>({t:g.t,zh:g.zh,rule:g.rule,rz:g.rz,i,ex:g.ex.trim().split('\n').map(l=>{const [w,r,y,z]=l.split('|');return {w,r,y,z,ti:i}})}));
+let gcur=Math.min(+store.get('gtopic',0)||0,Math.max(GT.length-1,0)),gmode='learn',G=null,gbest=store.get('gbest',{});
+const startG=kind=>{const pool=kind==='mixed'?GT.flatMap(g=>g.ex):GT[gcur].ex;G={kind,topic:gcur,i:0,score:0,qs:shuffle(pool).slice(0,kind==='mixed'?20:10).map(e=>({e,opts:shuffle([e.w,e.r]),ans:null}))}};
+const gLearn=g=>`<div class="rule"><p>${esc(g.rule)}</p><p class="zh" lang="zh">${esc(g.rz)}</p></div><div class="scroll"><table class="stack gt"><thead><tr><th>Wrong</th><th>Correct</th><th>Why</th></tr></thead><tbody>${g.ex.map(e=>`<tr><td class="w" data-l="Wrong">${esc(e.w)}</td><td class="c" data-l="Correct">${esc(e.r)}</td><td data-l="Why">${esc(e.y)}<br><span class="zh" lang="zh">${esc(e.z)}</span></td></tr>`).join('')}</tbody></table></div><div class="crow" style="justify-content:flex-start"><button type="button" class="pri" data-start="topic">Practise this topic, 10 questions</button></div>`;
+const gTest=()=>{
+ if(G.i>=G.qs.length){const n=G.qs.length,pct=Math.round(G.score/n*100);const miss=G.qs.filter(x=>x.ans!==x.e.r);
+  return `<div class="q"><div class="res">${G.score} / ${n}</div><p class="qp gap" style="margin-top:0">${pct>=80?'Well done. This topic is safe.':'Below 80%. Read the rule again, then retry.'}</p>${miss.length?`<h3>Sentences to remember</h3><ul class="miss">${miss.map(x=>`<li><s>${esc(x.e.w)}</s><br><b>${esc(x.e.r)}</b><br><span class="zh" lang="zh">${esc(x.e.z)}</span></li>`).join('')}</ul>`:''}<div class="crow" style="justify-content:flex-start"><button type="button" class="pri" id="gretry">Try again</button><button type="button" id="glearn">Back to the rule</button><button type="button" id="gcopy">Copy my result for Claude</button></div></div>`}
+ const x=G.qs[G.i];const done=x.ans!=null;
+ return `<div class="q"><div class="qbar"><span>Question ${G.i+1} of ${G.qs.length}</span><span>Score ${G.score}</span></div><p class="qp gap">Which sentence is correct?</p><div class="opts one">${x.opts.map((o,k)=>{let c='';if(done){if(o===x.e.r)c='right';else if(o===x.ans)c='wrong'}return `<button type="button" class="${c}" data-go="${k}" ${done?'disabled':''}>${'AB'[k]}. ${esc(o)}</button>`}).join('')}</div>${done?`<div class="gwhy"><b>${x.ans===x.e.r?'Correct.':'Not quite.'}</b> ${esc(x.e.y)}<br><span class="zh" lang="zh">${esc(x.e.z)}</span>${G.kind==='mixed'?`<br><span class="sm">Topic: ${esc(GT[x.e.ti].t)}</span>`:''}</div><div class="crow" style="justify-content:flex-end"><button type="button" class="pri" id="gnext">${G.i+1<G.qs.length?'Next':'See result'}</button></div>`:''}</div>`};
+const drawG=()=>{
+ if(!GT.length){$('#gbody').textContent='The grammar topics could not load. Refresh the page.';return}
+ $('#gcount').textContent=GT.reduce((a,g)=>a+g.ex.length,0);
+ $('#gdone').textContent=GT.filter(g=>(gbest[g.i]||0)>=80).length;
+ $('#gsets').innerHTML=GT.map(g=>`<button type="button" class="set${g.i===gcur&&gmode!=='mixed'?' on':''}" data-topic="${g.i}" aria-pressed="${g.i===gcur}"><span class="sn">${g.i+1}</span><span class="st">${esc(g.t)}</span><span class="sz" lang="zh">${esc(g.zh)}</span><span class="meter"><i style="width:${gbest[g.i]||0}%"></i></span><span class="sm">${g.ex.length} examples${gbest[g.i]!=null?' · best '+gbest[g.i]+'%':''}</span></button>`).join('');
+ const g=GT[gcur];
+ $('#gtitle').innerHTML=gmode==='mixed'?'Mixed test <span class="zh">20 questions from all 17 topics</span>':`Topic ${g.i+1}: ${esc(g.t)} <span class="zh" lang="zh">${esc(g.zh)}</span>`;
+ document.querySelectorAll('#gapp .tabs button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.gm===gmode));
+ $('#gbody').innerHTML=gmode==='learn'?gLearn(g):gTest();
+ if(GL)GL($('#gbody'));
+};
+const gAnswer=k=>{const x=G.qs[G.i];if(!x||x.ans!=null)return;x.ans=x.opts[k];if(x.ans===x.e.r)G.score++;
+ if(G.i+1===G.qs.length){if(G.kind==='topic'){gbest[G.topic]=Math.max(gbest[G.topic]||0,Math.round(G.score/G.qs.length*100));store.set('gbest',gbest,true)}logTest('g',G.kind==='mixed'?'Grammar: mixed test':'Grammar: '+GT[G.topic].t,G.score,G.qs.length,G.qs.filter(x=>x.ans!==x.e.r).map(x=>x.e.w))}
+ drawG();const nb=$('#gnext');if(nb)nb.focus()};
+$('#gsets').addEventListener('click',e=>{const b=e.target.closest('[data-topic]');if(!b)return;gcur=+b.dataset.topic;store.set('gtopic',gcur);gmode='learn';G=null;drawG();$('#gapp').scrollIntoView({behavior:'smooth',block:'start'})});
+document.querySelectorAll('#gapp .tabs button').forEach(b=>b.addEventListener('click',()=>{gmode=b.dataset.gm;G=null;if(gmode!=='learn')startG(gmode);drawG()}));
+$('#gbody').addEventListener('click',e=>{
+ const t=e.target.closest('button');if(!t)return;
+ if(t.dataset.start){gmode='topic';startG('topic');return drawG()}
+ if(t.dataset.go!=null)return gAnswer(+t.dataset.go);
+ if(t.id==='gnext'){G.i++;drawG();const f=$('#gbody .opts button');if(f)f.focus();return}
+ if(t.id==='gretry'){startG(G.kind);return drawG()}
+ if(t.id==='glearn'){gmode='learn';G=null;return drawG()}
+ if(t.id==='gcopy'){const miss=G.qs.filter(x=>x.ans!==x.e.r).map(x=>x.e.w+' → '+x.e.r);const txt=`MUET grammar ${G.kind==='mixed'?'mixed test':'topic '+(G.topic+1)+' ('+GT[G.topic].t+')'}: ${G.score}/${G.qs.length}. Missed: ${miss.join('; ')||'none'}`;try{navigator.clipboard.writeText(txt).then(()=>{t.textContent='Copied'},()=>{t.textContent='Copy failed'})}catch(err){t.textContent='Copy failed'}}
+});
+drawG();
+$('#gprint').innerHTML=GT.map(g=>`<div class="gp"><h3>${g.i+1}. ${esc(g.t)} <span class="zh" lang="zh">${esc(g.zh)}</span></h3><p>${esc(g.rule)}<br><span class="zh" lang="zh">${esc(g.rz)}</span></p><table><thead><tr><th>Wrong</th><th>Correct</th><th>Why</th></tr></thead><tbody>${g.ex.map(e=>`<tr><td class="w">${esc(e.w)}</td><td class="c">${esc(e.r)}</td><td>${esc(e.y)} <span class="zh" lang="zh">${esc(e.z)}</span></td></tr>`).join('')}</tbody></table></div>`).join('');
+
+const LNK=[
+['Adding','递进',[['Furthermore','此外'],['Moreover','而且'],['In addition','另外'],['Besides','除此之外']]],
+['Contrast','转折',[['However','然而'],['Nevertheless','尽管如此'],['On the other hand','另一方面'],['Whereas','而（对比）']]],
+['Cause and effect','因果',[['As a result','结果'],['Consequently','因此'],['This leads to','这导致'],['Due to (+ noun)','由于']]],
+['Giving examples','举例',[['For instance','例如'],['For example','比如'],['Such as','诸如'],['To illustrate','举例来说']]],
+['Sequence','顺序',[['Firstly','首先'],['Secondly','其次'],['Subsequently','随后'],['Finally','最后']]],
+['Concluding','总结',[['In conclusion','总之'],['All things considered','综上所述'],['To sum up','总而言之'],['Overall','总的来说']]]];
+$('#lnk').innerHTML=LNK.map(([g,z,it])=>`<div class="lg"><h3>${esc(g)} <span class="zh" lang="zh">${esc(z)}</span></h3><ul>${it.map(([e,c])=>`<li><b>${esc(e)}</b><span class="zh" lang="zh">${esc(c)}</span></li>`).join('')}</ul></div>`).join('');
+
+const CHK=[['I answered every point the question asked.','回答了题目要求的每一点。'],['I reached the word count.','达到了字数要求。'],['My position is clear in the introduction and the conclusion.','立场在引言和结论中都很清楚。'],['Each body paragraph follows PEEL.','每个正文段落都用了 PEEL 结构。'],['I used three or four complex sentences correctly.','正确使用了三到四个复杂句。'],['Every subject agrees with its verb.','检查了主谓一致。'],['Plurals and uncountable nouns are right.','检查了复数和不可数名词。'],['My tenses are consistent.','时态前后一致。'],['No sentence is only a because-clause.','没有只有 because 从句的句子。'],['I varied my linking words.','连接词有变化，没有重复同一个。'],['Task 1: the tone, greeting and closing are right.','Task 1：语气、称呼和结尾正确。']];
+let ck=store.get('chk',[]);
+const drawChk=()=>{$('#chk').innerHTML=CHK.map((c,i)=>`<li><label><input type="checkbox" id="ck${i}" data-i="${i}" ${ck[i]?'checked':''}><span>${esc(c[0])}<span class="zh" lang="zh">${esc(c[1])}</span></span></label></li>`).join('')};
+drawChk();
+$('#chk').addEventListener('change',e=>{const i=e.target.dataset.i;if(i==null)return;ck[i]=e.target.checked;store.set('chk',ck)});
+$('#chkreset').addEventListener('click',()=>{ck=[];store.set('chk',ck);drawChk()});
+
+const SETS=(window.VOCAB||[]).map((s,i)=>({t:s.t,zh:s.zh,i,words:s.w.trim().split('\n').map(l=>{const [w,p,z,u]=l.split('|');return {w,p,z,u,s:i}})}));
+const ALL=SETS.flatMap(s=>s.words);
+let known=new Set(store.get('known',[]));
+let best=store.get('best',{});
+let cur=Math.min(+store.get('set',0)||0,Math.max(SETS.length-1,0));
+let mode='list',q='',ci=0,hideKnown=false,T=null;
+const saveKnown=()=>store.set('known',[...known]);
+const first=z=>z.split('；')[0];
+const drawSets=()=>{
+ $('#sets').innerHTML=SETS.map(s=>{const k=s.words.filter(w=>known.has(w.w)).length;const b=best[s.i];return `<button type="button" class="set${s.i===cur?' on':''}" data-s="${s.i}" aria-pressed="${s.i===cur}"><span class="sn">${s.i+1}</span><span class="st">${esc(s.t)}</span><span class="sz" lang="zh">${esc(s.zh)}</span><span class="meter"><i style="width:${k*2}%"></i></span><span class="sm">${k}/50 known${b!=null?' · test '+b+'%':''}</span></button>`}).join('');
+ $('#vknown').textContent=ALL.filter(w=>known.has(w.w)).length;
+ $('#vtested').textContent=Object.keys(best).length;
+};
+$('#sets').addEventListener('click',e=>{const b=e.target.closest('.set');if(!b)return;cur=+b.dataset.s;store.set('set',cur);ci=0;q='';T=null;drawSets();draw();$('#vapp').scrollIntoView({behavior:'smooth',block:'start'})});
+document.querySelectorAll('#vapp .tabs button').forEach(b=>b.addEventListener('click',()=>{mode=b.dataset.m;T=null;ci=0;draw()}));
+
+const listView=()=>{
+ const rows=q?ALL.filter(w=>(w.w+' '+w.z+' '+w.u).toLowerCase().includes(q.toLowerCase())):SETS[cur].words;
+ return `<div class="vhead" style="margin-bottom:10px"><input type="search" id="vq" placeholder="Search all 1,000 words or 中文" value="${esc(q)}" style="flex:1 1 260px" aria-label="Search words"><span class="note" style="margin:0">${q?rows.length+' matches across all sets':'Tick a word when you know it.'}</span></div>
+ <div class="scroll"><table class="vt stack"><thead><tr><th>Known</th><th>Word</th><th>中文</th><th>Usage</th>${q?'<th>Set</th>':''}</tr></thead><tbody>${rows.map(w=>`<tr><td data-l="Known"><input type="checkbox" data-w="${esc(w.w)}" ${known.has(w.w)?'checked':''} aria-label="Known: ${esc(w.w)}"></td><td data-l="Word"><span class="vw">${esc(w.w)}</span><span class="pos">${esc(w.p)}</span></td><td data-l="中文" lang="zh">${esc(w.z)}</td><td data-l="Usage" class="vu">${esc(w.u)}</td>${q?`<td data-l="Set">${w.s+1}</td>`:''}</tr>`).join('')}</tbody></table></div>`;
+};
+const deck=()=>SETS[cur].words.filter(w=>!hideKnown||!known.has(w.w));
+const cardView=()=>{
+ const d=deck();
+ if(!d.length)return `<p class="note">You know every word in this set. Take the test, or untick “Hide known”.</p><div class="crow"><label><input type="checkbox" id="hk" ${hideKnown?'checked':''}> Hide known words</label></div>`;
+ if(ci>=d.length)ci=0;const w=d[ci];
+ return `<div class="card" id="card" tabindex="0" role="button" aria-label="Flip card"><div><div class="front">${esc(w.w)}</div><div class="back" id="back" hidden><span lang="zh">${esc(w.z)}</span> <span class="pos">${esc(w.p)}</span><span class="u">${esc(w.u)}</span></div><div class="note" id="fliphint" style="margin:14px 0 0">Tap to show the meaning</div></div></div>
+ <div class="crow"><button type="button" id="cprev">Previous</button><button type="button" id="cagain">Still learning</button><button type="button" class="pri" id="cknow">I know it</button></div>
+ <div class="crow"><span class="note" style="margin:0">Card ${ci+1} of ${d.length}</span><label><input type="checkbox" id="hk" ${hideKnown?'checked':''}> Hide known words</label></div>`;
+};
+const gapOf=w=>{if(w.w.includes('…'))return null;const re=w.w.includes(' ')?new RegExp(w.w.replace(/[.*+?^${}()|[\]\\]/g,'\\$&'),'i'):new RegExp('\\b'+(w.w.length>4?w.w.replace(/(e|y)$/,''):w.w).replace(/[.*+?^${}()|[\]\\]/g,'\\$&')+'[a-z]*','i');if(!re.test(w.u))return null;const g=w.u.replace(re,'_____');return g.replace(/_+/,'').replace(/[^a-z]/gi,'').length>=5?g:null};
+const makeQ=(w,pool)=>{
+ const gap=gapOf(w);const types=['en','zh'];if(gap)types.push('gap');const t=types[Math.floor(Math.random()*types.length)];
+ let cand=pool.filter(x=>x.w!==w.w&&first(x.z)!==first(w.z));
+ if(t==='gap'){const same=cand.filter(x=>x.p===w.p);if(same.length>=3)cand=same}
+ const opts=shuffle([w,...shuffle(cand).slice(0,3)]);
+ return {w,t,gap,opts,ans:null};
+};
+const startTest=(words,n)=>{const pool=SETS[cur].words;const ws=shuffle(words).slice(0,n);T={qs:ws.map(w=>makeQ(w,pool.length>=4?pool:ALL)),i:0,score:0,set:cur,full:words.length===SETS[cur].words.length}};
+const testView=()=>{
+ if(!T)return `<div class="q"><p class="qp gap">Test yourself on set ${cur+1}: ${esc(SETS[cur].t)}</p><p class="note">Questions mix three kinds: English to 中文, 中文 to English, and fill in the blank. Your best score is saved on this device.</p><div class="crow" style="justify-content:flex-start"><button type="button" class="pri" data-n="20">Quick test, 20 questions</button><button type="button" data-n="50">Full test, all 50</button></div></div>`;
+ if(T.i>=T.qs.length){
+  const n=T.qs.length,pct=Math.round(T.score/n*100);const wrong=T.qs.filter(x=>x.ans!==x.w.w).map(x=>x.w);
+  return `<div class="q"><div class="res">${T.score} / ${n}</div><p class="qp gap" style="margin-top:0">${pct>=80?'Passed. Move on to the next set.':'Below 80%. Review these words and try again.'}</p>${wrong.length?`<h3>Words to review</h3><ul class="wl">${wrong.map(w=>`<li><b>${esc(w.w)}</b> <span lang="zh">${esc(w.z)}</span></li>`).join('')}</ul>`:''}<div class="crow" style="justify-content:flex-start">${wrong.length?'<button type="button" class="pri" id="tredo">Test me on these again</button>':''}<button type="button" id="tnew">New test</button><button type="button" id="tcopy">Copy my result for Claude</button></div><p class="note">Paste your result to Claude. Claude will write harder sentence tests on your wrong words and give you the next list.</p></div>`;
+ }
+ const x=T.qs[T.i];const prompt=x.t==='en'?`What does <b>${esc(x.w.w)}</b> mean?`:x.t==='zh'?`<span lang="zh">${esc(x.w.z)}</span>`:esc(x.gap);
+ const lab=o=>x.t==='en'?`<span lang="zh">${esc(o.z)}</span>`:esc(o.w);
+ return `<div class="q"><div class="qbar"><span>Question ${T.i+1} of ${T.qs.length}</span><span>Score ${T.score}</span></div><p class="qp${x.t==='gap'?' gap':''}">${x.t==='gap'?'Fill the blank: ':x.t==='zh'?'Which English word? ':''}${prompt}</p><div class="opts">${x.opts.map((o,k)=>{let c='';if(x.ans!=null){if(o.w===x.w.w)c='right';else if(o.w===x.ans)c='wrong'}return `<button type="button" class="${c}" data-o="${esc(o.w)}" ${x.ans!=null?'disabled':''}>${k+1}. ${lab(o)}</button>`}).join('')}</div>${x.ans!=null?`<div class="crow" style="justify-content:space-between"><span class="note" style="margin:0"><b>${esc(x.w.w)}</b> = <span lang="zh">${esc(x.w.z)}</span> · <i>${esc(x.w.u)}</i></span><button type="button" class="pri" id="tnext">${T.i+1<T.qs.length?'Next':'See result'}</button></div>`:''}</div>`;
+};
+const answer=o=>{const x=T.qs[T.i];if(!x||x.ans!=null)return;x.ans=o;if(o===x.w.w)T.score++;
+ if(T.i+1===T.qs.length){if(T.full!==null){const pct=Math.round(T.score/T.qs.length*100);if(T.qs.length>=20&&T.set===cur){best[cur]=Math.max(best[cur]||0,pct);store.set('best',best,true)}}logTest('v',(T.full===null?'Retry, set ':'Words, set ')+(T.set+1),T.score,T.qs.length,T.qs.filter(x=>x.ans!==x.w.w).map(x=>x.w.w))}
+ draw();const nb=$('#tnext');if(nb)nb.focus()};
+const draw=()=>{
+ if(!SETS.length)return;
+ $('#vtitle').innerHTML=`Set ${cur+1}: ${esc(SETS[cur].t)} <span class="zh" lang="zh">${esc(SETS[cur].zh)}</span>`;
+ document.querySelectorAll('#vapp .tabs button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.m===mode));
+ $('#vbody').innerHTML=mode==='list'?listView():mode==='cards'?cardView():testView();
+ if(mode==='list'){const s=$('#vq');s.addEventListener('input',()=>{q=s.value;const p=s.selectionStart;draw();const n=$('#vq');n.focus();n.setSelectionRange(p,p)})}
+ drawSets();
+};
+const flip=()=>{const b=$('#back');if(!b)return;b.hidden=!b.hidden;$('#fliphint').hidden=!b.hidden};
+$('#vbody').addEventListener('change',e=>{const t=e.target;if(t.dataset.w){t.checked?known.add(t.dataset.w):known.delete(t.dataset.w);saveKnown();drawSets()}if(t.id==='hk'){hideKnown=t.checked;ci=0;draw()}});
+$('#vbody').addEventListener('click',e=>{
+ const t=e.target.closest('button,#card');if(!t)return;
+ if(t.id==='card')return flip();
+ if(t.id==='cprev'){const n=deck().length;ci=(ci-1+n)%n;return draw()}
+ if(t.id==='cagain'){ci=(ci+1)%Math.max(deck().length,1);return draw()}
+ if(t.id==='cknow'){const w=deck()[ci];if(w){known.add(w.w);saveKnown()}if(!hideKnown)ci=(ci+1)%deck().length;return draw()}
+ if(t.dataset.n){startTest(SETS[cur].words,+t.dataset.n);return draw()}
+ if(t.dataset.o!=null)return answer(t.dataset.o);
+ if(t.id==='tnext'){T.i++;draw();const f=$('.opts button');if(f)f.focus();return}
+ if(t.id==='tnew'){T=null;return draw()}
+ if(t.id==='tredo'){const wrong=T.qs.filter(x=>x.ans!==x.w.w).map(x=>x.w);startTest(wrong,wrong.length);T.full=null;return draw()}
+ if(t.id==='tcopy'){const wrong=T.qs.filter(x=>x.ans!==x.w.w).map(x=>x.w.w);const txt=`MUET vocab set ${T.set+1} (${SETS[T.set].t}): ${T.score}/${T.qs.length}. Wrong: ${wrong.join(', ')||'none'}`;try{navigator.clipboard.writeText(txt).then(()=>{t.textContent='Copied'},()=>{t.textContent='Copy failed'})}catch(err){t.textContent='Copy failed'}}
+});
+document.addEventListener('keydown',e=>{
+ if(e.target.matches('input,select,textarea'))return;
+ if(mode==='cards'&&$('#card')){if(e.key===' '&&document.activeElement===$('#card')){e.preventDefault();flip()}else if(e.key==='ArrowRight'){ci=(ci+1)%Math.max(deck().length,1);draw()}else if(e.key==='ArrowLeft'){const n=deck().length;if(n){ci=(ci-1+n)%n;draw()}}}
+ if(mode==='test'&&T&&T.qs[T.i]&&T.qs[T.i].ans==null&&/^[1-4]$/.test(e.key)){const o=T.qs[T.i].opts[+e.key-1];if(o)answer(o.w)}
+});
+if(SETS.length){draw()}else{$('#vbody').textContent='The word list could not load. Refresh the page.'}
+
+const LEX={};ALL.forEach(w=>{if(!/[ …]/.test(w.w))LEX[w.w.toLowerCase()]=w});
+const EXTRA=`about|prep|关于|talk about the issue
+academic|adj|学术的；学业的|academic success
+action|n|行动|take action
+admittedly|adv|诚然；不可否认|Admittedly, it is useful.
+advantage|n|优点；好处|a major advantage
+age|n|时代；年龄|the digital age
+agree|v|同意|I agree with this view.
+all|det|所有的；全部|all things considered
+allow|v|允许；使能够|allow young people to connect
+also|adv|也|it also helps
+among|prep|在……之中|popular among youths
+another|det|另一个|another reason
+appreciate|v|感激；欣赏|I would appreciate it if…
+ask|v|问；请求|thanks for asking
+because|conj|因为|because it is cheap
+become|v|变成；成为|has become popular
+begin|v|开始|begin to compare
+believe|v|相信；认为|I firmly believe that…
+both|det|两者都|both sides
+call|n|电话；通话|making phone calls
+care|n|照顾；小心（Take care = 保重）|Take care.
+carefully|adv|仔细地；精心地|carefully edited images
+check|v|检查；查看|check their phones
+class|n|课堂；班级|in class
+clear|adj|清楚的|it is clear that…
+communicate|v|沟通；交流|communicate with friends
+compare|v|比较|compare themselves with others
+concentrate|v|集中注意力|find it difficult to concentrate
+concern|n|担忧；关注|growing concern
+connected|adj|保持联系的|stay connected
+constantly|adv|不断地；经常地|constantly expose users
+current|adj|当前的|current issues
+decade|n|十年|over the past decade
+difficult|adj|困难的|difficult to concentrate
+disadvantage|n|缺点；坏处|several disadvantages
+discuss|v|讨论|discuss two points
+distract|v|使分心|distracts students from their studies
+during|prep|在……期间|during lessons
+easily|adv|容易地；轻松地|communicate easily
+edited|adj|经过编辑的；修过图的|carefully edited images
+email|n|电子邮件|your email regarding the event
+emotional|adj|情感的；情绪的|emotional well-being
+essay|n|文章；论文|This essay will discuss…
+even|adv|甚至|even while doing homework
+every|det|每一个|every few minutes
+expose|v|使接触；使暴露于|expose users to edited images
+fact|n|事实|overlooks the fact that…
+faithfully|adv|忠实地（用于信尾 Yours faithfully）|Yours faithfully,
+far|adv|远远地；大大地|far outweigh
+fast-paced|adj|快节奏的|a fast-paced world
+feel|v|感觉|feel inadequate
+few|det|几个；很少|every few minutes
+find|v|发现；觉得|find it difficult to…
+firmly|adv|坚定地|firmly believe
+firstly|adv|首先|Firstly, …
+forward|adv|向前（look forward to = 期待）|look forward to hearing from you
+friend|n|朋友|communicate with friends
+get|v|得到；变得|get worse
+good|adj|好的|more harm than good
+great|adj|很好的；极大的|great to hear from you
+hand|n|手（hand in hand = 携手）|work hand in hand
+harm|n|伤害；害处|more harm than good
+health|n|健康|mental health
+hear|v|听到；收到消息（hear from = 收到……的来信）|hear from you
+heated|adj|激烈的|a heated debate
+help|v|帮助|help youths stay connected
+hi|int|嗨（打招呼）|Hi Amir,
+high|adj|高的（high time = 是时候了）|It is high time…
+homework|n|功课；家庭作业|doing homework
+hour|n|小时|hours of scrolling
+image|n|图片；形象|edited images
+inadequate|adj|不足的；不够好的|feel inadequate
+individual|n|个人|individuals and society
+informed|adj|消息灵通的；了解情况的|stay informed
+instagram|n|Instagram（社交平台）|
+instance|n|例子（for instance = 例如）|For instance, …
+integral|adj|不可或缺的|an integral part of our lives
+keep|v|保持；继续|keep up with
+known|adj|已知的|name known
+late|adv|晚；迟|sleep late
+lead|v|导致；带领|leads to anxiety
+lesson|n|课；教训|during lessons
+life|n|生活；生命|their own life
+lives|n|生活（life 的复数）|young people's lives
+like|v|喜欢|
+look|v|看（look forward to = 期待）|look forward to
+low|adj|低的|low self-esteem
+main|adj|主要的|two main reasons
+make|v|做；打（电话）|make phone calls
+malaysia|n|马来西亚|
+many|det|许多|many teachers
+means|n|方法；途径|through other means
+media|n|媒体|social media
+mental|adj|心理的；精神的|mental health
+minute|n|分钟|every few minutes
+name|n|名字|
+news|n|新闻；消息|online news
+offer|v|提供|offers flexibility
+often|adv|经常|often sleep late
+other|adj|其他的|other people
+others|pron|其他人|compare themselves with others
+own|adj|自己的|their own life
+parent|n|父母（之一）|parents and schools
+part|n|部分|an integral part
+past|adj|过去的|the past decade
+people|n|人们|young people
+perfect|adj|完美的|“perfect” lifestyles
+performance|n|表现|academic performance
+phone|n|电话；手机|check their phones
+pose|v|造成；带来（问题、威胁）|poses a serious threat
+rather|adv|而不是（rather than）|a tool rather than a trap
+read|v|阅读|reading online news
+reason|n|原因；理由|another reason
+reference|n|提及；参考（with reference to = 关于）|With reference to your email…
+regarding|prep|关于|your email regarding the event
+responsibly|adv|负责任地|use them responsibly
+result|n|结果（as a result = 结果）|As a result, …
+same|adj|相同的|the same risks
+say|v|说|teachers say that…
+school|n|学校|parents and schools
+scroll|v|（手机上）滑动浏览|scrolling through videos
+see|v|看见|see you soon
+seen|v|see 的过去分词（被看到）|This can be seen in Malaysia.
+sleep|v|睡觉|sleep late
+social|adj|社会的；社交的|social media
+some|det|一些|some people
+soon|adv|很快|see you soon
+spark|v|引发；激起|sparked heated debate
+spend|v|花费（时间、金钱）|spends hours scrolling
+start|v|开始|start to feel
+statement|n|陈述；说法|agree with this statement
+stay|v|保持|stay connected
+strongly|adv|强烈地|strongly agree
+student|n|学生|
+study|n|学业；学习（studies）|distracts them from their studies
+success|n|成功|academic success
+such|det|这样的（such as = 例如）|platforms such as TikTok
+take|v|采取；拿|take action
+taken|v|take 的过去分词|if no action is taken
+teach|v|教|teach youths
+teacher|n|老师|
+teenager|n|青少年|
+than|conj|比|more harm than good
+thanks|n|谢谢|Thanks for asking.
+themselves|pron|他们自己|compare themselves with others
+thing|n|事情；东西|all things considered
+through|prep|通过；穿过|scrolling through videos
+tiktok|n|TikTok（抖音国际版）|
+time|n|时间；时候|It is high time…
+tired|adj|疲倦的|tired and unfocused
+today|n|今天；当今|today's fast-paced world
+took|v|take 的过去式|took action
+tool|n|工具|a tool rather than a trap
+trap|n|陷阱|a tool rather than a trap
+turn|n|转折（in turn = 进而）|which in turn leads to…
+two|num|二；两个|two main reasons
+unfocused|adj|不专心的；注意力不集中的|tired and unfocused
+unknown|adj|不知道的；未知的|name unknown
+use|v|使用|use these platforms
+wait|v|等待（can't wait = 迫不及待）|Can't wait to see you!
+where|adv|在那里（关系副词，指地点）|in Malaysia, where…
+which|pron|这（指代前面整件事）；哪个|which in turn leads to…
+while|conj|虽然；当……时|while doing homework
+who|pron|……的人（关系代词，指人）|a student who spends hours…
+whole|adj|整个的（as a whole = 整体）|society as a whole
+why|adv|为什么（the reason why = ……的原因）|another reason why
+without|prep|没有|without the same risks
+work|v|工作；合作|work hand in hand
+world|n|世界|a fast-paced world
+worse|adj|更糟的|get worse
+write|v|写|I am writing to…
+young|adj|年轻的|young people
+accident|n|事故；意外|a road accident
+act|v|行动；采取行动|act quickly
+addicted|adj|上瘾的|addicted to games
+advice|n|建议；忠告（不可数）|some useful advice
+advise|v|建议；劝告|advise you to rest
+again|adv|再；又|try again
+air|n|空气|air pollution
+airport|n|机场|
+ali|n|阿里（人名）|
+along|prep|沿着（along with = 连同）|along with her students
+already|adv|已经|has already left
+answer|n|答案；回答|the correct answer
+arrive|v|到达|arrive in Kuala Lumpur
+at|prep|在（某点、时刻）|at night
+avoid|v|避免|avoid junk food
+back|adv|回来；向后|get back to you
+bad|adj|坏的；不好的|
+badminton|n|羽毛球|play badminton
+bag|n|包；袋子|
+beautiful|adj|美丽的|
+before|prep|在……之前|before you leave
+better|adj|更好的（good 的比较级）|
+between|prep|在……之间|between you and me
+big|adj|大的|
+book|n|书|
+bored|adj|（人）感到无聊的|I am bored.
+boring|adj|（事物）令人无聊的|a boring lecture
+born|v|出生（be born）|I was born in 2004.
+borrow|v|借（向别人借）|borrow a pen from a friend
+bought|v|buy 的过去式|
+bridge|n|桥|
+brother|n|兄弟|
+build|v|建造|
+built|v|build 的过去式/过去分词|was built in 2010
+bus|n|公交车；巴士|by bus
+busy|adj|忙碌的|
+buy|v|买|
+by|prep|通过；被；在……之前|by bus / by Friday
+cancel|v|取消|cancel the trip
+cancelled|v|cancel 的过去式|
+cannot|v|不能|
+car|n|汽车|
+case|n|案件；情况|investigate the case
+cent|n|分（per cent = 百分之……）|thirty per cent
+changed|v|change 的过去式（改变）|
+cheaper|adj|更便宜的|
+childhood|n|童年|since childhood
+children|n|孩子们（child 的复数）|
+choice|n|选择（名词）|
+choose|v|选择（动词）|
+city|n|城市|
+clever|adj|聪明的|
+close|v|关闭|
+closed|adj|关闭的|
+company|n|公司|
+complain|v|抱怨；投诉|
+consists|v|由……组成（consist of）|consists of three parts
+correct|adj|正确的|
+cost|n|成本；费用|
+country|n|国家|
+crazy|adj|疯狂的（crazy about = 着迷，口语）|
+criteria|n|标准（criterion 的复数）|
+customer|n|顾客|
+cut|v|切；砍（cut down = 砍伐）|cut down trees
+danger|n|危险（名词）|
+dangerous|adj|危险的|
+day|n|天；日子|
+decided|v|decide 的过去式（决定）|
+delay|n|延误；推迟|
+depends|v|取决于（depend on）|It depends on the weather.
+died|v|die 的过去式（去世）|
+different|adj|不同的（different from）|
+doctor|n|医生|
+down|adv|向下|
+driving|n|驾驶|
+durian|n|榴莲|
+each|det|每个（each of + 单数动词）|
+early|adv|早|wake up early
+east|n|东方|the east
+eat|v|吃|
+economic|adj|经济的（形容词）|
+education|n|教育|
+engineer|n|工程师|
+english|n|英语|
+enjoy|v|享受；喜欢（enjoy + -ing）|enjoy reading
+entered|v|enter 的过去式（进入）|
+environment|n|环境（名词）|
+environmental|adj|环境的（形容词）|
+equipment|n|设备（不可数）|
+everyone|pron|每个人（单数）|Everyone has…
+exam|n|考试|
+exist|v|存在|
+expensive|adj|昂贵的|
+factory|n|工厂|
+fail|v|失败；不及格|
+fair|n|展销会；集市|go to the fair
+fan|n|风扇；粉丝|switch off the fan
+fastest|adj|最快的|
+father|n|父亲|
+fell|v|fall 的过去式（下降；跌倒）|
+fewer|det|更少的（可数）|fewer cars
+finish|v|完成|
+fluent|adj|流利的（形容词）|
+fluently|adv|流利地（副词）|speak fluently
+food|n|食物|
+form|n|表格|return the form
+friday|n|星期五|
+furniture|n|家具（不可数）|
+game|n|游戏；比赛|online games
+gave|v|give 的过去式|
+given|v|give 的过去分词|were given a test
+go|v|去|
+goes|v|go 的第三人称单数|
+gonna|v|going to 的口语写法（作文禁用）|
+got|v|get 的过去式|
+gotta|v|have to 的口语写法（作文禁用）|
+grew|v|grow 的过去式（grew up = 长大）|
+hall|n|大厅；礼堂|
+happened|v|发生（happen 的过去式）|
+happiness|n|幸福；快乐|
+happy|adj|快乐的|
+harder|adv|更努力地|study harder
+healthier|adj|更健康的|
+healthy|adj|健康的|
+heat|v|加热|heat ice
+here|adv|这里|
+higher|adj|更高的|
+house|n|房子|
+hundred|num|百|
+ice|n|冰|
+idea|n|主意；想法|
+importance|n|重要性（名词）|
+important|adj|重要的（形容词）|
+information|n|信息（不可数）|
+instruction|n|指示；说明|
+interested|adj|感兴趣的（interested in）|
+internet|n|互联网|the internet
+introduce|v|推出；介绍|introduce a policy
+ipoh|n|怡保（地名）|
+job|n|工作|
+johor|n|柔佛（州名）|
+junk|n|垃圾（junk food = 垃圾食品）|
+kid|n|小孩（口语）|
+kilometre|n|公里|
+kind|adj|善良的|
+kl|n|吉隆坡（Kuala Lumpur 的缩写）|
+know|v|知道|
+kuala|n|吉隆坡（Kuala Lumpur）|
+lab|n|实验室|
+lah|int|啦（马来西亚口语语气词，书面禁用）|
+language|n|语言|
+laptop|n|笔记本电脑|
+last|adj|上一个；最后的|last year
+learn|v|学习|
+leave|v|离开|
+lecturer|n|讲师|
+left|v|leave 的过去式（离开）|
+lend|v|借（借给别人）|lend me your pen
+less|det|更少的（不可数）|less traffic
+lesser|adj|较少的（作文中常误用，应用 fewer）|
+let|v|让；允许（let + 宾语 + 原形）|
+library|n|图书馆|
+light|n|灯；光|switch on the light
+litter|v|乱丢垃圾|
+live|v|居住；生活|
+lived|v|live 的过去式|
+living|n|生活；生计|
+long|adj|长的|
+loose|adj|松的|
+lose|v|失去；输|lose the match
+lost|v|lose 的过去式|
+lot|n|很多（a lot of）|
+love|v|爱；喜爱|
+lumpur|n|吉隆坡（Kuala Lumpur）|
+malaysian|n|马来西亚人|
+mall|n|商场|
+man|n|男人|
+mandarin|n|华语；普通话|
+march|n|三月|
+mark|n|分数|higher marks
+married|adj|已婚的（married to）|
+match|n|比赛|
+matter|v|重要；有关系|Safety matters.
+meeting|n|会议|
+melt|v|融化|
+minister|n|部长|
+monday|n|星期一|
+most|adv|最|the most important
+money|n|钱|
+much|det|很多（不可数）|
+myself|pron|我自己|
+necessary|adj|必要的|
+need|v|需要|
+neither|det|两者都不|
+new|adj|新的|
+newspaper|n|报纸|
+next|adj|下一个|next year
+night|n|夜晚|
+noisy|adj|吵闹的|
+novel|n|小说|
+now|adv|现在|
+nowadays|adv|如今|
+number|n|数量；数字|the number of
+obsessed|adj|着迷的（obsessed with）|
+off|adv|关掉；离开|switch off
+one|pron|一个（one of + 复数名词）|
+open|v|打开|
+opinion|n|意见；看法|in my opinion
+organise|v|组织；举办|
+out|adv|出去|went out
+part-time|adj|兼职的|part-time jobs
+pass|v|通过（考试）|
+peaceful|adj|和平的|
+pen|n|笔|
+penang|n|槟城（州名）|
+per|prep|每（per cent = 百分之）|
+percent|n|百分之……（英式写 per cent）|
+physical|adj|实体的；身体的|physical classes
+place|n|地方|
+plastic|n|塑料|plastic bags
+play|v|玩；打（球）|
+please|adv|请|
+possible|adj|可能的|
+practising|v|练习（practise 的 -ing）|
+price|n|价格|
+problem|n|问题|
+programme|n|节目；课程|
+project|n|项目；专题|
+quickly|adv|快速地|
+quietly|adv|安静地|
+rain|v|下雨|
+reached|v|到达（reach 的过去式；Manglish 常误用）|
+really|adv|真的；非常|
+relax|v|放松|
+repeat|v|重复|
+report|n|报告|
+return|v|归还；返回|
+revert|v|恢复（原状）；不是“回复”|
+rich|adj|富有的|
+room|n|房间|
+rose|v|rise 的过去式（上升）|prices rose
+save|v|节省；储蓄|saves time
+selangor|n|雪兰莪（州名）|
+send|v|发送；寄|
+several|det|几个|
+shocking|adj|令人震惊的|
+show|v|显示；表明|studies show that…
+sick|adj|生病的|
+since|prep|自从|since 2015
+smartphone|n|智能手机|
+speak|v|说（语言）|
+speaks|v|speak 的第三人称单数|
+spoken|v|speak 的过去分词|
+still|adv|仍然|
+stolen|v|steal 的过去分词（被偷）|
+submit|v|提交|
+successful|adj|成功的（形容词）|
+sun|n|太阳|
+sunday|n|星期日|
+switch|v|开关（switch on/off = 开/关）|
+talk|n|讲座；谈话|
+taller|adj|更高的|
+technology|n|科技|
+tell|v|告诉|
+ten|num|十|
+test|n|测验；考试|
+think|v|认为；想|
+thirty|num|三十|
+though|conj|虽然（even though）|
+three|num|三|
+too|adv|太；也|
+town|n|城镇|
+traffic|n|交通（不可数）|
+travel|v|旅行|
+tree|n|树|
+trip|n|旅程|
+unclear|adj|不清楚的|
+understand|v|明白；理解|
+university|n|大学|
+unless|conj|除非|
+until|prep|直到|
+upset|adj|难过的；不高兴的|
+useful|adj|有用的|
+venue|n|场地；地点|
+view|n|观点|
+village|n|村庄；乡村|
+visited|v|visit 的过去式（参观；拜访）|
+wake|v|醒来（wake up）|
+walk|v|走路|
+walking|n|走路；步行|
+wanna|v|want to 的口语写法（作文禁用）|
+want|v|想要|
+way|n|方法；道路|
+weather|n|天气|
+went|v|go 的过去式|
+whose|pron|谁的（关系代词，表所属）|
+wonder|v|想知道|
+worried|adj|担心的|
+worry|v|担心|
+worst|adj|最坏的|
+year|n|年|
+yesterday|n|昨天|`;
+EXTRA.split('\n').forEach(l=>{const [w,p,z,u]=l.split('|');if(!LEX[w])LEX[w]={w,p,z,u:u||'',s:null}});
+const findW=t=>{t=t.toLowerCase().replace(/[’']s$/,'');const c=[t,t.replace(/s$/,''),t.replace(/es$/,''),t.replace(/ies$/,'y'),t.replace(/ied$/,'y'),t.replace(/ed$/,''),t.replace(/d$/,''),t.replace(/ing$/,''),t.replace(/ing$/,'e'),t.replace(/ly$/,'')];for(const k of c)if(LEX[k])return LEX[k];return null};
+const glossify=root=>{if(!root)return;const tw=document.createTreeWalker(root,NodeFilter.SHOW_TEXT,{acceptNode:n=>n.parentElement.closest('.zh,.slot,.tw,.lab,button,[lang=zh]')?NodeFilter.FILTER_REJECT:NodeFilter.FILTER_ACCEPT});const nodes=[];while(tw.nextNode())nodes.push(tw.currentNode);
+ nodes.forEach(n=>{const parts=n.textContent.split(/([A-Za-z][A-Za-z-]*(?:[’'][a-z]+)?)/);if(!parts.some((p,i)=>i%2&&findW(p)))return;const f=document.createDocumentFragment();parts.forEach((p,i)=>{const w=i%2?findW(p):null;if(w){const sp=document.createElement('span');sp.className='tw';sp.tabIndex=0;sp.setAttribute('role','button');sp.dataset.w=w.w;sp.textContent=p;f.appendChild(sp)}else if(p)f.appendChild(document.createTextNode(p))});n.replaceWith(f)})};
+glossify($('#essay'));document.querySelectorAll('#tpl .en').forEach(glossify);
+const pop=document.createElement('div');pop.id='pop';pop.hidden=true;pop.setAttribute('role','dialog');document.body.appendChild(pop);
+const showPop=el=>{const w=LEX[el.dataset.w.toLowerCase()];if(!w)return;pop.innerHTML=`<b>${esc(w.w)}</b> <span class="pos">${esc(w.p)}</span><div class="pz" lang="zh">${esc(w.z)}</div>${w.u?`<div class="pu">${esc(w.u)}</div>`:''}<div class="ps">${w.s!=null?'In your 1,000 words: set '+(w.s+1)+', '+esc(SETS[w.s].t):'Extra word, not in the 1,000 list'}</div>`;pop.hidden=false;const r=el.getBoundingClientRect(),pw=pop.offsetWidth;let x=r.left+scrollX+r.width/2-pw/2;x=Math.max(scrollX+8,Math.min(x,scrollX+document.documentElement.clientWidth-pw-8));pop.style.left=x+'px';pop.style.top=(r.bottom+scrollY+8)+'px'};
+document.addEventListener('click',e=>{const t=e.target.closest('.tw');if(t){showPop(t);e.stopPropagation()}else if(!e.target.closest('#pop'))pop.hidden=true});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')pop.hidden=true;else if((e.key==='Enter'||e.key===' ')&&e.target.classList&&e.target.classList.contains('tw')){e.preventDefault();showPop(e.target)}});
+
+GL=glossify;drawG();
+/* progress: device copy in localStorage, synced to the server (Docker) or to the Claude account (artifact db) */
+const PR=$('#progress');
+const collect=()=>({known:[...known],best,gbest,chk:ck,hist:HIST,updated:store.get('updated',0)});
+const applyP=d=>{known=new Set(Array.isArray(d.known)?d.known.filter(x=>typeof x==='string'):[]);best=d.best&&typeof d.best==='object'?{...d.best}:{};gbest=d.gbest&&typeof d.gbest==='object'?{...d.gbest}:{};ck=Array.isArray(d.chk)?d.chk.slice():[];HIST=Array.isArray(d.hist)?d.hist.filter(h=>h&&typeof h==='object').slice(-200):[];
+ store.set('known',[...known],true);store.set('best',best,true);store.set('gbest',gbest,true);store.set('chk',ck,true);store.set('hist',HIST,true);store.set('updated',+d.updated||0,true);drawSets();draw();drawG();drawChk();drawProg()};
+const mergeP=(a,b)=>{const mx=(x,y)=>{const o={...(x||{})};for(const k in (y||{}))o[k]=Math.max(+o[k]||0,+y[k]||0);return o};const h={};[...(a.hist||[]),...(b.hist||[])].forEach(e=>{if(e&&e.id)h[e.id]=e});
+ const n=Math.max((a.chk||[]).length,(b.chk||[]).length);return {known:[...new Set([...(a.known||[]),...(b.known||[])])],best:mx(a.best,b.best),gbest:mx(a.gbest,b.gbest),chk:Array.from({length:n},(_,i)=>!!((a.chk||[])[i]||(b.chk||[])[i])),hist:Object.values(h).sort((x,y)=>x.at-y.at).slice(-200),updated:Math.max(+a.updated||0,+b.updated||0)}};
+const same=(a,b)=>JSON.stringify({...a,updated:0})===JSON.stringify({...b,updated:0});
+let sync={mode:'local',ready:false,busy:false,again:false,last:0,write:null},tmr=null;
+const setStatus=t=>{const e=$('#psync');if(e)e.textContent=t};
+const push=()=>{if(!sync.ready||!sync.write)return;clearTimeout(tmr);tmr=setTimeout(async()=>{if(sync.busy){sync.again=true;return}sync.busy=true;const d=collect();try{await sync.write(d);sync.last=d.updated;setStatus(sync.label)}catch(err){setStatus('Could not save just now. Your progress is kept on this device and will save on your next change.')}sync.busy=false;if(sync.again){sync.again=false;push()}},700)};
+onTouch=()=>{store.set('updated',Date.now(),true);drawProg();push()};
+const firstSync=async(remote,write)=>{const local=collect();const m=remote?mergeP(local,remote):local;if(!m.updated)m.updated=Date.now();applyP(m);sync.ready=true;sync.last=+(remote&&remote.updated)||0;if(!remote||!same(m,remote))push();setStatus(sync.label)};
+const tryServer=async()=>{const c=new AbortController();const to=setTimeout(()=>c.abort(),4000);try{const r=await fetch('api/progress',{cache:'no-store',signal:c.signal});clearTimeout(to);if(!r.ok||!(r.headers.get('content-type')||'').includes('json'))return false;const j=await r.json();sync.mode='server';sync.label='Saved to your server’s database, so it is the same on every device.';
+ sync.write=async d=>{const w=await fetch('api/progress',{method:'PUT',headers:{'content-type':'application/json'},body:JSON.stringify(d)});if(!w.ok)throw new Error('save failed')};
+ await firstSync(j&&j.data,sync.write);
+ document.addEventListener('visibilitychange',async()=>{if(document.visibilityState!=='visible'||sync.busy)return;try{const r2=await fetch('api/progress',{cache:'no-store'});const j2=await r2.json();if(j2.data&&+j2.data.updated>(+store.get('updated',0)))applyP(j2.data)}catch(err){}});return true}catch(err){clearTimeout(to);return false}};
+const tryClaude=async()=>{try{if(!window.claude||!window.claude.use)return false;const db=await window.claude.use('db');const user=await window.claude.use('user');if(!db||!user)return false;const id=await user.id();if(!id)return false;const ref=db.doc('progress/'+id);sync.mode='claude';sync.label='Saved to your Claude account, so it is the same on every device.';
+ sync.write=d=>ref.set(d);let first=true;const to=setTimeout(()=>{if(first)setStatus('Still connecting to your account. Progress is kept on this device for now.')},10000);
+ ref.onSnapshot(snap=>{if(snap.metadata&&snap.metadata.fromCache&&first)return;const data=snap.exists?snap.data():null;if(first){first=false;clearTimeout(to);firstSync(data?JSON.parse(JSON.stringify(data)):null);return}
+  if(data&&+data.updated>sync.last&&+data.updated>(+store.get('updated',0))){sync.last=+data.updated;applyP(JSON.parse(JSON.stringify(data)))}},err=>{clearTimeout(to);setStatus('Could not reach your account. Progress is kept on this device.')});return true}catch(err){return false}};
+const dayKey=t=>{const d=new Date(t);return d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate()};
+const drawProg=()=>{
+ const kn=ALL.filter(w=>known.has(w.w)).length,vp=SETS.filter(s=>(best[s.i]||0)>=80).length,gp=GT.filter(g=>(gbest[g.i]||0)>=80).length;
+ $('#pk').textContent=kn;$('#pv2').textContent=vp;$('#pg').textContent=gp;$('#pt').textContent=HIST.length;
+ const per={};HIST.forEach(h=>{const k=dayKey(h.at);per[k]=(per[k]||0)+1});
+ const today=new Date();today.setHours(0,0,0,0);const start=new Date(today);start.setDate(start.getDate()-start.getDay()-77);
+ let cells='';for(let i=0;i<84;i++){const d=new Date(start);d.setDate(start.getDate()+i);const n=per[dayKey(d)]||0;const fut=d>today;cells+=`<i class="c${fut?' f':n>=4?' l4':n>=2?' l2':n?' l1':''}" title="${d.toDateString()}: ${n} test${n===1?'':'s'}"></i>`}
+ $('#pgrid').innerHTML=cells;
+ const streak=(()=>{let s=0;const d=new Date(today);if(!per[dayKey(d)])d.setDate(d.getDate()-1);while(per[dayKey(d)]){s++;d.setDate(d.getDate()-1)}return s})();
+ $('#pstreak').textContent=streak?`${streak}-day streak. Keep it going.`:'Take a test today to start a streak.';
+ const rec=HIST.slice(-8).reverse();
+ $('#precent').innerHTML=rec.length?rec.map(h=>{const p=Math.round(h.s/h.n*100);return `<li><span class="rd">${esc(new Date(h.at).toLocaleDateString(undefined,{day:'numeric',month:'short'}))}</span><span class="rl">${esc(h.l)}</span><span class="rs ${p>=80?'ok':'lo'}">${h.s}/${h.n}</span></li>`}).join(''):'<li class="note">No tests yet. Your results will appear here.</li>';
+ const miss={};HIST.filter(h=>h.k==='v').forEach(h=>(h.w||[]).forEach(w=>{miss[w]=(miss[w]||0)+1}));
+ const top=Object.entries(miss).sort((a,b)=>b[1]-a[1]).slice(0,12);
+ $('#pmiss').innerHTML=top.length?top.map(([w,n])=>{const e=LEX[String(w).toLowerCase()]||ALL.find(x=>x.w===w);return `<li><b>${esc(w)}</b> <span lang="zh">${esc(e?e.z:'')}</span> <span class="sm">missed ${n}×</span></li>`}).join(''):'<li class="note">Words you get wrong in tests will collect here.</li>';
+};
+$('#pcopy').addEventListener('click',e=>{const b=e.currentTarget;const kn=ALL.filter(w=>known.has(w.w)).length;const vb=SETS.filter(s=>best[s.i]!=null).map(s=>`set ${s.i+1} ${best[s.i]}%`).join(', ')||'none';const gb=GT.filter(g=>gbest[g.i]!=null).map(g=>`${g.t} ${gbest[g.i]}%`).join(', ')||'none';const miss={};HIST.filter(h=>h.k==='v').forEach(h=>(h.w||[]).forEach(w=>{miss[w]=(miss[w]||0)+1}));const top=Object.entries(miss).sort((a,b)=>b[1]-a[1]).slice(0,20).map(x=>x[0]).join(', ')||'none';
+ const txt=`My MUET progress: ${kn}/1000 words known. Vocab tests: ${vb}. Grammar tests: ${gb}. Tests taken: ${HIST.length}. Words I keep missing: ${top}.`;try{navigator.clipboard.writeText(txt).then(()=>{b.textContent='Copied'},()=>{b.textContent='Copy failed'})}catch(err){b.textContent='Copy failed'}});
+drawProg();
+setStatus('Saved on this device. Connecting…');
+(async()=>{if(await tryServer())return;if(await tryClaude())return;setStatus('Saved on this device only (this browser).')})();
+$('#pv').innerHTML='<h2>1,000-word list</h2>'+SETS.map(s=>`<h3>Set ${s.i+1}: ${esc(s.t)} <span class="zh" lang="zh">${esc(s.zh)}</span></h3><table><tbody>${s.words.map(w=>`<tr><td><b>${esc(w.w)}</b> <span class="zh">${esc(w.p)}</span></td><td lang="zh">${esc(w.z)}</td><td><i>${esc(w.u)}</i></td></tr>`).join('')}</tbody></table>`).join('');
+}
+</script>
+</body>
+</html>

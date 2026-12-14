@@ -1,0 +1,8 @@
+.git
+.github
+data
+dist
+source
+README.md
+*.png
+!public/icons/*.png

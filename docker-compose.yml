@@ -1,0 +1,16 @@
+services:
+  muet-kit:
+    build: .
+    container_name: muet-kit
+    ports:
+      - "8080:8080"
+    environment:
+      # Optional: set a password so only you can open the page.
+      # Leave it empty if the page is only on your own computer.
+      APP_PASSWORD: ${APP_PASSWORD:-}
+    volumes:
+      - muet-data:/data
+    restart: unless-stopped
+
+volumes:
+  muet-data:
