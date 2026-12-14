@@ -73,6 +73,9 @@ const clean = d => ({
   gbest: d.gbest && typeof d.gbest === 'object' ? d.gbest : {},
   chk: Array.isArray(d.chk) ? d.chk.map(Boolean).slice(0, 50) : [],
   hist: Array.isArray(d.hist) ? d.hist.filter(h => h && typeof h === 'object' && typeof h.id === 'string').slice(-200) : [],
+  lv: d.lv && typeof d.lv === 'object'
+    ? { now: String(d.lv.now || '').slice(0, 8), goal: String(d.lv.goal || '').slice(0, 8), at: Number(d.lv.at) || 0 }
+    : undefined,
   updated: Number(d.updated) || Date.now(),
 });
 

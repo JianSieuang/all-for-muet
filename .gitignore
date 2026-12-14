@@ -11,3 +11,4 @@ Thumbs.db
 node_modules/
 *.png.tmp
 source/personal.txt
+source/personal.json

@@ -50,6 +50,15 @@ input[type=search],select{font:16px var(--f);min-height:44px;padding:0 12px;bord
 .pnum{position:absolute;left:0;width:64px;text-align:center;top:16px;font:700 22px/32px var(--pen);color:var(--red)}
 .ptag{font-size:13px;font-weight:600;color:var(--mut)}
 .ptag.r{color:var(--red)}
+.lvbar{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;margin:-10px 0 26px;color:#e3eaff;font-weight:600}
+.lvbar label{display:flex;align-items:center;gap:8px}
+.lvbar select{min-width:9.5em}
+.lvnote{border-left:4px solid var(--red);background:var(--paper);padding:10px 14px;border-radius:0 8px 8px 0;margin:0 0 18px;max-width:75ch}
+.lvnote:empty{display:none}
+.fx{display:inline-block;font:700 11px/1.6 var(--f);letter-spacing:.03em;text-transform:uppercase;color:#fff;background:var(--red);border-radius:99px;padding:0 7px;margin-left:6px;vertical-align:2px}
+.plist a{color:var(--bink)}
+.plan .pcard ol{margin:0;padding-left:20px}.plan .pcard li{margin:0 0 8px}
+#up5 .why{margin-top:0}
 .weak{font-size:clamp(18px,2.2vw,22px);margin:0;text-decoration:line-through;text-decoration-thickness:2.5px;text-decoration-color:var(--red)}
 .strong{font:700 clamp(22px,2.8vw,30px)/32px var(--pen);color:var(--red);margin:0 0 6px;padding-block:4px}
 .why{margin:0;font-size:15px;color:var(--mut)}
@@ -193,12 +202,14 @@ footer{color:var(--mut);font-size:14px}
 <div class="wrap">
 <h1>MUET Writing Kit</h1>
 <p class="lede">Writing is where most Band 3.5 candidates lose marks. Raise it, and Band 4 is within reach. Start here: every weak sentence can be rewritten.</p>
+<div class="lvbar" id="lvbar"><label>I am now <select id="lvnow"><option value="">choose</option><option value="new">Not taken yet</option><option value="3.0">Band 3.0 or below</option><option value="3.5">Band 3.5</option><option value="4.0">Band 4.0</option><option value="4.5">Band 4.5</option><option value="5.0">Band 5.0</option></select></label><label>My target <select id="lvgoal"><option value="">choose</option><option value="3.5">Band 3.5</option><option value="4.0">Band 4.0</option><option value="4.5">Band 4.5</option><option value="5.0">Band 5.0</option><option value="5+">Band 5+</option></select></label></div>
 <div class="paper anim" id="up" aria-live="polite">
 <div class="pnum" id="upn">1 / 8</div>
-<div class="ptag">Band 3.5 sentence</div>
+<div class="ptag">Weak sentence</div>
 <p class="weak" id="upw"></p>
 <div class="ptag r">Band 4 rewrite</div>
 <p class="strong" id="ups"></p>
+<div id="up5" hidden><div class="ptag r" id="up5t">Band 5 rewrite</div><p class="strong" id="up5s"></p><p class="why" id="up5y"></p></div>
 <div class="gloss"><div class="ptag">Word by word <span lang="zh">逐词翻译</span></div><div class="gws" id="upg"></div><p class="full"><span class="ptag">Whole sentence <span lang="zh">全句</span>：</span><span id="upf" lang="zh"></span></p></div>
 <p class="why"><span id="upt"></span><br><span id="upz" lang="zh"></span></p>
 <div class="pctl"><button id="upprev" type="button">Previous</button><button id="upnext" class="pri" type="button">Next sentence</button></div>
@@ -208,6 +219,10 @@ footer{color:var(--mut);font-size:14px}
 </header>
 
 <main>
+<section class="band plan" id="plan" data-page="home"><div class="wrap">
+<h2>My plan <span class="zh" lang="zh">学习计划</span></h2>
+<div id="planbody"></div>
+</div></section>
 <section class="band alt" id="progress" data-page="home"><div class="wrap">
 <h2>My progress <span class="zh" lang="zh">学习进度</span></h2>
 <p class="note" id="psync">Saved on this device.</p>
@@ -231,17 +246,20 @@ footer{color:var(--mut);font-size:14px}
 </div></section>
 <section class="band" id="templates" data-page="templates"><div class="wrap">
 <h2>Sentence templates <span class="zh" lang="zh">万能句型</span></h2>
+<p class="lvnote" id="tfocus"></p>
 <p class="note">Tap any dotted word to see its Chinese meaning. Fill in the red blanks with your topic. These work for almost any MUET essay or email. Learn two or three from each group by heart.</p>
 <div class="tgrid" id="tpl"></div>
 </div></section>
 <section class="band alt" id="model" data-page="model"><div class="wrap">
 <h2>Model essay <span class="zh" lang="zh">范文</span></h2>
 <p class="note">About 330 words. Tap any dotted word to see its Chinese meaning. The <mark>highlighted</mark> parts are templates from above. Notice that each body paragraph goes point, explain, example, link (PEEL).</p>
+<p class="lvnote" id="mfocus"></p>
 <div class="essay" id="essay"></div>
 </div></section>
 <section class="band" id="grammar" data-page="grammar"><div class="wrap">
 <h2>Grammar <span class="zh" lang="zh">语法</span></h2>
 <div class="pace"><span><span class="big" id="gcount">0</span> examples in 17 topics</span><span><span class="big" id="gdone">0</span> of 17 topics passed</span><span class="note" style="margin:0">Pick a topic, read the rule and the examples, then practise. Each question shows two sentences and you choose the correct one.</span></div>
+<p class="lvnote" id="gfocus"></p>
 <div class="sets gsets" id="gsets"></div>
 <div id="gapp">
 <div class="vhead"><h3 id="gtitle"></h3><div class="tabs" role="group" aria-label="Grammar mode"><button type="button" data-gm="learn">Rule and examples</button><button type="button" data-gm="topic">Practise this topic</button><button type="button" data-gm="mixed">Mixed test</button></div></div>
@@ -252,6 +270,7 @@ footer{color:var(--mut);font-size:14px}
 <section class="band alt" id="vocab" data-page="vocab"><div class="wrap">
 <h2>1,000 words <span class="zh" lang="zh">一千词汇</span></h2>
 <div class="pace"><span><span class="big" id="vknown">0</span> of 1,000 known</span><span><span class="big" id="vtested">0</span> of 20 sets tested</span><span class="note" style="margin:0">Pace: about 12 words a day, one set every 4 days. Pass each test with 80% or more before you move on.</span></div>
+<p class="lvnote" id="vfocus"></p>
 <div class="sets" id="sets"></div>
 <div id="vapp">
 <div class="vhead"><h3 id="vtitle"></h3><div class="tabs" role="group" aria-label="Study mode"><button type="button" data-m="list">Word list</button><button type="button" data-m="cards">Flashcards</button><button type="button" data-m="test">Test</button></div></div>
@@ -1493,7 +1512,9 @@ window.addEventListener('hashchange',route);route();
 {const nv=document.querySelector('.nav');const fade=()=>nv.classList.toggle('end',nv.scrollLeft+nv.clientWidth>=nv.scrollWidth-4);nv.addEventListener('scroll',fade,{passive:true});addEventListener('resize',fade);const show=()=>{const a=nv.querySelector('a[aria-current]');if(a)nv.scrollLeft=a.offsetLeft-(nv.clientWidth-a.offsetWidth)/2;fade()};addEventListener('hashchange',()=>setTimeout(show,30));show()}
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 let onTouch=null,GL=null;
-const TRACK=new Set(['known','best','gbest','chk','hist']);
+const TRACK=new Set(['known','best','gbest','chk','hist','lv']);
+const MINE=null; /* build.py fills this in from source/personal.json for your own copy */
+let FX={g:new Set(),v:new Set()};const fxb=on=>on?'<span class="fx">Focus</span>':'';
 const store={get(k,d){try{const v=localStorage.getItem('muetKit.'+k);return v==null?d:JSON.parse(v)}catch(e){return d}},set(k,v,quiet){try{localStorage.setItem('muetKit.'+k,JSON.stringify(v))}catch(e){}if(!quiet&&TRACK.has(k)&&onTouch)onTouch()}};
 let HIST=store.get('hist',[]);
 const logTest=(k,l,sc,n,w)=>{HIST.push({id:Date.now().toString(36)+Math.random().toString(36).slice(2,6),at:Date.now(),k,l,s:sc,n,w:w.slice(0,20)});HIST=HIST.slice(-200);store.set('hist',HIST)};
@@ -1508,8 +1529,17 @@ const UP=[
 ['Exercise is good. It make us healthy and happy.','Not only does regular exercise improve our health, but it also reduces stress.','Fix “it makes”, then combine with Not only does… but it also.','先改正 it makes，再用 Not only does… but it also 合并。','Not only=不仅|does=（倒装用的助动词）|regular=规律的|exercise=运动|improve=改善|our=我们的|health=健康|but=而且|it=它|also=也|reduces=减少|stress=压力','规律运动不仅能改善我们的健康，还能减轻压力。'],
 ['Nowadays many people very stress because work.','Nowadays, many employees suffer from stress due to heavy workloads.','Every sentence needs a verb; “due to” is followed by a noun.','每个句子都需要动词；due to 后面接名词。','Nowadays=如今|many=许多|employees=员工|suffer from=遭受|stress=压力|due to=由于|heavy=繁重的|workloads=工作量','如今，许多员工因工作量繁重而承受压力。'],
 ['Although technology is useful, but it has many disadvantage.','Although technology is useful, it has several disadvantages.','Use although or but, never both; “disadvantages” is plural.','although 和 but 只能用一个；disadvantages 要用复数。','Although=虽然|technology=科技|is=是|useful=有用的|it=它|has=有|several=几个|disadvantages=缺点；坏处','虽然科技很有用，但它也有一些缺点。']];
-let ui=0;
-const showUp=()=>{const u=UP[ui];$('#upw').textContent=u[0];$('#ups').textContent=u[1];$('#upt').textContent='Why: '+u[2];$('#upz').textContent=u[3];$('#upg').innerHTML=u[4].split('|').map(p=>{const [e,z]=p.split('=');return `<span class="gw"><span class="ge">${esc(e)}</span><span class="gz" lang="zh">${esc(z)}</span></span>`}).join('');$('#upf').textContent=u[5];$('#upn').textContent=(ui+1)+' / '+UP.length;const p=$('#up');p.classList.remove('anim');void p.offsetWidth;p.classList.add('anim')};
+const UP5=[
+['Excessive use of social media can erode teenagers’ self-esteem, as constant comparison with idealised images breeds insecurity.','Explain how the harm happens, with precise verbs such as erode and breed.','过度使用社交媒体会削弱青少年的自尊心，因为不断与理想化的形象比较会滋生不安全感。','说明伤害是怎样发生的，用 erode、breed 这类精准动词。'],
+['Students who use their phones during lessons are easily distracted, which ultimately undermines their academic performance.','A who-clause names exactly which students; undermine is more precise than affect.','上课时使用手机的学生容易分心，这最终会削弱他们的学业表现。','用 who 从句说清楚是哪些学生；undermine 比 affect 更准确。'],
+['With property prices rising faster than wages, home ownership has become an increasingly distant prospect for many young adults.','“With + noun + -ing” gives the cause in a few words; “home ownership” sounds academic.','由于房价上涨的速度快于工资，拥有住房对许多年轻人来说变得越来越遥不可及。','“With + 名词 + -ing” 简洁地交代原因；home ownership 这类名词化表达更学术。'],
+['Although online learning affords students unprecedented flexibility, it cannot fully replicate the interaction of a physical classroom.','Make the concession specific: say exactly what the weakness is.','尽管在线学习给学生带来了前所未有的灵活性，但它无法完全复制实体课堂中的互动。','让步要具体：明确指出缺点是什么。'],
+['Unless the government enforces stricter emission standards, pollution will continue to threaten public health.','Name the exact measure, and use Unless to show what is at stake.','除非政府执行更严格的排放标准，否则污染将继续威胁公众健康。','说出具体措施，并用 Unless 说明后果。'],
+['Regular exercise not only strengthens the body but also serves as an effective outlet for stress.','Band 5 is natural, not forced: a simple not only… but also with a good collocation (an outlet for stress).','规律运动不仅能强身健体，还是释放压力的有效途径。','Band 5 讲究自然而不是硬套句型：普通的 not only… but also 加上地道搭配（an outlet for stress）。'],
+['Heavy workloads and long hours have left many employees chronically stressed, taking a toll on both their health and productivity.','A participle clause (taking a toll on…) adds the effect without a new sentence.','繁重的工作量和长时间工作让许多员工长期处于压力之中，损害了他们的健康和工作效率。','用分词短语（taking a toll on…）补充结果，不必另起一句。'],
+['Despite its undeniable benefits, technology is not without its drawbacks.','Despite + noun, and the understatement “not without”, which strong writers use.','尽管科技有不可否认的好处，但它也并非没有缺点。','Despite + 名词，以及 not without 这种含蓄的说法，是高分写作常用的。']];
+let ui=0,show5=false;
+const showUp=()=>{const u=UP[ui];$('#upw').textContent=u[0];$('#ups').textContent=u[1];$('#upt').textContent='Why: '+u[2];$('#upz').textContent=u[3];$('#upg').innerHTML=u[4].split('|').map(p=>{const [e,z]=p.split('=');return `<span class="gw"><span class="ge">${esc(e)}</span><span class="gz" lang="zh">${esc(z)}</span></span>`}).join('');$('#upf').textContent=u[5];$('#upn').textContent=(ui+1)+' / '+UP.length;$('#up5').hidden=!show5;if(show5){const v=UP5[ui];$('#up5s').textContent=v[0];$('#up5y').innerHTML=`Why: ${esc(v[1])}<br><span lang="zh">${esc(v[2])}</span><br><span lang="zh">${esc(v[3])}</span>`;if(GL)GL($('#up5s'))}const p=$('#up');p.classList.remove('anim');void p.offsetWidth;p.classList.add('anim')};
 $('#upnext').addEventListener('click',()=>{ui=(ui+1)%UP.length;showUp()});
 $('#upprev').addEventListener('click',()=>{ui=(ui-1+UP.length)%UP.length;showUp()});
 showUp();
@@ -1587,7 +1617,7 @@ const drawG=()=>{
  if(!GT.length){$('#gbody').textContent='The grammar topics could not load. Refresh the page.';return}
  $('#gcount').textContent=GT.reduce((a,g)=>a+g.ex.length,0);
  $('#gdone').textContent=GT.filter(g=>(gbest[g.i]||0)>=80).length;
- $('#gsets').innerHTML=GT.map(g=>`<button type="button" class="set${g.i===gcur&&gmode!=='mixed'?' on':''}" data-topic="${g.i}" aria-pressed="${g.i===gcur}"><span class="sn">${g.i+1}</span><span class="st">${esc(g.t)}</span><span class="sz" lang="zh">${esc(g.zh)}</span><span class="meter"><i style="width:${gbest[g.i]||0}%"></i></span><span class="sm">${g.ex.length} examples${gbest[g.i]!=null?' · best '+gbest[g.i]+'%':''}</span></button>`).join('');
+ $('#gsets').innerHTML=[...GT].sort((x,y)=>FX.g.has(y.i)-FX.g.has(x.i)).map(g=>`<button type="button" class="set${g.i===gcur&&gmode!=='mixed'?' on':''}" data-topic="${g.i}" aria-pressed="${g.i===gcur}"><span class="sn">${g.i+1}</span><span class="st">${esc(g.t)}${fxb(FX.g.has(g.i))}</span><span class="sz" lang="zh">${esc(g.zh)}</span><span class="meter"><i style="width:${gbest[g.i]||0}%"></i></span><span class="sm">${g.ex.length} examples${gbest[g.i]!=null?' · best '+gbest[g.i]+'%':''}</span></button>`).join('');
  const g=GT[gcur];
  $('#gtitle').innerHTML=gmode==='mixed'?'Mixed test <span class="zh">20 questions from all 17 topics</span>':`Topic ${g.i+1}: ${esc(g.t)} <span class="zh" lang="zh">${esc(g.zh)}</span>`;
  document.querySelectorAll('#gapp .tabs button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.gm===gmode));
@@ -1636,7 +1666,7 @@ let mode='list',q='',ci=0,hideKnown=false,T=null;
 const saveKnown=()=>store.set('known',[...known]);
 const first=z=>z.split('；')[0];
 const drawSets=()=>{
- $('#sets').innerHTML=SETS.map(s=>{const k=s.words.filter(w=>known.has(w.w)).length;const b=best[s.i];return `<button type="button" class="set${s.i===cur?' on':''}" data-s="${s.i}" aria-pressed="${s.i===cur}"><span class="sn">${s.i+1}</span><span class="st">${esc(s.t)}</span><span class="sz" lang="zh">${esc(s.zh)}</span><span class="meter"><i style="width:${k*2}%"></i></span><span class="sm">${k}/50 known${b!=null?' · test '+b+'%':''}</span></button>`}).join('');
+ $('#sets').innerHTML=[...SETS].sort((x,y)=>FX.v.has(y.i)-FX.v.has(x.i)).map(s=>{const k=s.words.filter(w=>known.has(w.w)).length;const b=best[s.i];return `<button type="button" class="set${s.i===cur?' on':''}" data-s="${s.i}" aria-pressed="${s.i===cur}"><span class="sn">${s.i+1}</span><span class="st">${esc(s.t)}${fxb(FX.v.has(s.i))}</span><span class="sz" lang="zh">${esc(s.zh)}</span><span class="meter"><i style="width:${k*2}%"></i></span><span class="sm">${k}/50 known${b!=null?' · test '+b+'%':''}</span></button>`}).join('');
  $('#vknown').textContent=ALL.filter(w=>known.has(w.w)).length;
  $('#vtested').textContent=Object.keys(best).length;
 };
@@ -2183,7 +2213,33 @@ worried|adj|担心的|
 worry|v|担心|
 worst|adj|最坏的|
 year|n|年|
-yesterday|n|昨天|`;
+yesterday|n|昨天|
+erode|v|侵蚀；削弱|erode public trust
+constant|adj|持续不断的|constant pressure
+comparison|n|比较|in comparison with
+idealised|adj|理想化的|idealised images
+breed|v|滋生；引起|breed resentment
+insecurity|n|不安全感；自卑|feelings of insecurity
+property|n|房产；财产|property prices
+wage|n|工资|low wages
+ownership|n|所有权；拥有|home ownership
+distant|adj|遥远的|a distant prospect
+prospect|n|前景；可能性|job prospects
+afford|v|提供；负担得起|afford students flexibility
+unprecedented|adj|前所未有的|on an unprecedented scale
+flexibility|n|灵活性|offer flexibility
+replicate|v|复制；重现|replicate the experience
+interaction|n|互动；交流|face-to-face interaction
+classroom|n|教室；课堂|a physical classroom
+stricter|adj|更严格的|stricter rules
+continue|v|继续|continue to grow
+regular|adj|规律的；定期的|regular exercise
+body|n|身体|strengthen the body
+serve|v|起……作用；服务|serve as a reminder
+outlet|n|（情绪的）发泄途径|an outlet for stress
+heavy|adj|繁重的；重的|a heavy workload
+workload|n|工作量|a heavy workload
+chronically|adv|长期地；慢性地|chronically ill`;
 EXTRA.split('\n').forEach(l=>{const [w,p,z,u]=l.split('|');if(!LEX[w])LEX[w]={w,p,z,u:u||'',s:null}});
 const findW=t=>{t=t.toLowerCase().replace(/[’']s$/,'');const c=[t,t.replace(/s$/,''),t.replace(/es$/,''),t.replace(/ies$/,'y'),t.replace(/ied$/,'y'),t.replace(/ed$/,''),t.replace(/d$/,''),t.replace(/ing$/,''),t.replace(/ing$/,'e'),t.replace(/ly$/,'')];for(const k of c)if(LEX[k])return LEX[k];return null};
 const glossify=root=>{if(!root)return;const tw=document.createTreeWalker(root,NodeFilter.SHOW_TEXT,{acceptNode:n=>n.parentElement.closest('.zh,.slot,.tw,.lab,button,[lang=zh]')?NodeFilter.FILTER_REJECT:NodeFilter.FILTER_ACCEPT});const nodes=[];while(tw.nextNode())nodes.push(tw.currentNode);
@@ -2195,13 +2251,58 @@ document.addEventListener('click',e=>{const t=e.target.closest('.tw');if(t){show
 document.addEventListener('keydown',e=>{if(e.key==='Escape')pop.hidden=true;else if((e.key==='Enter'||e.key===' ')&&e.target.classList&&e.target.classList.contains('tw')){e.preventDefault();showPop(e.target)}});
 
 GL=glossify;drawG();
+/* target level: changes the intro, the plan, the Band 5 rewrites and the Focus badges */
+const RANGE={'3.5':'164–210','4.0':'211–257','4.5':'258–293','5.0':'294–330','5+':'331–360'};
+const TIERS={
+ b4:{lede:'For Band 4, examiners reward clear, correct English more than fancy words. Fix the common mistakes first, then learn the templates by heart.',
+  focus:[['Cut the basic errors: verb agreement, tenses, articles and plurals.','先消灭基础错误：主谓一致、时态、冠词、复数。'],['Write complete sentences, with no fragments or run-ons.','写完整的句子，不要有残句或连写句。'],['Use the templates and linkers to organise every paragraph.','用万能句型和连接词组织每一段。'],['Support each point with a reason and an example (PEEL).','每个论点都要有理由和例子（PEEL）。']],
+  g:[0,1,4,7,3,14],v:[0,5,6,7,2],
+  tpl:'For Band 4, learn two templates from each group by heart and use them in every essay.',
+  model:'This is the level you need. Copy its structure: introduction, three PEEL paragraphs, conclusion.'},
+ b45:{lede:'For Band 4.5, being correct is not enough: vary your sentence types, choose precise words and link your ideas smoothly.',
+  focus:[['Keep errors rare, even in long sentences.','长句也要少犯错。'],['Vary your sentences: relative clauses, conditionals, the passive.','句式要多样：关系从句、条件句、被动语态。'],['Choose precise words instead of good, bad, many and very.','用精准的词代替 good、bad、many、very。'],['Link ideas smoothly, not only with Firstly and Secondly.','衔接要自然，不要只用 Firstly、Secondly。']],
+  g:[7,8,9,6,13,16],v:[1,2,3,4,18],
+  tpl:'For Band 4.5, use templates as a frame only. Change a few words each time so they fit your topic.',
+  model:'Use this structure, then turn some simple sentences into relative clauses and conditionals. Compare with the Band 5 rewrites on the Home page.'},
+ b5:{lede:'For Band 5, write like a confident user of English: precise words, natural collocations and fully developed arguments, with very few errors.',
+  focus:[['Make errors rare, and never let one block the meaning.','错误要极少，而且不能影响理解。'],['Use natural collocations and precise, less common words, correctly.','准确使用地道搭配和精准、较少见的词汇。'],['Develop each argument: why it is true, a specific example, and an answer to the other side.','论证要充分：说明原因、举具体例子、回应反方。'],['Sound fluent, not memorised: use templates sparingly and change them.','要自然流畅，不像背出来的：少用模板，并灵活改写。']],
+  g:[13,8,9,6,16,15],v:[18,4,19,2,6],
+  tpl:'For Band 5, examiners notice memorised phrases. Use at most one or two of these, and rewrite them in your own words.',
+  model:'This is a Band 4 essay. For Band 5, add a counter-argument and answer it, use more specific examples, and write sentences like the Band 5 rewrites on the Home page.'}};
+const GOALS=['3.5','4.0','4.5','5.0','5+'];
+const tierOf=g=>g==='5.0'||g==='5+'?'b5':g==='4.5'?'b45':g?'b4':null;
+let lv=store.get('lv',null)||(typeof MINE==='object'&&MINE?{now:MINE.now,goal:MINE.goal,at:0}:{now:'',goal:'',at:0});
+const LEDE0=$('.lede').textContent;
+const applyLv=()=>{
+ const t=tierOf(lv.goal),T=t&&TIERS[t];
+ $('#lvnow').value=lv.now||'';$('#lvgoal').value=lv.goal||'';
+ const mine=typeof MINE==='object'&&MINE&&MINE.lede&&lv.now===MINE.now&&lv.goal===MINE.goal;
+ $('.lede').textContent=!T?LEDE0:mine?MINE.lede:((lv.now&&lv.now!=='new'?`You are at Band ${lv.now==='3.0'?'3.0 or below':lv.now} and aiming for Band ${lv.goal}. `:`You are aiming for Band ${lv.goal}. `)+T.lede);
+ show5=!!t&&t!=='b4';$('#up5t').textContent=lv.goal==='4.5'?'Stretch: Band 5 rewrite':'Band 5 rewrite';showUp();
+ FX={g:new Set(T?T.g:[]),v:new Set(T?T.v:[])};drawG();drawSets();
+ $('#gfocus').textContent=T?`For Band ${lv.goal}, start with the topics marked Focus: ${T.g.map(i=>GT[i]&&GT[i].t).filter(Boolean).join(', ')}.`:'';
+ $('#vfocus').textContent=T?`For Band ${lv.goal}, start with the sets marked Focus: ${T.v.map(i=>SETS[i]&&SETS[i].t).filter(Boolean).join(', ')}.`:'';
+ $('#tfocus').textContent=T?T.tpl:'';$('#mfocus').textContent=T?T.model:'';
+ const pb=$('#planbody');
+ if(!T){pb.innerHTML='<p class="note">Choose your band and your target at the top of this page. The site then shows what to study first for that level, and marks it <span class="fx">Focus</span> on the Grammar and 1,000 words pages.</p>';return}
+ const gap=lv.now&&RANGE[lv.now]&&GOALS.indexOf(lv.goal)<=GOALS.indexOf(lv.now)?'<p class="note">Your target is not above your current band. Choose a higher target to get a plan for the next level.</p>':'';
+ pb.innerHTML=`${gap}<p class="note">Band ${lv.goal} needs a total of ${RANGE[lv.goal]} out of 360 across the four papers. Check the latest table on the MPM website.</p>
+ <div class="pcols"><div class="pcard"><h3>What examiners want at Band ${lv.goal}</h3><ol>${T.focus.map(f=>`<li>${esc(f[0])}<br><span class="zh" lang="zh">${esc(f[1])}</span></li>`).join('')}</ol></div>
+ <div class="pcard"><h3>Grammar to do first</h3><ul class="plist">${T.g.filter(i=>GT[i]).map(i=>`<li><a href="#grammar" data-gt="${i}">${i+1}. ${esc(GT[i].t)}</a>${gbest[i]!=null?' · best '+gbest[i]+'%':''}</li>`).join('')}</ul></div>
+ <div class="pcard"><h3>Word sets to do first</h3><ul class="plist">${T.v.filter(i=>SETS[i]).map(i=>`<li><a href="#vocab" data-vs="${i}">${i+1}. ${esc(SETS[i].t)}</a>${best[i]!=null?' · test '+best[i]+'%':''}</li>`).join('')}</ul></div></div>`;
+};
+const setLv=()=>{lv={now:$('#lvnow').value,goal:$('#lvgoal').value,at:Date.now()};store.set('lv',lv);applyLv()};
+$('#lvnow').addEventListener('change',setLv);$('#lvgoal').addEventListener('change',setLv);
+document.addEventListener('click',e=>{const a=e.target.closest('a[data-gt],a[data-vs]');if(!a)return;
+ if(a.dataset.gt!=null){gcur=+a.dataset.gt;store.set('gtopic',gcur);gmode='learn';G=null;drawG()}else{cur=+a.dataset.vs;store.set('set',cur);mode='list';T=null;ci=0;q='';drawSets();draw()}});
+applyLv();
 /* progress: device copy in localStorage, synced to the server (Docker) or to the Claude account (artifact db) */
 const PR=$('#progress');
-const collect=()=>({known:[...known],best,gbest,chk:ck,hist:HIST,updated:store.get('updated',0)});
+const collect=()=>({known:[...known],best,gbest,chk:ck,hist:HIST,lv,updated:store.get('updated',0)});
 const applyP=d=>{known=new Set(Array.isArray(d.known)?d.known.filter(x=>typeof x==='string'):[]);best=d.best&&typeof d.best==='object'?{...d.best}:{};gbest=d.gbest&&typeof d.gbest==='object'?{...d.gbest}:{};ck=Array.isArray(d.chk)?d.chk.slice():[];HIST=Array.isArray(d.hist)?d.hist.filter(h=>h&&typeof h==='object').slice(-200):[];
- store.set('known',[...known],true);store.set('best',best,true);store.set('gbest',gbest,true);store.set('chk',ck,true);store.set('hist',HIST,true);store.set('updated',+d.updated||0,true);drawSets();draw();drawG();drawChk();drawProg()};
+ store.set('known',[...known],true);store.set('best',best,true);store.set('gbest',gbest,true);store.set('chk',ck,true);store.set('hist',HIST,true);if(d.lv&&typeof d.lv==='object'){lv={now:String(d.lv.now||''),goal:String(d.lv.goal||''),at:+d.lv.at||0};store.set('lv',lv,true)}store.set('updated',+d.updated||0,true);applyLv();drawSets();draw();drawG();drawChk();drawProg()};
 const mergeP=(a,b)=>{const mx=(x,y)=>{const o={...(x||{})};for(const k in (y||{}))o[k]=Math.max(+o[k]||0,+y[k]||0);return o};const h={};[...(a.hist||[]),...(b.hist||[])].forEach(e=>{if(e&&e.id)h[e.id]=e});
- const n=Math.max((a.chk||[]).length,(b.chk||[]).length);return {known:[...new Set([...(a.known||[]),...(b.known||[])])],best:mx(a.best,b.best),gbest:mx(a.gbest,b.gbest),chk:Array.from({length:n},(_,i)=>!!((a.chk||[])[i]||(b.chk||[])[i])),hist:Object.values(h).sort((x,y)=>x.at-y.at).slice(-200),updated:Math.max(+a.updated||0,+b.updated||0)}};
+ const n=Math.max((a.chk||[]).length,(b.chk||[]).length);return {known:[...new Set([...(a.known||[]),...(b.known||[])])],best:mx(a.best,b.best),gbest:mx(a.gbest,b.gbest),chk:Array.from({length:n},(_,i)=>!!((a.chk||[])[i]||(b.chk||[])[i])),hist:Object.values(h).sort((x,y)=>x.at-y.at).slice(-200),lv:((b.lv&&+b.lv.at)||0)>((a.lv&&+a.lv.at)||0)?b.lv:a.lv,updated:Math.max(+a.updated||0,+b.updated||0)}};
 const same=(a,b)=>JSON.stringify({...a,updated:0})===JSON.stringify({...b,updated:0});
 let sync={mode:'local',ready:false,busy:false,again:false,last:0,write:null},tmr=null;
 const setStatus=t=>{const e=$('#psync');if(e)e.textContent=t};

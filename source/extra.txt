@@ -472,3 +472,29 @@ worry|v|担心|
 worst|adj|最坏的|
 year|n|年|
 yesterday|n|昨天|
+erode|v|侵蚀；削弱|erode public trust
+constant|adj|持续不断的|constant pressure
+comparison|n|比较|in comparison with
+idealised|adj|理想化的|idealised images
+breed|v|滋生；引起|breed resentment
+insecurity|n|不安全感；自卑|feelings of insecurity
+property|n|房产；财产|property prices
+wage|n|工资|low wages
+ownership|n|所有权；拥有|home ownership
+distant|adj|遥远的|a distant prospect
+prospect|n|前景；可能性|job prospects
+afford|v|提供；负担得起|afford students flexibility
+unprecedented|adj|前所未有的|on an unprecedented scale
+flexibility|n|灵活性|offer flexibility
+replicate|v|复制；重现|replicate the experience
+interaction|n|互动；交流|face-to-face interaction
+classroom|n|教室；课堂|a physical classroom
+stricter|adj|更严格的|stricter rules
+continue|v|继续|continue to grow
+regular|adj|规律的；定期的|regular exercise
+body|n|身体|strengthen the body
+serve|v|起……作用；服务|serve as a reminder
+outlet|n|（情绪的）发泄途径|an outlet for stress
+heavy|adj|繁重的；重的|a heavy workload
+workload|n|工作量|a heavy workload
+chronically|adv|长期地；慢性地|chronically ill

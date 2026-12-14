@@ -19,13 +19,15 @@ for f in ['vocab.js', 'grammar.js']:
     assert tag in s, tag
     s = s.replace(tag, '<script>\n' + read(f) + '\n</script>')
 
-GENERAL = ('Writing is where most Band 3.5 candidates lose marks. Raise it, and Band 4 is within '
-           'reach. Start here: every weak sentence can be rewritten.')
-assert GENERAL in s
-
-# claude.ai version: your own intro from source/personal.txt (git ignores that file), no app manifest
-p = os.path.join(HERE, 'personal.txt')
-mine = s.replace(GENERAL, open(p, encoding='utf-8').read().strip()) if os.path.exists(p) else s
+# claude.ai version: your own default level and intro from source/personal.json
+# (git ignores that file), and no app manifest
+import json
+p = os.path.join(HERE, 'personal.json')
+mine = s
+if os.path.exists(p):
+    me = json.load(open(p, encoding='utf-8'))
+    assert 'const MINE=null;' in s
+    mine = s.replace('const MINE=null;', 'const MINE=' + json.dumps(me, ensure_ascii=False) + ';')
 os.makedirs(os.path.join(ROOT, 'dist'), exist_ok=True)
 open(os.path.join(ROOT, 'dist', 'artifact.html'), 'w', encoding='utf-8').write(mine)
 
