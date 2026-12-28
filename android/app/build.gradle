@@ -1,0 +1,38 @@
+plugins { id "com.android.application" }
+
+// The version lives in public/app.json: installed apps read the same file to find updates.
+def app = new groovy.json.JsonSlurper().parse(rootProject.file("../public/app.json"))
+
+// The signing key is private and never in git: android/signing.properties points to it.
+def signing = new Properties()
+def signingFile = rootProject.file("signing.properties")
+if (signingFile.exists()) signingFile.withInputStream { signing.load(it) }
+
+android {
+    namespace "io.github.jiansieuang.muetcards"
+    compileSdk 35
+    defaultConfig {
+        applicationId "io.github.jiansieuang.muetcards"
+        minSdk 26
+        targetSdk 35
+        versionCode app.versionCode
+        versionName app.versionName
+    }
+    compileOptions { sourceCompatibility JavaVersion.VERSION_17; targetCompatibility JavaVersion.VERSION_17 }
+    signingConfigs {
+        if (signingFile.exists()) release {
+            storeFile file(signing["storeFile"])
+            storePassword signing["storePassword"]
+            keyAlias signing["keyAlias"]
+            keyPassword signing["storePassword"]
+        }
+    }
+    buildTypes { release { if (signingFile.exists()) signingConfig signingConfigs.release } }
+    testOptions { unitTests { includeAndroidResources = true; all { systemProperty "robolectric.graphicsMode", "NATIVE"; maxHeapSize = "1500m"; maxParallelForks = 3 } } }
+    dependenciesInfo { includeInApk = false; includeInBundle = false }
+}
+
+dependencies {
+    testImplementation "junit:junit:4.13.2"
+    testImplementation "org.robolectric:robolectric:4.14.1"
+}

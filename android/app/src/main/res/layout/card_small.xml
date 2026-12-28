@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" android:layout_width="match_parent" android:layout_height="match_parent" android:orientation="vertical" android:id="@android:id/background" android:background="@drawable/ground" android:padding="@dimen/pad_small">
+<TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:id="@+id/word" android:textColor="@color/ink" android:textSize="30dp" android:textStyle="bold" />
+<TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:id="@+id/mean" android:textColor="@color/accent" android:textSize="17dp" android:maxLines="2" android:layout_marginTop="2dp" />
+<TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:id="@+id/use" android:textColor="@color/ink" android:textSize="15dp" android:layout_marginTop="4dp" />
+<FrameLayout android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1" />
+<LinearLayout android:layout_width="match_parent" android:layout_height="42dp" android:orientation="horizontal" android:gravity="center_vertical" android:baselineAligned="false">
+<TextView android:layout_width="wrap_content" android:layout_height="30dp" android:id="@+id/tag" android:textColor="@color/on_accent" android:textSize="13dp" android:textStyle="bold" android:gravity="center" android:minWidth="30dp" android:paddingStart="9dp" android:paddingEnd="9dp" android:background="@drawable/tag" />
+<TextView android:layout_width="0dp" android:layout_height="42dp" android:id="@+id/show" android:textColor="@color/on_accent" android:textSize="15dp" android:text="Show" android:textStyle="bold" android:gravity="center" android:maxLines="1" android:background="@drawable/pill_main" android:layout_weight="1" />
+<FrameLayout android:layout_width="0dp" android:layout_height="1dp" android:id="@+id/slack" android:layout_weight="1" />
+<ImageView android:layout_width="42dp" android:layout_height="42dp" android:id="@+id/no" android:src="@drawable/ic_x" android:padding="11dp" android:background="@drawable/disc_quiet" android:contentDescription="Not yet" />
+<ImageView android:layout_width="42dp" android:layout_height="42dp" android:id="@+id/yes" android:src="@drawable/ic_check" android:padding="11dp" android:background="@drawable/disc_main" android:contentDescription="Know it" android:layout_marginStart="8dp" />
+</LinearLayout>
+</LinearLayout>

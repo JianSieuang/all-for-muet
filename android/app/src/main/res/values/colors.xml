@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="ground">#5B3FA8</color>
+    <color name="ink">#FFFFFF</color>
+    <color name="soft">#DCD3F2</color>
+    <color name="box">#472F88</color>
+    <color name="line">#A794D6</color>
+    <color name="accent">#FFD58A</color>
+    <color name="on_accent">#2F2060</color>
+    <color name="track">#7A62BD</color>
+    <color name="page">#F7F5FC</color>
+    <color name="page_ink">#231A45</color>
+    <color name="page_soft">#574D78</color>
+    <color name="page_link">#5B3FA8</color>
+    <color name="card">#FFFFFF</color>
+    <color name="card_line">#D8D0EC</color>
+    <color name="right">#1E7B45</color>
+    <color name="wrong">#B3372F</color>
+    <color name="white">#FFFFFF</color>
+    <color name="icon_ground">#5B3FA8</color>
+</resources>

@@ -142,6 +142,17 @@ td.c{color:var(--ok);font-weight:600}
 .rule{background:var(--soft);border-left:4px solid var(--red);padding:12px 16px;margin-bottom:16px;border-radius:0 8px 8px 0;max-width:900px}
 .rule p{margin:0}
 .opts.one{grid-template-columns:minmax(0,1fr)}
+.dl{display:inline-flex;align-items:center;min-height:48px;padding:0 20px;border-radius:10px;background:var(--bink);color:var(--bg);font-weight:700;text-decoration:none}
+.tgroup{margin:28px 0 10px}
+.tgroup .zh{display:block;font-weight:400;font-size:16px}
+.tip{background:var(--paper);border:1px solid var(--line);border-radius:12px;margin-bottom:10px}
+.tip summary{cursor:pointer;padding:14px 16px;font-weight:700;min-height:44px}
+.tip summary .zh{display:block;font-weight:400}
+.tip .in{padding:0 16px 16px}
+.tip li{margin-bottom:10px}
+.tip li .zh{display:block}
+.twhy{list-style:none;padding:0;margin:12px 0 0}
+.twhy li{margin-bottom:8px}
 .gwhy{margin-top:14px;padding:12px 14px;background:var(--soft);border-radius:8px}
 .miss{padding-left:18px}
 .miss li{margin-bottom:10px}
@@ -190,7 +201,7 @@ footer{color:var(--mut);font-size:14px}
 </style>
 </head>
 <body>
-<nav class="nav scroll" aria-label="Pages"><a href="#home" data-p="home">Home</a><a href="#templates" data-p="templates">Templates</a><a href="#model" data-p="model">Model essay</a><a href="#grammar" data-p="grammar">Grammar</a><a href="#vocab" data-p="vocab">1,000 words</a><a href="#linkers" data-p="linkers">Linkers</a><a href="#checklist" data-p="checklist">Checklist</a></nav>
+<nav class="nav scroll" aria-label="Pages"><a href="#home" data-p="home">Home</a><a href="#templates" data-p="templates">Templates</a><a href="#model" data-p="model">Model essay</a><a href="#grammar" data-p="grammar">Grammar</a><a href="#vocab" data-p="vocab">1,000 words</a><a href="#linkers" data-p="linkers">Linkers</a><a href="#technique" data-p="technique">Technique</a><a href="#checklist" data-p="checklist">Checklist</a></nav>
 <header class="top band" data-page="home">
 <div class="wrap">
 <h1>MUET Writing Kit</h1>
@@ -234,8 +245,16 @@ footer{color:var(--mut);font-size:14px}
 <a class="pc" href="#grammar"><h3>Grammar <span class="zh" lang="zh">语法</span></h3><p>17 topics, 194 examples, a practice test for each topic.</p></a>
 <a class="pc" href="#vocab"><h3>1,000 words <span class="zh" lang="zh">一千词汇</span></h3><p>20 sets with word lists, flashcards and tests.</p></a>
 <a class="pc" href="#linkers"><h3>Linkers <span class="zh" lang="zh">连接词</span></h3><p>Linking words by purpose, so you can vary them.</p></a>
+<a class="pc" href="#technique"><h3>Technique <span class="zh" lang="zh">答题技巧</span></h3><p>How to answer questions with no 100% right answer, with practice.</p></a>
 <a class="pc" href="#checklist"><h3>Checklist <span class="zh" lang="zh">交卷前检查</span></h3><p>Eleven checks to run before you hand in.</p></a>
 </div>
+</div></section>
+<section class="band alt" id="app" data-page="home"><div class="wrap">
+<h2>Android app <span class="zh" lang="zh">安卓应用</span></h2>
+<p>Flashcards on your Home screen: the word, its Chinese meaning and how to use it. It also has the technique tips and practice, and works offline.</p>
+<p><a class="dl" href="https://github.com/JianSieuang/all-for-muet/releases/latest/download/muet-word-cards.apk">Download the app (APK)</a></p>
+<ol><li>Open the downloaded file. If Android asks, allow your browser to install apps.</li><li>Open MUET Word Cards and tap Add the widget.</li></ol>
+<p class="note">Android 8 or later. It is not on the Play Store, so Android shows a warning. On an iPhone, use this website: Share, then Add to Home Screen.</p>
 </div></section>
 <section class="band" id="templates" data-page="templates"><div class="wrap">
 <h2>Sentence templates <span class="zh" lang="zh">万能句型</span></h2>
@@ -276,6 +295,12 @@ footer{color:var(--mut);font-size:14px}
 <p class="note">Rotate them. Using “Besides that” five times in one essay looks like Band 3.</p>
 <div class="lgrid" id="lnk"></div>
 </div></section>
+<section class="band" id="technique" data-page="technique"><div class="wrap">
+<h2>Answering technique <span class="zh" lang="zh">答题技巧</span></h2>
+<p class="note">Many MUET questions have no perfect answer. You choose the best-supported one, or you defend your own view well. Start with the practice, then open the tips.</p>
+<div class="pcard" id="tpr"></div>
+<div id="tips"></div>
+</div></section>
 <section class="band alt" id="checklist" data-page="checklist"><div class="wrap">
 <h2>Before you hand in <span class="zh" lang="zh">交卷前检查</span></h2>
 <ul class="chk" id="chk"></ul>
@@ -286,10 +311,11 @@ footer{color:var(--mut);font-size:14px}
 <footer class="band"><div class="wrap">Templates, model essay and word list written by Claude as study material. Check the official MUET format on the MPM website before your exam.</div></footer>
 <script src="vocab.js"></script>
 <script src="grammar.js"></script>
+<script src="tips.js"></script>
 <script>
 {
 const $=s=>document.querySelector(s);
-const PAGES=[['home','Home'],['templates','Templates'],['model','Model essay'],['grammar','Grammar'],['vocab','1,000 words'],['linkers','Linkers'],['checklist','Checklist']];
+const PAGES=[['home','Home'],['templates','Templates'],['model','Model essay'],['grammar','Grammar'],['vocab','1,000 words'],['linkers','Linkers'],['technique','Technique'],['checklist','Checklist']];
 const route=()=>{const h=location.hash.slice(1);const cur=PAGES.some(p=>p[0]===h)?h:'home';
  document.querySelectorAll('[data-page]').forEach(el=>{el.hidden=el.dataset.page!==cur});
  document.querySelectorAll('.nav a[data-p]').forEach(a=>{if(a.dataset.p===cur)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
@@ -1014,6 +1040,18 @@ document.addEventListener('click',e=>{const t=e.target.closest('.tw');if(t){show
 document.addEventListener('keydown',e=>{if(e.key==='Escape')pop.hidden=true;else if((e.key==='Enter'||e.key===' ')&&e.target.classList&&e.target.classList.contains('tw')){e.preventDefault();showPop(e.target)}});
 
 GL=glossify;drawG();
+/* answering technique */
+{const TP={i:0,score:0,pick:null,order:[]},mix=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+let qs=mix(PRACTICE);
+const drawT=()=>{const b=$('#tpr');if(TP.i>=qs.length){b.innerHTML=`<h3 tabindex="-1">Practice done: ${TP.score} of ${qs.length}</h3><p>Read the reasons again for the ones you missed. The reason matters more than the score.</p><button type="button" class="pri" data-t="again">Practise again</button>`;return}
+ const x=qs[TP.i],done=TP.pick!=null;if(!TP.order.length)TP.order=mix([0,1,2,3]);
+ b.innerHTML=`<div class="qbar"><span>Best answer ${TP.i+1} of ${qs.length}</span><span>Score ${TP.score}</span></div><p>${esc(x.p)}</p><p><b>${esc(x.q)}</b></p><div class="opts one">${TP.order.map(k=>`<button type="button" data-k="${k}" class="${done?(k===x.a?'right':k===TP.pick?'wrong':''):''}" ${done?'disabled':''}>${esc(x.o[k])}</button>`).join('')}</div>`+(done?`<div class="gwhy" role="status"><b>${TP.pick===x.a?'Yes, that is the best answer.':'Not the best one.'}</b><ul class="twhy">${TP.order.map(k=>`<li><b>${k===x.a?'Best':'Weaker'}: ${esc(x.o[k])}</b><br>${esc(x.why[k])}</li>`).join('')}</ul></div><p><button type="button" class="pri" data-t="next">${TP.i+1<qs.length?'Next question':'See my score'}</button></p>`:'')};
+$('#tpr').addEventListener('click',e=>{const t=e.target.closest('button');if(!t)return;
+ if(t.dataset.k!=null&&TP.pick==null){TP.pick=+t.dataset.k;if(TP.pick===qs[TP.i].a)TP.score++;drawT();$('#tpr [data-t]').focus({preventScroll:true})}
+ else if(t.dataset.t==='next'){TP.i++;TP.pick=null;TP.order=[];drawT();const f=$('#tpr .opts button')||$('#tpr h3');if(f)f.focus()}
+ else if(t.dataset.t==='again'){qs=mix(PRACTICE);TP.i=TP.score=0;TP.pick=null;TP.order=[];drawT()}});
+$('#tips').innerHTML=TIPS.map(g=>`<h3 class="tgroup">${esc(g.t)} <span class="zh" lang="zh">${esc(g.zh)}</span></h3>`+g.items.map(x=>`<details class="tip"><summary>${esc(x.t)}<span class="zh" lang="zh">${esc(x.zh)}</span></summary><div class="in"><ol>${x.steps.map(q=>`<li>${esc(q[0])}<span class="zh" lang="zh">${esc(q[1])}</span></li>`).join('')}</ol>${x.weak?`<p><b>Weaker:</b> ${esc(x.weak)}</p><p><b>Stronger:</b> ${esc(x.strong)}</p>`:''}</div></details>`).join('')).join('');
+drawT()}
 /* target level: changes the intro, the plan, the Band 5 rewrites and the Focus badges */
 const RANGE={'3.5':'164–210','4.0':'211–257','4.5':'258–293','5.0':'294–330','5+':'331–360'};
 const TIERS={

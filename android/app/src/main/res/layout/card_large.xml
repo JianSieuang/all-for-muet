@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" android:layout_width="match_parent" android:layout_height="match_parent" android:orientation="vertical" android:id="@android:id/background" android:background="@drawable/ground" android:padding="16dp">
+<LinearLayout android:layout_width="match_parent" android:layout_height="36dp" android:orientation="horizontal" android:gravity="center_vertical" android:baselineAligned="false">
+<TextView android:layout_width="wrap_content" android:layout_height="30dp" android:id="@+id/tag" android:textColor="@color/on_accent" android:textSize="13dp" android:textStyle="bold" android:gravity="center" android:minWidth="30dp" android:paddingStart="9dp" android:paddingEnd="9dp" android:background="@drawable/tag" />
+<TextView android:layout_width="0dp" android:layout_height="wrap_content" android:id="@+id/setname" android:textColor="@color/soft" android:textSize="13dp" android:singleLine="true" android:ellipsize="end" android:layout_weight="1" android:layout_marginStart="8dp" />
+<ImageView android:layout_width="34dp" android:layout_height="36dp" android:id="@+id/undo" android:src="@drawable/ic_undo" android:padding="7dp" android:contentDescription="Undo, last word not known" android:background="@drawable/press" />
+<ImageView android:layout_width="34dp" android:layout_height="36dp" android:id="@+id/quiz" android:src="@drawable/ic_eye" android:padding="7dp" android:contentDescription="Hide meanings" android:background="@drawable/press" />
+<ImageView android:layout_width="34dp" android:layout_height="36dp" android:id="@+id/next" android:src="@drawable/ic_next" android:padding="7dp" android:contentDescription="Next set" android:background="@drawable/press" />
+</LinearLayout>
+<TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:id="@+id/word" android:textColor="@color/ink" android:textSize="30dp" android:textStyle="bold" android:layout_marginTop="4dp" />
+<TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:id="@+id/mean" android:textColor="@color/accent" android:textSize="17dp" android:maxLines="2" android:layout_marginTop="2dp" />
+<LinearLayout android:layout_width="match_parent" android:layout_height="0dp" android:orientation="vertical" android:background="@drawable/box" android:gravity="center_vertical" android:paddingStart="12dp" android:paddingEnd="12dp" android:paddingTop="8dp" android:paddingBottom="8dp" android:layout_marginTop="10dp" android:layout_weight="1">
+<TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:id="@+id/label" android:textColor="@color/soft" android:textSize="13dp" android:text="How to use it" />
+<TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:id="@+id/use" android:textColor="@color/ink" android:textSize="15dp" android:layout_marginTop="4dp" />
+</LinearLayout>
+<ProgressBar style="@android:style/Widget.ProgressBar.Horizontal" android:layout_width="match_parent" android:layout_height="8dp" android:id="@+id/progress" android:progressDrawable="@drawable/progress" android:layout_marginTop="10dp" android:layout_marginBottom="10dp" />
+<LinearLayout android:layout_width="match_parent" android:layout_height="42dp" android:orientation="horizontal" android:gravity="center_vertical" android:baselineAligned="false">
+<TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:id="@+id/count" android:textColor="@color/soft" android:textSize="13dp" android:layout_marginEnd="10dp" />
+<TextView android:layout_width="0dp" android:layout_height="42dp" android:id="@+id/show" android:textColor="@color/on_accent" android:textSize="15dp" android:text="Show meaning" android:textStyle="bold" android:gravity="center" android:maxLines="1" android:background="@drawable/pill_main" android:layout_weight="2" />
+<TextView android:layout_width="0dp" android:layout_height="42dp" android:id="@+id/no" android:textColor="@color/ink" android:textSize="15dp" android:text="Not yet" android:textStyle="bold" android:gravity="center" android:maxLines="1" android:background="@drawable/pill_quiet" android:layout_weight="1" />
+<TextView android:layout_width="0dp" android:layout_height="42dp" android:id="@+id/yes" android:textColor="@color/on_accent" android:textSize="15dp" android:text="Know it" android:textStyle="bold" android:gravity="center" android:maxLines="1" android:background="@drawable/pill_main" android:layout_weight="1" android:layout_marginStart="8dp" />
+</LinearLayout>
+</LinearLayout>

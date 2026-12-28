@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">MUET Word Cards</string>
+    <string name="about">One MUET word, its Chinese meaning and how to use it</string>
+    <string name="by_hand">Touch and hold your Home screen, tap Widgets, and find MUET Word Cards.</string>
+    <string name="hint">Tap the button to add the flashcard widget. If nothing happens, touch and hold your Home screen, tap Widgets, and find MUET Word Cards. Then hold the widget and drag its edges to resize it.</string>
+</resources>

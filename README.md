@@ -4,7 +4,7 @@ A study site for MUET Writing: sentence upgrades, essay templates, a model
 essay, 17 grammar topics with tests, 1,000 words with Chinese meanings, and a
 checklist. Tap any word to see its meaning in Chinese.
 
-Pages: Home · Templates · Model essay · Grammar · 1,000 words · Linkers · Checklist.
+Pages: Home · Templates · Model essay · Grammar · 1,000 words · Linkers · Technique · Checklist.
 
 At the top of Home, choose your current band and your target (Band 3.5 to 5+).
 The site then adapts to that level:
@@ -14,6 +14,26 @@ The site then adapts to that level:
 - for Band 4.5 and above, a Band 5 rewrite of each example sentence, with Chinese
 - advice on the Templates and Model essay pages for that level
 It works on a phone, and you can add it to your home screen like an app.
+
+## Android app and Home screen widget
+
+`android/` is a small app with the same 1,000 words as flashcards on the Home
+screen, plus the technique tips and practice. Get it from
+[Releases](https://github.com/JianSieuang/all-for-muet/releases/latest).
+It works offline. Its one network request asks this site for `public/app.json`,
+at most every 12 hours when the app is opened, to see if a newer version exists.
+
+To publish a new version:
+
+1. Raise `versionCode` and `versionName` in `public/app.json`, and write what is new in `notes`.
+2. Run `python3 source/build.py`, then in `android/` run `./gradlew testDebugUnitTest assembleRelease`.
+   This needs `android/signing.properties` with `storeFile`, `storePassword` and `keyAlias`.
+3. Make a GitHub release and attach the APK as `muet-word-cards.apk`.
+4. Push `public/app.json` last. Installed apps then offer the update.
+
+Keep the signing key safe and never commit it. Android only installs an update
+that is signed with the same key. The words are in `source/vocab.js`, the tips in
+`source/tips.json`, and the widget layouts come from `android/gen_res.py`.
 
 ## Three ways to use it
 
