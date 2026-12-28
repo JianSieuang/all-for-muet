@@ -54,13 +54,12 @@ git push
 
 ## Free website with GitHub Pages
 
-The repository includes `.github/workflows/pages.yml`, which publishes the
-`public/` folder every time you push to `main`.
-
 1. On GitHub, open the repository's **Settings → Pages**.
-2. Under **Build and deployment → Source**, choose **GitHub Actions**.
-3. Push again, or open **Actions** and re-run the workflow.
-4. Your site appears at `https://YOUR-NAME.github.io/muet-writing-kit/`.
+2. Under **Build and deployment → Source**, choose **Deploy from a branch**,
+   then **main** and **/ (root)**, and click **Save**.
+3. After a minute or two, your site is at
+   `https://YOUR-NAME.github.io/muet-writing-kit/` (use your repository's name).
+   It opens the site in `public/`, and updates by itself after every push.
 
 Free accounts can use Pages only with a **public** repository. A public
 repository and site can be seen by anyone who has the link. Nothing personal
@@ -148,5 +147,6 @@ This writes `public/index.html`, used by Docker and GitHub Pages, and
 | `source/extra.txt` | More tap-to-translate meanings |
 | `source/personal.json` | Optional, not in git: your default level and intro for the claude.ai copy, e.g. `{"now": "3.5", "goal": "4.0", "lede": "…"}` |
 | `public/` | The built site, with the app icon and manifest |
+| `index.html`, `.nojekyll` | For GitHub Pages: opens `public/` |
 | `server.js` | Serves `public/` and saves progress (`/api/progress`, `/api/results`) |
 | `Dockerfile`, `docker-compose.yml` | Container setup |

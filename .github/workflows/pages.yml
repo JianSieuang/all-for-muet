@@ -1,10 +1,10 @@
-# Publishes the public/ folder to GitHub Pages on every push to main.
-# One-time setup on GitHub: Settings -> Pages -> Source: GitHub Actions.
+# Optional. The site is published by GitHub Pages in "Deploy from a branch"
+# mode (main, root), where index.html opens public/. This workflow publishes
+# only public/ instead; to use it, set Settings -> Pages -> Source to
+# "GitHub Actions", then run it by hand from the Actions tab.
 name: Deploy to GitHub Pages
 
 on:
-  push:
-    branches: [main]
   workflow_dispatch:
 
 permissions:
