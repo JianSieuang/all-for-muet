@@ -21,3 +21,4 @@ android/signing.properties
 *.jks
 *.keystore
 *.apk
+!public/muet-word-cards.apk

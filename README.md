@@ -19,7 +19,7 @@ It works on a phone, and you can add it to your home screen like an app.
 
 `android/` is a small app with the same 1,000 words as flashcards on the Home
 screen, plus the technique tips and practice. Get it from
-[Releases](https://github.com/JianSieuang/all-for-muet/releases/latest).
+[the website](https://jiansieuang.github.io/all-for-muet/public/muet-word-cards.apk).
 It works offline. Its one network request asks this site for `public/app.json`,
 at most every 12 hours when the app is opened, to see if a newer version exists.
 
@@ -28,8 +28,8 @@ To publish a new version:
 1. Raise `versionCode` and `versionName` in `public/app.json`, and write what is new in `notes`.
 2. Run `python3 source/build.py`, then in `android/` run `./gradlew testDebugUnitTest assembleRelease`.
    This needs `android/signing.properties` with `storeFile`, `storePassword` and `keyAlias`.
-3. Make a GitHub release and attach the APK as `muet-word-cards.apk`.
-4. Push `public/app.json` last. Installed apps then offer the update.
+3. Copy `android/app/build/outputs/apk/release/app-release.apk` to `public/muet-word-cards.apk`.
+4. Commit and push. Installed apps then offer the update.
 
 Keep the signing key safe and never commit it. Android only installs an update
 that is signed with the same key. The words are in `source/vocab.js`, the tips in
